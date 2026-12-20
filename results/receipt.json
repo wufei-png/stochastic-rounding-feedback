@@ -1,0 +1,34 @@
+{
+  "generator": "ddf2a03371b415990d6980aa60d0e743a61c7c00",
+  "start_utc": "2026-12-20T12:44:18+00:00",
+  "status": "complete",
+  "elapsed_seconds": 503.2,
+  "child_cpu_seconds": 2108.5,
+  "maxrss_KiB": 216816,
+  "python": "3.11.14",
+  "arch": "x86_64",
+  "threads": "4",
+  "compiler": "11.4.0",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8",
+    "scikit-learn": "1.8.0"
+  },
+  "jobs": 46,
+  "tables": {
+    "airfoil.csv": "3cce6507299db91bcd688ad913af3d3d96704f4601f0f9d1b17187238161b3e5",
+    "axes.csv": "3f939714aa2080e95e914ce96cbe5ad7ccfe99a0eb4a2ef0ae80940d80e691ba",
+    "baselines.csv": "6c7ada2abe7a6ac533a88b5b899bf856cb99a04057ed61b02715add1cea65fce",
+    "family.csv": "601fc4edc8f4869fdd46e3ecd69ef6304e3f70ae43a4fa1277941ffd8055b64f",
+    "geometry.csv": "3820386cd20ad14a4097c9dfdc6757a95004c25ffdf854b8c92f585312d34d3c",
+    "histogram.csv": "38592f4e92119f112db15f450355f4c9666cb36af1ee62a0a5288dd7259ce083",
+    "mesh.csv": "39438aebb259ec58fe888149bb3ea0462a991f3b5d8ef581a5140c3477b4c43f",
+    "precision.csv": "9188467fb49792aa3b718641a32c368fdea3c9c9f4be123e6e049d8cc89091f5",
+    "shape.csv": "25d3b652a15aac8017caba2fb2b5b1d4e866cb41011a5f4f06ae6b1b169aae16",
+    "steps.csv": "e4cdf0a5c5f8b0bd2e9f4b303bae5375c2440292431bd1a7b98c02eadefad0ac",
+    "writeback.csv": "9e6f5f66d22318c8571efbebbaa095d8bd212411a57f82444a49aa360a61c034",
+    "yacht.csv": "03c759ec0f5ceb956cb95aa0a500ebb92b581e1fcb2c1fccf6f6eab816eee6b5",
+    "yacht_scores.csv": "5727e36ce1523ff2a3836d4544c2ce41915e49419906606e38190e9851929d10"
+  }
+}
