@@ -1,0 +1,18 @@
+{
+  "lock": "ce9bf77eb1581d3d154fbd75c7b3465e0782abc8",
+  "run": "ce9bf77eb1581d3d154fbd75c7b3465e0782abc8",
+  "status": "complete",
+  "jobs": 10,
+  "threads": "6",
+  "python": "3.11.14",
+  "elapsed_s": 239.75084349600002,
+  "cpu_s": 1304.072263,
+  "tables": {
+    "finite/results/accounting.csv": "27aef149f9a5b90b9bba8e794b7bcd4f3cb3254b718b1a562a4a35e3961bc0d2",
+    "finite/results/audit.csv": "f1d9cd9f78a05b1379030c1b2e1775f871ca00d48843de520d1a6e3a17038c99",
+    "finite/results/events.csv": "2c0bfcc209d9096e206ddb2e49763c9c1c4fc802235193108b84c36784f95ae7",
+    "finite/results/paired.csv": "242fca581e5b93883a60e679fa8ff7a7ca46093694c8f8368f8608fc699c0469",
+    "finite/results/score.csv": "ddb8bf41cd459226c931085b4974e20e58ece88f4a30f9a24984ff5d86ae0c10",
+    "finite/results/summary.csv": "190e17acee87ccc5b6ae91000caefaef8c7ddc2fa787f24eb32b8673e6ff04f5"
+  }
+}
