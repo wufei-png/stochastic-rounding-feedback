@@ -12,3 +12,16 @@ build/sim: src/sim.cpp
 .PHONY: test
 test: build/sim
 	$(PY) src/check.py
+
+.PHONY: quick formal figures predict
+quick:
+	$(PY) src/run.py --quick
+
+formal:
+	$(PY) src/run.py
+
+predict:
+	$(PY) src/theory.py runs/prediction-only
+
+figures:
+	$(PY) src/plot.py results figures

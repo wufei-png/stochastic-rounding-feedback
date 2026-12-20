@@ -55,6 +55,17 @@ def data(name):
         rows = np.loadtxt(io.BytesIO(raw))
         assert rows.shape == ((308, 7) if name == "yacht" else (1503, 6))
         return rows, {name: digest, member: sha(raw)}
+    if name == "diabetes":
+        from importlib.resources import files
+        from sklearn.datasets import load_diabetes
+        d = files("sklearn.datasets.data")
+        names = ["diabetes_data_raw.csv.gz","diabetes_target.csv.gz"]
+        hashes = {k:sha((d/k).read_bytes()) for k in names}
+        x,y = load_diabetes(scaled=False,return_X_y=True)
+        rows = np.column_stack((x,y))
+        assert rows.shape == (442,11)
+        hashes["diabetes_table_le_f64"] = sha(rows.astype("<f8").tobytes())
+        return rows, hashes
     raise ValueError(name)
 
 
