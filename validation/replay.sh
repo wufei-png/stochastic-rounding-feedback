@@ -9,6 +9,7 @@ b=runs/validation2
 verify_both() {
     "$py" validation/src/verify7.py "$1"
     "$py" validation/v2/verify2.py "$1"
+    "$py" validation/crossing.py | cmp - validation/crossing.txt
     "$py" validation/short.py | cmp - validation/short.txt
     "$py" validation/summary.py | cmp - validation/summary.txt
     "$py" validation/enclosure.py

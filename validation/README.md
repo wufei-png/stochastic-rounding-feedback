@@ -7,6 +7,7 @@
 - [独立重算](audit.py)和[结果](audit.txt)按格点平方插值评估旧原始记录，比较 24 格三方案及 10 格两方案。另以有理数验证两步反例。[短链](short.py)和[精确值](short.txt)给表 1，直接交叠同一阈值在两微步的读码区间。
 - [理论](DERIVATION.md)给普通末读折点的条件方差项、任意复用次数的穿越漂移、三维反例和局部替换。一般阶 h 定理固定 Nh=τ 且每个末端格点坐标在终时收到直接噪声。四维零连接只有同刷新间隔之差可延用漂移公式。不能由此算出完整 Γ 的 h 次项。
 - 每个方案 X 用真实训练状态读残差，Y 用相应 Euler 参考读残差并保留状态漂移。L 是独立大步、P 是复用块、F 是独立微步，各列是独立末读积分后 X 减 Y。论文中分别记为 ξ_L、ξ_B、ξ_F。same=P−L，change=L−F，Gamma=P−F=same+change。dx、dy 是两条链各自的复用成本。控制变量只用在重抽方案，块借 L 的控制。dx−dy 逐源等于 rawGamma，控制调整后相应的恒等式是 Gamma=same+change。旧的十格没有 F。
+- [有理数穿越复核](crossing.py)固定其他坐标的码，按阈值区间递归切分。945 块、8370 个读码期望，R 取 1、2、3、4、7、13、32，五种速度符号组合均通过。多维同时穿越仍须证明中的双窗概率界。此项在两轮之后完成。
 - [事后包围](ENCLOSURE.md)由同签均方恒等式和 [Goldstein 定理 2.1](https://arxiv.org/pdf/0710.3262v1) 给离散 Y 预测一个有限步误差界。[实现](enclosure.py)及[数值](enclosure.csv)仅用输入，不改原预测。标量小例精确枚举 N≤8，N=65536 时数值界已可用于 5% 判断。两批 61 格均不足以给 5% 保证。没有作向外舍入的区间算术。
 
 ## 证据次序
@@ -45,7 +46,7 @@ bash validation/replay.sh verify
 bash validation/replay.sh full
 ~~~
 
-verify 只读版本化输入，复核预测承诺及表摘要，运行有理短链、汇总、包围和作图。full 依次做 verify、inputs、forecasts、endpoints、compare，各步也可以分别运行。inputs 若无缓存会取 UCI 公共压缩包。无网且无压缩包可略去 inputs，后三步从已封存的矩阵开始。forecasts 将重新生成的两张预报表与冻结表逐字节比较。endpoints 复用 finite/src/driver.py 的调度方式，保留 20 秒心跳、attempt-* 日志、分格临时文件和摘要。只在配置、可执行文件、内容三者匹配时复用既有逐源文件。compare 核对两组各六张结果表、两次样本形状诊断，并用 [recheck.py](recheck.py) 独立重算全部 1037 组均值和区间。GCC、标准正态实现、BLAS 或浮点求值变化可能导致逐字节重放不合。不要用 seal 脚本覆盖已记录的结果。
+verify 只读版本化输入，复核预测承诺及表摘要，运行有理短链与穿越复核、汇总、包围和作图。full 依次做 verify、inputs、forecasts、endpoints、compare，各步也可以分别运行。inputs 若无缓存会取 UCI 公共压缩包。无网且无压缩包可略去 inputs，后三步从已封存的矩阵开始。forecasts 将重新生成的两张预报表与冻结表逐字节比较。endpoints 复用 finite/src/driver.py 的调度方式，保留 20 秒心跳、attempt-* 日志、分格临时文件和摘要。只在配置、可执行文件、内容三者匹配时复用既有逐源文件。compare 核对两组各六张结果表、两次样本形状诊断，并用 [recheck.py](recheck.py) 独立重算全部 1037 组均值和区间。GCC、标准正态实现、BLAS 或浮点求值变化可能导致逐字节重放不合。不要用 seal 脚本覆盖已记录的结果。
 
 每格原始数据在 runs/validation/raw/ 或 runs/validation2/raw/。按零起点 id 取两位十进制文件名，每源小端 float64 共 6d+3 个，依次为大步 X,Y、块 X,Y、细步 X,Y，两个重抽差的控制、大步的可预测方差和。对应 .json 记录摘要。图由 [figure.py](figure.py) 读取第二轮封存表，在 runs/validation2/figure.pdf 生成。另可复核旧实验，先依 [旧入口](../README.md) 和 [有限步说明](../finite/RUN.md) 重建 runs/formal/raw 及 runs/finite/raw，再执行下列命令。
 
