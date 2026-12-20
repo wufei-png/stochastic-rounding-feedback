@@ -33,3 +33,25 @@ build/channel: src/channel.cpp src/sim.cpp
 .PHONY: channel
 channel: build/channel
 	$(PY) src/channel.py
+
+.PHONY: verify compare audit explore all-results
+verify:
+	$(PY) src/verify.py
+
+compare:
+	$(PY) src/seal.py
+	$(PY) src/verify.py --compare
+
+audit:
+	$(PY) src/audit.py
+
+explore: channel
+	$(PY) src/explore.py
+	$(PY) src/verify_channel.py
+
+all-results:
+	$(MAKE) formal
+	$(MAKE) compare
+	$(MAKE) audit
+	$(MAKE) explore
+	$(PY) src/plot.py runs/formal/tables runs/formal/figures
