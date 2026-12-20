@@ -1,0 +1,29 @@
+{
+  "after": "c9f16dd11c82bd117271de482457087c01f2c120",
+  "files": {
+    "finite/exploratory/control.csv": "f572536c0b3abd2b79a299aeacd87b4ec4997bb38aeb85f145ba8a5260d3ebce",
+    "finite/exploratory/counts.csv": "ec8d4b9fbc8a40235fa7779bd2b01f7711c8063267f198de99f23e994752f24e",
+    "finite/exploratory/legacy.csv": "3413f3f090f17764a943b290029bcb5af06df856b97b7ea3dafced3656e9316a",
+    "finite/exploratory/regression.csv": "b79913f90872f3e310d543af63d255eeefeceb46af865ee95f5a9ba88c4316c5",
+    "finite/exploratory/small.csv": "81598bce5d82aeb2b381b8ccb501a65a3ee5f9f4382cdfd90dc3c4ecc5ba5481",
+    "finite/exploratory/transmission.csv": "4e25ccc1d2673ef8280187fde12c0827560f0e6b62a7fa97350ede0228217b82",
+    "finite/exploratory/variance.csv": "79eae2a33f6b7e86a5ca5a2067a1af7a6cc96ee033fc827e3cede3bcec460be0",
+    "finite/exploratory/weak.csv": "f00e4835d0f5d3c07635e6c0e47caf20cd51a07b2c525a7180e40bffed4d621a",
+    "finite/extra/bracket.cpp": "a6eb56dba708a93bd679dcd38e7d49165e6286c7b6d3a1c97aea8614ee11aef9",
+    "finite/extra/counts.py": "5df8d64f9b687593d7d2eb8808a6ba508bdedb4c66a395496375c672fcc7cb53",
+    "finite/extra/diagnostics.py": "7957a8686ddd7fd151be4eda1c6c6dc8a87d811e010473f95c9c30a1ad7b8fab",
+    "finite/extra/plot.py": "0df9e2e4cb5047200ebd8fde79bf0a258b998252b8ba49c5621548734efe1c68",
+    "finite/extra/regression.py": "fb939b59c2b9e8235d4e31ff20568dd9b21bb77eed15552263fd141d6b57a1c9",
+    "finite/extra/small.py": "6fc9b62bc1afdd3bae20c65a62f68e365f6d26e8e7da7ec247d5734b925539f0",
+    "finite/extra/transmission.cpp": "76fc6bb21a52723d712a6735e1fc8e8f73c3ed27a57a3781f0df4a57281bf9f0",
+    "finite/extra/transmission.py": "19d66b855f11a5e26ccc46457a6309d666ef3453625e7b55d3217d75bc2daf49",
+    "finite/extra/verify_extra.py": "243b1eb59dea5d7ca5c7f4c5df4f543e0809b4fa370afd9eecfb4539b9febb59",
+    "finite/extra/weak.py": "3fcaa564062e8dbde13d527b31d489f218adf22737fadde98f6513b620685eea",
+    "finite/extra.mk": "bcd752cade9e3c43f55bc0b98640ac360a79cdc6112b0f7d8b73ecaf28b48db3",
+    "finite/figures/channel.png": "e3f5e653da98dca744d3bcc8794cec190435c8205b4771fbd77fbeb0abeb63a9",
+    "finite/figures/rms.png": "6034c4800c6918211003f43bf8820a2fb946bcc8bc7027a669cc6316986f6949",
+    "finite/figures/sparse.png": "42e55b64a8a14248e72aa9de84609f9c16c5a04ebdb964a7c8acf6c2bc055810",
+    "finite/figures/transfer.png": "89a4ca8c27fbbd4a889ab2434e6564de6fd61bd4d67c9d23f38e50233f9fa61b",
+    "finite/figures/weak.png": "e3146fdc7d7db7e4050776691927b73ea9c07424a6979d97b31a7a81bf439140"
+  }
+}
