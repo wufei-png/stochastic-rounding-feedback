@@ -25,3 +25,11 @@ predict:
 
 figures:
 	$(PY) src/plot.py results figures
+
+build/channel: src/channel.cpp src/sim.cpp
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -ffp-contract=off -fopenmp -Wall -Wextra $(ARCH) $< -o $@
+
+.PHONY: channel
+channel: build/channel
+	$(PY) src/channel.py
