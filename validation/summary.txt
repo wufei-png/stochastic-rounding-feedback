@@ -1,0 +1,111 @@
+validation n 1703936 max audit [4.27896650e-15 2.07082615e-16 2.99781901e-16 3.46944695e-18]
+controls
+large_cv []
+fine_cv []
+check []
+controlled
+warn Counter({('1', 'in'): 6, ('0', 'in'): 5, ('1', 'out'): 5})
+Nwarn Counter({('0', 'in'): 10, ('1', 'out'): 3, ('0', 'out'): 2, ('1', 'in'): 1})
+L limit MAE, max, mean 3se [0.01180207 0.04427947 0.        ] Counter({'in': 11, 'out': 5})
+L local MAE, max, mean 3se [0.00398247 0.01102723 0.00371341] Counter({'in': 10, '?': 3, 'out': 3})
+L ind MAE, max, mean 3se [0.01537274 0.03327029 0.00330283] Counter({'out': 9, 'in': 7})
+L zero MAE, max, mean 3se [0.07131011 0.17690864 0.        ] Counter({'out': 16})
+Gamma limit MAE, max, mean 3se [0.02885857 0.07711297 0.        ] Counter({'out': 9, 'in': 5, '?': 2})
+Gamma local MAE, max, mean 3se [0.00428069 0.01855299 0.00410519] Counter({'in': 7, 'out': 5, '?': 4})
+Gamma ind MAE, max, mean 3se [0.02374776 0.07029889 0.00232461] Counter({'out': 15, '?': 1})
+Gamma zero MAE, max, mean 3se [0.04377881 0.16098029 0.        ] Counter({'out': 12, '?': 4})
+same limit MAE, max, mean 3se [0.02797218 0.09578645 0.        ] Counter({'out': 12, '?': 3, 'in': 1})
+same local MAE, max, mean 3se [0.00431085 0.01777098 0.00552496] Counter({'?': 7, 'out': 5, 'in': 4})
+same ind MAE, max, mean 3se [0.02607157 0.09138371 0.00389966] Counter({'out': 11, 'in': 3, '?': 2})
+same zero MAE, max, mean 3se [0.01836807 0.04344862 0.        ] Counter({'out': 14, '?': 2})
+y_warn Counter({('0', 'in'): 16})
+closed_warn Counter({('0', 'in'): 16})
+rms lead MAE, max, mean 3se [0.00486351 0.01461017 0.        ] Counter({'in': 16})
+rms y MAE, max, mean 3se [0.00471612 0.02276453 0.        ] Counter({'in': 16})
+rms closed MAE, max, mean 3se [0.00266259 0.00883088 0.        ] Counter({'in': 16})
+max coefficient discrepancies 4.857073077069174e-12
+data
+L limit MAE, max, mean 3se [0.00014959 0.00103141 0.        ] Counter({'out': 11, '?': 7})
+L local MAE, max, mean 3se [5.670e-06 2.833e-05 1.394e-05] Counter({'?': 12, 'in': 6})
+L ind MAE, max, mean 3se [1.34910e-04 1.11218e-03 1.04000e-05] Counter({'out': 9, '?': 9})
+L zero MAE, max, mean 3se [0.00014959 0.00103141 0.        ] Counter({'out': 11, '?': 7})
+Gamma limit MAE, max, mean 3se [0.00031439 0.00301968 0.        ] Counter({'in': 11, 'out': 6, '?': 1})
+small Counter({'ok': 18}) sensitive: []
+large Counter({'ok': 17, 'miss': 1}) sensitive: []
+Gamma local MAE, max, mean 3se [5.6700e-05 6.5608e-04 2.1020e-05] Counter({'in': 15, '?': 2, 'out': 1})
+small Counter({'ok': 18}) sensitive: []
+large Counter({'ok': 17, 'miss': 1}) sensitive: ['19']
+Gamma ind MAE, max, mean 3se [4.6760e-05 5.6874e-04 1.7970e-05] Counter({'in': 16, '?': 1, 'out': 1})
+small Counter({'ok': 18}) sensitive: []
+large Counter({'ok': 18}) sensitive: []
+Gamma zero MAE, max, mean 3se [0.00046804 0.0024721  0.        ] Counter({'out': 18})
+small Counter({'miss': 13, 'ok': 5}) sensitive: []
+large Counter({'ok': 15, 'miss': 3}) sensitive: []
+same limit MAE, max, mean 3se [0.00021202 0.00241643 0.        ] Counter({'in': 13, 'out': 4, '?': 1})
+same local MAE, max, mean 3se [5.6350e-05 6.3134e-04 2.8570e-05] Counter({'in': 17, 'out': 1})
+same ind MAE, max, mean 3se [1.12310e-04 1.24935e-03 2.28000e-05] Counter({'in': 14, 'out': 3, '?': 1})
+same zero MAE, max, mean 3se [0.00057042 0.00307536 0.        ] Counter({'out': 18})
+y_warn Counter({('0', 'in'): 18})
+closed_warn Counter({('0', 'in'): 18})
+rms lead MAE, max, mean 3se [0.01060808 0.01775113 0.        ] Counter({'in': 18})
+rms y MAE, max, mean 3se [0.00205507 0.0044465  0.        ] Counter({'in': 18})
+rms closed MAE, max, mean 3se [0.00165321 0.00331922 0.        ] Counter({'in': 18})
+max coefficient discrepancies 4.857073077069174e-12
+16 power 0.25 2 L same F Gamma dx dy -85.6 218.0 -8.7 141.1 545.3 402.3
+19 power 0.5 2 L same F Gamma dx dy -823.2 1738.4 -237.5 1152.7 3407.1 2247.1
+22 estate 0.25 2 L same F Gamma dx dy -141.7 319.7 -70.7 248.6 955.4 712.2
+25 estate 0.5 2 L same F Gamma dx dy -203.8 953.4 -37.8 787.4 2744.9 1951.3
+28 red 0.25 2 L same F Gamma dx dy -230.7 736.2 -46.3 551.7 1588.7 1038.9
+31 red 0.5 2 L same F Gamma dx dy -1031.4 3075.4 -428.2 2472.1 7290.1 4785.9
+validation/v2 n 1769472 max audit [3.70317384e-15 1.41969498e-16 3.82072846e-16 1.08420217e-17]
+controls
+large_cv []
+fine_cv []
+check []
+data
+L limit MAE, max, mean 3se [0.00015935 0.00080633 0.        ] Counter({'out': 24, '?': 3})
+L local MAE, max, mean 3se [6.9990e-05 2.4255e-04 6.4090e-05] Counter({'?': 21, 'out': 6})
+L ind MAE, max, mean 3se [7.1590e-05 2.3466e-04 6.2220e-05] Counter({'?': 16, 'out': 11})
+L zero MAE, max, mean 3se [0.00015935 0.00080633 0.        ] Counter({'out': 24, '?': 3})
+Gamma limit MAE, max, mean 3se [0.00082349 0.00463404 0.        ] Counter({'out': 24, '?': 2, 'in': 1})
+small Counter({'ok': 17, 'miss': 6, '?': 4}) sensitive: []
+large Counter({'ok': 21, 'miss': 6}) sensitive: []
+Gamma local MAE, max, mean 3se [7.7830e-05 3.9663e-04 8.2920e-05] Counter({'?': 20, 'in': 6, 'out': 1})
+small Counter({'ok': 23, '?': 4}) sensitive: ['6', '9', '13', '14', '15']
+large Counter({'ok': 27}) sensitive: []
+Gamma ind MAE, max, mean 3se [2.1194e-04 1.1455e-03 6.6410e-05] Counter({'?': 15, 'out': 11, 'in': 1})
+small Counter({'ok': 22, '?': 4, 'miss': 1}) sensitive: ['6', '16']
+large Counter({'ok': 27}) sensitive: []
+Gamma hybrid MAE, max, mean 3se [0.000102   0.00074168 0.00010522] Counter({'?': 18, 'in': 7, 'out': 2})
+small Counter({'ok': 22, '?': 4, 'miss': 1}) sensitive: ['9', '13', '15', '22']
+large Counter({'ok': 26, 'miss': 1}) sensitive: []
+Gamma moment MAE, max, mean 3se [8.3130e-05 3.8423e-04 7.8370e-05] Counter({'?': 18, 'in': 6, 'out': 3})
+small Counter({'ok': 23, '?': 4}) sensitive: ['9', '10', '13']
+large Counter({'ok': 27}) sensitive: ['4', '5']
+Gamma zero MAE, max, mean 3se [0.00039116 0.00158755 0.        ] Counter({'out': 23, '?': 4})
+small Counter({'miss': 16, 'ok': 7, '?': 4}) sensitive: []
+large Counter({'ok': 24, 'miss': 3}) sensitive: []
+same limit MAE, max, mean 3se [0.00074728 0.00413774 0.        ] Counter({'out': 22, '?': 4, 'in': 1})
+same local MAE, max, mean 3se [9.5080e-05 4.0096e-04 9.8590e-05] Counter({'?': 17, 'out': 6, 'in': 4})
+same ind MAE, max, mean 3se [2.55370e-04 1.22082e-03 8.30600e-05] Counter({'out': 19, '?': 5, 'in': 3})
+same hybrid MAE, max, mean 3se [1.0696e-04 9.2153e-04 7.8370e-05] Counter({'?': 15, 'in': 8, 'out': 4})
+same moment MAE, max, mean 3se [1.0696e-04 9.2153e-04 7.8370e-05] Counter({'?': 15, 'in': 8, 'out': 4})
+same zero MAE, max, mean 3se [0.00035942 0.00182603 0.        ] Counter({'out': 23, '?': 4})
+y_warn Counter({('0', 'in'): 22, ('1', 'out'): 4, ('0', '?'): 1})
+closed_warn Counter({('0', 'in'): 22, ('1', 'out'): 4, ('0', '?'): 1})
+rms lead MAE, max, mean 3se [0.02607481 0.09893922 0.        ] Counter({'in': 22, 'out': 4, '?': 1})
+rms y MAE, max, mean 3se [0.0028612  0.00751085 0.        ] Counter({'in': 27})
+rms closed MAE, max, mean 3se [0.00303679 0.00934167 0.        ] Counter({'in': 27})
+max coefficient discrepancies 4.163336342344337e-17
+0 abalone 0.25 2 L same F Gamma dx dy -221.2 -424.8 -51.5 -594.5 3340.2 3930.4
+1 abalone 0.25 4 L same F Gamma dx dy -245.9 -362.7 -15.4 -593.2 4918.8 5517.4
+4 abalone 0.5 2 L same F Gamma dx dy -806.3 -925.8 -263.8 -1468.3 11969.2 13445.7
+5 abalone 0.5 4 L same F Gamma dx dy -782.1 -900.4 -94.9 -1587.6 17641.0 19235.9
+9 auto 0.25 2 L same F Gamma dx dy 58.4 -229.8 -7.8 -163.5 2255.3 2418.5
+10 auto 0.25 4 L same F Gamma dx dy 100.8 -230.0 -13.3 -115.9 3424.4 3540.8
+13 auto 0.5 2 L same F Gamma dx dy 265.8 -121.7 154.5 -10.4 8049.6 7959.8
+14 auto 0.5 4 L same F Gamma dx dy 104.0 255.5 62.0 297.5 12184.2 11921.2
+18 energy 0.25 2 L same F Gamma dx dy 103.0 326.6 96.6 333.0 1941.2 1615.5
+19 energy 0.25 4 L same F Gamma dx dy 94.6 558.9 -52.2 705.8 3080.8 2391.2
+22 energy 0.5 2 L same F Gamma dx dy -243.7 1137.6 397.6 496.4 5777.7 5216.4
+23 energy 0.5 4 L same F Gamma dx dy -241.5 1826.0 254.8 1329.7 8862.6 7558.5
