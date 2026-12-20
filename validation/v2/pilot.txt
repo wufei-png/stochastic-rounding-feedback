@@ -1,0 +1,6 @@
+16 same observed se hybrid observedGamma full clips 205 218 9 123 141 180 0
+19 same observed se hybrid observedGamma full clips 1705 1738 37 1159 1153 1639 0
+22 same observed se hybrid observedGamma full clips 340 320 8 290 249 373 0
+25 same observed se hybrid observedGamma full clips 960 953 26 770 787 856 0
+28 same observed se hybrid observedGamma full clips 709 736 10 515 552 683 2
+31 same observed se hybrid observedGamma full clips 3106 3075 66 2478 2472 3332 17
