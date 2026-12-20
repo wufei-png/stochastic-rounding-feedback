@@ -1,0 +1,24 @@
+# Environments and local caches
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+*.egg-info/
+.env
+.env.*
+.DS_Store
+# Private inputs, local work products and large regenerated outputs
+/local/
+/private/
+/scratch/
+/data/raw/
+/runs/
+/build/
+/dist/
+*.log
+*.f64
+*.pt
+*.safetensors
