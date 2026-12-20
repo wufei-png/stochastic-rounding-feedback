@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-20T17:03:58+00:00",
+  "commit": "4951b637de9dd908bc7eba90e21c4276d21840a9",
+  "python": "3.11.14",
+  "platform": "x86_64",
+  "threads": "6",
+  "stage": "complete",
+  "status": "complete",
+  "exit": 0,
+  "heartbeat": "2026-12-20T17:04:39+00:00",
+  "elapsed_s": 37.62242598299781,
+  "cpu_finished_s": 193.32967,
+  "maxrss_finished_KiB": 284492,
+  "tables": {
+    "audit.csv": "21f111af86966dc524f2a5a28d19ecf992536e089f5cb03baf16ccdd90dd10ff",
+    "differences.csv": "12c78d9b51bb063b33c671b9a44d91a32b5373ff2cb350c2181061cac29d9f3b",
+    "outcomes.csv": "5d8e02132d62aa59021a8d0c2d027b0826e0f2d99625e1e9e6878dbcc55cc217",
+    "raw.csv": "108304737dfa0ea11e2fdd4a91b14643c6bc93df187283e074fd4fe89d437113",
+    "score.csv": "920e40912809f3dde57275586556d00fe3e3d17d3e02318c04f1257c8e2da30d",
+    "summary.csv": "245b596c5bdd1752737d03fd013d27cb805a72b2b74167b8cbc3f05a73da9c51"
+  },
+  "forecast": "f7e3e3678c701e280e3cc08f15b2c1ae1f7f477a"
+}
