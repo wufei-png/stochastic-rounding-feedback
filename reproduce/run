@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# The historical Makefiles are themselves part of the signed commitments.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=4
+export MPLCONFIGDIR="$PWD/.local/mpl" PYTHONPATH=src
+unset PYTHONOPTIMIZE
+py=.venv/bin/python
+
+demo() {
+    python3 examples/four_steps.py "$@"
+}
+check() {
+    "$py" reproduce/record.py
+    (cd history && sha256sum -c --quiet SHA256SUMS)
+    (cd paper/v7 && sha256sum -c --quiet SHA256SUMS)
+    make test verify
+    make -f finite/Makefile verify-finite paired-test
+    make -f finite/extra.mk verify-extra
+    bash validation/replay.sh verify
+    "$py" - <<'PY'
+from pathlib import Path
+from practice import compute
+target = Path("runs/policy")
+compute(target)
+for name in ("precision", "steps", "shape", "writeback"):
+    assert (target / (name+".csv")).read_bytes() == Path("results", name+".csv").read_bytes()
+print("Four policy tables reproduced from aggregate inputs.")
+PY
+    "$py" reproduce/tables.py | tee runs/tables.txt
+    cmp runs/tables.txt evidence/numbers.txt
+    "$py" history/score.py | cmp - evidence/legacy.txt
+    "$py" examples/budget.py
+    "$py" examples/mesh.py
+    "$py" reproduce/figures.py
+}
+compare() {
+    "$py" reproduce/record.py --replay
+    sha256sum -c --quiet evidence/earlier-replay.sha256
+    echo "All 67 earlier endpoint files match the integration-time SHA-256 reference."
+    "$py" reproduce/tables.py --replay | tee runs/replayed-tables.txt
+    cmp runs/replayed-tables.txt evidence/numbers.txt
+    "$py" history/score.py --replay | cmp - evidence/legacy.txt
+    "$py" examples/budget.py --replay
+    "$py" reproduce/figures.py --replay
+}
+case "${1:-check}" in
+    demo) shift; demo "$@" ;;
+    check) check ;;
+    tables) python3 reproduce/tables.py ;;
+    figures) "$py" reproduce/figures.py ;;
+    airfoil) "$py" examples/airfoil.py ;;
+    inputs|legacy|initial|finite|validation|forecast) bash reproduce/experiments "$1" ;;
+    papers) shift; bash reproduce/papers "$@" ;;
+    compare) compare ;;
+    full)
+        demo
+        check
+        bash reproduce/experiments all
+        compare
+        bash reproduce/papers
+        git diff --exit-code --quiet HEAD --
+        echo "Full reproduction passed"
+        ;;
+    *) echo 'usage: bash reproduce/run demo|tables|check|airfoil|inputs|legacy|forecast|initial|finite|validation|figures|compare|papers|full' >&2; exit 2 ;;
+esac

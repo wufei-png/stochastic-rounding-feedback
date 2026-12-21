@@ -1,0 +1,295 @@
+\section{Breaking the cancellation while keeping the kink}\label{sec:family}
+
+In~\eqref{eq:matrix} take unit grids, $x_0=a={(1/2,0,0,0)}^\top$,
+$r=0$ and $C=M_\varepsilon$. The reference stays at $a$, with
+coordinate 4 at the kink. At $\varepsilon=0$, $\mathbf e_4\perp\V$.
+For fixed $\varepsilon\ne0$ the source generates the whole space.
+Indeed, put $B_*=M_\varepsilon-I$. Then $B_*^2\mathbf e_1$ is a
+multiple of $\mathbf e_1$ plus $\varepsilon b_-/4$. Hence $\V$
+contains $b_-$, then $B_*b_-=\mathbf e_4/2$, and finally
+$b_+=4(B_*\mathbf e_1-\varepsilon\mathbf e_4)$.
+By Corollary~\ref{cor:structure} both the transport and risk
+coefficients at scale $h^{3/4}$ vanish for each such fixed
+perturbation. How does the risk error change as the link weakens
+with the mesh?
+
+\subsection{Transition function and relative asymptotics}
+
+Two fluctuations compete at the kink. The direct input along
+the new edge has size $|\varepsilon|\sqrt h$, while feedback
+through coordinates 2 and 3 has size $h^{3/4}$. To describe them,
+write
+$K^\varepsilon(t)=\exp(-tM_\varepsilon)M_\varepsilon$ and set
+\[
+ k_j(t)=K^0_{4j}(t),\qquad
+ \ell(t)=\left.\partial_\varepsilon K^\varepsilon_{41}(t)
+                                                   \right|_{\varepsilon=0}.
+\]
+By the invariant spaces in Section~\ref{sec:examples},
+$k_1\equiv0$. Also $\ell(0)=1$ and $k_2(0)=-k_3(0)=1/4$.
+The kernel derivative gives the first-order response to the
+direct input. Using the processes in~\eqref{eq:pair}
+at $\varepsilon=0$, define
+\begin{equation}\label{eq:bridge}
+ \begin{aligned}
+ \Lambda_s&=-\tfrac12\int_0^s\ell(\tau-t)\sd W_{0,1}(t),&
+ V_s&=\tfrac14\int_s^\tau\ell{(\tau-t)}^2\sd t,\\
+ F_s&=\sum_{j=2,3}k_j{(\tau-s)}^2|G_{0,j}(s)|,&
+ B_s&=\int_0^s F_t\sd t .
+ \end{aligned}
+\end{equation}
+The first row gives the accumulated direct input and its remaining
+variance. The second gives the feedback variance rate and its
+integral, conditional on $W_0$. Put $H=G_{1,4}(\tau)$ and
+$B=B_\tau$. Given $W_0$, $H$ has law $N(0,B)$ since $k_1=0$
+and $G_{0,4}=0$. Define
+\begin{equation}\label{eq:transition}
+ \Psi(c)=\E\big[|c\Lambda_\tau+H|-|c\Lambda_\tau|\big],\qquad
+ K_{\rm out}= f_{\Lambda_\tau}(0)\,\E[B\mid\Lambda_\tau=0],
+\end{equation}
+using the continuous conditional version identified below.
+
+\begin{thm}[A direct perturbation]\label{thm:family}
+For the family~\eqref{eq:matrix} just specified, $\Psi$ is even,
+continuous and strictly positive. It decreases strictly for $c\ge0$.
+Moreover $\Psi(0)=\E|H|$ and $c\Psi(c)\to K_{\rm out}\in(0,\infty)$
+as $c\to+\infty$. Under~\eqref{eq:regime} set
+\[
+ u=|\varepsilon|\longrightarrow0,\qquad c=u/h^{1/4},\qquad
+ \lambda=\eta/h=1/R .
+\]
+Along every such joint sequence, allowing $u=0$,
+\begin{equation}\label{eq:single}
+ \Xi_{R,\eta}\sim \tfrac12 h^{3/4} \Psi(c).
+\end{equation}
+If $R\ge2$ eventually, then
+\begin{equation}\label{eq:relative}
+ \Gamma\sim \frac{h^{3/4}}2
+ \left[\Psi(c)-\lambda^{3/4}\Psi\big(c/\lambda^{1/4}\big)\right]
+ \ \asymp\ \frac{h}{h^{1/4}+u}.
+\end{equation}
+In particular, in the outer regime $c\to\infty$, $u\to0$,
+\begin{equation}\label{eq:outer}
+ \Xi_{R,\eta}=\frac{h}{2u}K_{\rm out}+o(h/u),\qquad
+ \Gamma=\frac{h-\eta}{2u}K_{\rm out}+o(h/u).
+\end{equation}
+\end{thm}
+
+At $u=0$ we recover the coefficient in Section~\ref{sec:examples}.
+At $u\asymp h^{1/4}$ the two fluctuations are comparable.
+As $c\to\infty$, an $o(h^{3/4})$ error can exceed the leading
+term. We therefore supplement Lemma~\ref{lem:joint} with a
+signed estimate for the discrete chain (Lemma~\ref{lem:weak}).
+For fixed $u>0$, Theorem~\ref{thm:regular} instead gives the
+coefficient at order $h$ when $Nh=\tau$.
+
+\subsection{The continuous coefficient}\label{sec:constant}
+
+Write $\phi_v$ for the centred normal density of variance $v>0$
+and $\Phi$ for the standard normal distribution function. For a
+standard normal $Z$ and $x\ge0$, the excess
+$\E|x+\sqrt b Z|-x$ for $b>0$ is strictly positive and has right
+derivative $-2\Phi(-x/\sqrt b)$. Since $k_2$ has only isolated
+zeros and $S_{22}(s)>0$ for $s>0$,~\eqref{eq:bridge} gives $F_s>0$
+almost surely for almost every $s\in(0,\tau)$. Hence $B_s>0$
+almost surely for each $0<s\le\tau$.
+Also $\var\Lambda_\tau=V_0>0$. Conditioning on $W_0$ and using
+$\E|H|<\infty$ now gives all the stated shape properties of $\Psi$.
+
+Differentiating the Gaussian convolution in its variance gives
+\[
+ \E|x+\sqrt b Z|-|x|=\int_0^b\phi_v(x)\sd v .
+\]
+First condition on the entire path of $W_0$ to integrate out
+$H$, applying this identity at $c\Lambda_\tau$ with variance $B$.
+Substitute $v=B_s$ and use Tonelli's theorem. Now condition only
+on $\mathcal F_s^0=\sigma(W_0(t):0\le t\le s)$. This fixes
+$F_s,B_s$ and $\Lambda_s$, while $\Lambda_\tau-\Lambda_s$ is
+independent of $\mathcal F_s^0$ with law $N(0,V_s)$. Thus for
+$c>0$ and $0<s<\tau$,
+\[
+ c\,\E[\phi_{B_s}(c\Lambda_\tau)\mid\mathcal F_s^0]
+     =\phi_{V_s+B_s/c^2}(\Lambda_s).
+\]
+It follows that
+\begin{equation}\label{eq:continuous}
+ c\Psi(c)=\int_0^\tau \E\!\left[F_s\phi_{V_s+B_s/c^2}(\Lambda_s)\right]\sd s
+ \ \longrightarrow\
+ \int_0^\tau \E[F_s\phi_{V_s}(\Lambda_s)]\sd s .
+\end{equation}
+Indeed, $V_s\gtrsim\tau-s$ and $\sup_s\E F_s<\infty$, so the
+integrand is bounded by $C_*{(\tau-s)}^{-1/2}$.
+The same conditioning gives the density of $\Lambda_\tau$
+weighted by $B$ as
+$x\mapsto\int_0^\tau\E[F_s\phi_{V_s}(x-\Lambda_s)]\sd s$.
+The integrable bound above gives continuity. Dividing by
+$f_{\Lambda_\tau}(x)$ specifies the continuous version of the
+conditional expectation in~\eqref{eq:transition}. At zero we obtain
+$K_{\rm out}\in(0,\infty)$ as the limit in~\eqref{eq:continuous}.
+
+Conditioning on the direct input changes the coefficient even
+though $\E[H\Lambda_\tau]=0$. Put $v_\Lambda=V_0$ and
+$a_j(s)=\cov(G_{0,j}(s),\Lambda_\tau)$. Gaussian regression gives
+\begin{equation}\label{eq:integral}
+ K_{\rm out}=\phi_{v_\Lambda}(0)\sqrt{\frac2\pi}
+ \int_0^\tau\sum_{j=2,3} k_j{(\tau-s)}^2
+      \sqrt{S_{jj}(s)-a_j{(s)}^2/v_\Lambda}\sd s .
+\end{equation}
+For example,
+$a_2(s)=\tfrac14\int_0^s K^0_{21}(s-t)\ell(\tau-t)\sd t$
+is nonzero for all sufficiently small positive $s$. The first
+factor in the integrand is then positive. By analyticity and
+$\ell(0)=1$, the second has a fixed nonzero sign on a sufficiently
+short open interval immediately to the left of $\tau$. Since $k_2$ has only isolated zeros,
+$K_{\rm out}<f_{\Lambda_\tau}(0)\E B$. Making the mixing variance
+independent of the direct input would overstate the coefficient.
+
+\subsection{Matching the fixed-link calculation}
+
+Write $\mathcal B_\varepsilon,\mathcal D_\varepsilon$ for the
+coefficients in Section~\ref{sec:regular} at a fixed nonzero link.
+Taking the mesh limit first and then $u\downarrow0$ gives
+\begin{equation}\label{eq:match}
+ 2u\mathcal B_\varepsilon\longrightarrow K_{\rm out},
+ \qquad 2u(\mathcal B_\varepsilon+\mathcal D_\varepsilon)
+       \longrightarrow K_{\rm out}.
+\end{equation}
+Indeed, analytic differentiation of $K^\varepsilon$ and the
+stochastic integral isometry give
+$G^\varepsilon_{0,4}(\tau)/\varepsilon\to\Lambda_\tau$ in $L^2$
+under the same $W_0$. The regression variances for inputs 2
+and 3 in row 4 of~\eqref{eq:conditional} therefore converge to
+those given $\Lambda_\tau=0$. They are bounded by the marginal
+variances, and the input standard deviation for coordinate 4
+is $O(u)$ uniformly in time. Dominated convergence now gives
+$u\beta_4\to K_{\rm out}$ by~\eqref{eq:integral}.
+The other rows and~\eqref{eq:drift} remain bounded.
+For $R=2$ the coefficient of $\Gamma/h$ at fixed link is
+$(\mathcal B_\varepsilon+\mathcal D_\varepsilon)/2$,
+whereas the same-interval difference divided by $h$ has
+coefficient $\mathcal D_\varepsilon/2$.
+The iterated limits~\eqref{eq:match} agree with~\eqref{eq:outer}
+but leave its joint remainder to be proved.
+
+\subsection{Relation to the nested simulation bias}
+
+We next relate the continuous coefficient in~\eqref{eq:continuous}
+to the boundary variance formula of Gordy and Juneja~\cite{gj}.
+We use the numbering of their 2008 paper. Let $\xi$ determine an outer variable $Y_*$, and let $Z_i$
+be conditionally independent, identically distributed, centred
+errors given $\xi$. Write $\widetilde Y=Y_*+n^{-1}\sum_{i=1}^n Z_i$.
+Their equation (3) defines
+\[
+ \Theta(b)=\tfrac12 f_{Y_*}(b)
+       \E[\var(Z_1\mid\xi)\mid Y_*=b].
+\]
+Under their Assumption~1, Proposition~3 and Appendix~A.4 give
+the bias for $y\mathbf1_{\{y>b\}}$ as
+$(\Theta(b)-b\Theta'(b))/n+O(n^{-3/2})$.
+For ${(y-b)}_+$ we must subtract $b$ times the bias in the tail
+probability. Their Proposition~1 gives this latter bias as
+$-\Theta'(b)/n+O(n^{-3/2})$. At $b=0$ the truncated first
+moment already equals the expectation of the positive part.
+Since the errors are centred, $|y|=2y_+-y$ gives the
+absolute-value coefficient $2\Theta(0)$.
+
+Take $\xi=(\Lambda_\tau,B)$, $Y_*=\Lambda_\tau$ and
+$Z_i=\sqrt B\,Z_i^*$ where the $Z_i^*$ are independent standard
+normals, also independent of $\xi$. The pair $(Y_*,\sqrt n(\widetilde Y-Y_*))$
+then has the law of $(\Lambda_\tau,H)$ for every $n$.
+Appendix~\ref{app:density} verifies their density hypothesis for
+this continuous pair. Consequently
+\[
+ \Psi(\sqrt n)=\sqrt n\,(\E|\widetilde Y|-\E|Y_*|)
+           =2\Theta(0)/\sqrt n+O(n^{-1}).
+\]
+Thus the absolute-value coefficient is $K_{\rm out}=2\Theta(0)$,
+in agreement with the direct calculation in~\eqref{eq:continuous}.
+The slope jump $J_4=1$ supplies a factor $1/2$ in~\eqref{eq:kink},
+so the risk coefficient is $\Theta(0)$.
+
+The sample size $n$ belongs to the continuous construction.
+The laws in Section~\ref{sec:model} have finite support and the
+feedback innovations depend on the past. We estimate the signed
+difference at scale $h/u$ directly in Section~\ref{sec:outer}.
+
+\subsection{An additional coordinate for the direct input}
+
+By Lemma~\ref{lem:block} we may use steps of length $h$ with fresh
+draws at a cost of $O(h)$ in $\Xi_{R,\eta}$. Suppress hats until
+Section~\ref{sec:outer}. The discrete propagation weights are
+\[
+ w_{k,ij}^\varepsilon={(A_h^{N-1-k}M_\varepsilon)}_{ij},
+ \qquad A_h=I-hM_\varepsilon,\quad 0\le k<N .
+\]
+Invariance gives $w_{k,41}^0=0$. Uniformly in $k$,
+\begin{equation}\label{eq:factor}
+ \frac{w_{k,41}^\varepsilon}{\varepsilon}
+       =\ell((N-1-k)h)+O(u+h),
+\end{equation}
+where at zero the quotient denotes the derivative. To see this,
+put $E_*=\partial_\varepsilon M_\varepsilon$ and $l=N-1-k$.
+Differentiating the matrix power gives
+\[
+ \partial_{\varepsilon}(A_h^{l}M_\varepsilon)
+  =A_h^l E_*-
+     h\sum_{j=0}^{l-1}A_h^j E_* A_h^{l-1-j}M_\varepsilon .
+\]
+For $lh$ bounded this differs by $O(h)$ from the derivative of
+$K^\varepsilon(lh)$, since the sum approximates the integral
+obtained by differentiating the matrix exponential. Differentiating
+again gives a bound $C_*(lh+l^2h^2)$. Taylor expansion at zero
+proves~\eqref{eq:factor}. Approximating the derivative avoids a term
+of order $h/u$ from dividing the discretisation error by the
+perturbation.
+
+Put $\ell_{h,k}=w_{k,41}^\varepsilon/\varepsilon$ with the same
+convention at zero. The independent symmetric signs
+$\sigma_k=2e_1(a,U_k)$ drive the direct input
+\[
+ \Lambda_{h,k}=-\frac{\sqrt h}{2}\sum_{l<k}\ell_{h,l}\sigma_l .
+\]
+In particular $Y_{N,4}=\varepsilon\sqrt h\,\Lambda_{h,N}$,
+including at $\varepsilon=0$. The convergence in~\eqref{eq:joint}
+holds jointly with $\Lambda_{h,k}\Rightarrow\Lambda_s$ whenever
+$0\le k\le N$ and $kh\to s\in[0,\tau]$.
+Indeed, use $Y-m$ for the first component in Lemma~\ref{lem:joint}.
+Put $Z_k^Y=(Y_k-a)/\sqrt h$.
+The innovations of $Z_k^Y$ and $\Lambda_{h,k}$ are both multiples
+of $-\sqrt h\,\sigma_k/2$. For the forward differences, conditionally
+on $\mathcal F_k$,
+\[
+ \cov_k(\Delta Z_k^Y,\Delta\Lambda_{h,k})
+   =\tfrac h4 M_\varepsilon\mathbf e_1 \ell_{h,k},\qquad
+ \var_k(\Delta\Lambda_{h,k})=\tfrac h4 \ell_{h,k}^2 .
+\]
+By~\eqref{eq:factor}, $\ell_{h,k}\to\ell(\tau-s)$ for $k<N$
+and $kh\to s$.
+The cross covariance of either innovation with the second layer
+is bounded by $C_*h^{3/4}|X_k-a|$ by~\eqref{eq:twopoint}, giving
+an expected sum of norms $O(h^{1/4})$. In the second-layer
+covariance rate, replacing $(X_k-a)/\sqrt h$ by $Z_k^Y$ costs
+$O(h^{1/4})$ in $L^1$ by~\eqref{eq:momD}. The added coordinate
+has zero drift and jumps of order $\sqrt h$. Extending its
+coefficients by their last value, the argument of
+Lemma~\ref{lem:joint} now gives joint convergence with the
+\emph{same} $W_{0,1}$ driving the first layer and~\eqref{eq:bridge}.
+
+For bounded $c$, take a subsequence along which the signed
+ratio $\varepsilon/h^{1/4}\to c_*$. Then
+\[
+ h^{-3/4}(X_{N,4},Y_{N,4})\ \Longrightarrow\
+              (c_*\Lambda_\tau+H,c_*\Lambda_\tau).
+\]
+The difference of the two absolute values in these units is
+uniformly integrable by~\eqref{eq:momD}. Its expectation tends to $\Psi(c_*)$.
+In the original units the polynomial part contributes $O(h)$
+by centring and the second moment bounds. The kinks in coordinates
+2 and 3 contribute $O(h)$ uniformly by Lemma~\ref{lem:weak} below. Coordinate 1 is
+inside a cell at the reference, and the localisation in
+Section~\ref{sec:observations} is uniform here. Evenness and
+continuity of $\Psi$ give
+\begin{equation}\label{eq:bounded}
+ \Xi_{1,h}=\tfrac12 h^{3/4}\Psi(c)+o(h^{3/4})
+ \qquad\text{for bounded }c .
+\end{equation}

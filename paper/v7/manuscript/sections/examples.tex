@@ -1,0 +1,216 @@
+\section{Spectral criteria, minimum dimensions and masking}\label{sec:examples}
+
+\subsection{Which directions are missing?}
+
+Join distinct indices if $M_{ij}\ne0$ and let $\mathcal C$ be the
+coordinate span of the components containing a source. This matrix
+graph and the propagation graph of Section~\ref{sec:fixed} have
+the same components. Every matrix edge is a propagation edge, and
+powers of $M$ preserve the blocks. Distances can differ because
+one propagation edge can represent a higher power of $M$.
+
+\begin{cor}[Full observation]\label{cor:structure}
+Under Theorem~\ref{thm:fixed}, take $L=I$ and $C_{ii}>0$ for all $i$.
+At scale $h^{3/4}$ the synchronous coefficient is positive exactly
+when $\mathcal C\ne\{0\}$. The $W_p$ coefficient is positive exactly
+when $\V\subsetneq\mathcal C$. The risk coefficient is positive
+exactly when $\mathcal C\cap\V^\perp$ contains a coordinate vector
+$\mathbf e_i$.
+\end{cor}
+
+\begin{proof}
+Block invariance gives $\V\subseteq\mathcal C$. The first claim
+follows from the definition of $\mathcal C$. If $\V=\mathcal C$,
+then $\V_j\subseteq\V$ at depth one, so the transport coefficient
+vanishes. Conversely, if it vanishes then $\mathbf e_j\in\V_j\subseteq\V$
+at depth one. All other axes are orthogonal to $\V$ by
+Lemma~\ref{lem:span}. Hence $\V$ is an $M$-invariant coordinate
+space containing the sources. Following matrix edges from the
+sources shows that $\mathcal C\subseteq\V$.
+
+Finally, $\mathbf e_i\in\mathcal C\cap\V^\perp$ means
+$1<d_i<\infty$. A shortest propagation path to such a vertex
+passes through a vertex of depth two, possibly $i$ itself.
+Conversely, every vertex of depth two supplies such an axis.
+The last claim now follows from~\eqref{eq:risk}.
+\end{proof}
+
+Thus an axis orthogonal to $\V$ in a component containing a
+source guarantees a risk term somewhere in that component.
+With positive diagonal weights, the kink on that axis itself
+contributes precisely at depth two.
+
+For Lebesgue almost every positive definite $M$ in the space of
+real symmetric matrices, each axis is cyclic, so $\V_j=\mathbb R^d$
+for every $j$. Indeed, the columns $M^l\mathbf e_j$, $0\le l<d$,
+lie in $\V_j$ and their determinant is a nonzero polynomial in
+the entries of $M$. To see this, order the coordinates with $j$
+first and take the positive definite tridiagonal matrix with
+diagonal one and adjacent entries $1/4$. The columns form a
+triangular matrix with diagonal $1,1/4,\ldots,4^{1-d}$.
+Outside the union of these polynomial zero sets, any one source
+generates the whole space. Both the transport and risk coefficients
+then vanish, as they also do without sources.
+
+\subsection{Examples in the minimum dimensions}\label{sec:minima}
+
+Take unit grids, $x_0=a={(1/2,0,\ldots,0)}^\top$, $C=M$ and $r=0$.
+Coordinate 1 is the only source. In one dimension take $M=1$, so
+$S_{11}(s)=(1-\exp(-2s))/8$. With $A=1$ the second-moment
+formula in the proof of Lemma~\ref{lem:span} has a positive
+integrand at every interior point. Thus one dimension suffices for a
+synchronous $h^{3/4}$ term.
+Since $\V=\mathbb R$, $W_p(X_N,Y_N)=o(h^{3/4})$ for every
+fixed finite $p$ when $R=1$. The supports can nevertheless
+be disjoint. For $h=1/N$ and $N\ge2$, $2(X_N-a)/h$ is an integer
+because the rounded values are integral, whereas
+\[
+ 2(Y_N-a)/h=\sum_{j=0}^{N-1}\sigma_j{((N-1)/N)}^j,
+ \qquad \sigma_j\in\{-1,1\}.
+\]
+After multiplication by $N^{N-1}$ the first quantity is zero
+modulo $N$. In the second only the last term survives, giving
+$\pm1$ modulo $N$. The total variation distance (supremum over
+events) is therefore one at every such mesh.
+
+To find the minimum dimension for transport, let $s$ be the
+number of sources in a general fixed system.
+A positive coefficient in~\eqref{eq:wp} requires at least two
+non-sources of depth one. Indeed, by Theorem~\ref{thm:fixed} some
+depth-one $j$ has $L\V_j\not\subseteq L\V$, so $\V_j\not\subseteq\V$.
+Since $\V$ is $M$-invariant, $\mathbf e_j\notin\V$. Yet some $v\in\V$ has $v_j\ne0$ by Lemma~\ref{lem:span}.
+Subtract the components along the source axes, all of which
+belong to $\V$. A second non-source coordinate must remain
+nonzero, since otherwise $\mathbf e_j\in\V$. This second
+non-source also has depth one. Thus $d\ge s+2\ge3$.
+
+Use the family~\eqref{eq:matrix} and write
+$b_\pm=\mathbf e_2\pm\mathbf e_3$.
+For the three-dimensional example, take $M$ and $C$
+to be the upper left $3\times3$ block of $M_\varepsilon$.
+Then $\V=\operatorname{span}\{\mathbf e_1,b_+\}$ and $M b_-=b_-$.
+The single source drives coordinates 2 and 3 equally, so
+$Y_{k,2}=Y_{k,3}$ at every step. The original recursion rounds
+them independently, giving
+\[
+ \var(b_-^\top G_1(\tau)\mid W_0)
+ =\int_0^\tau \exp(-2(\tau-s))
+       \big(|G_{0,2}(s)|+|G_{0,3}(s)|\big)\sd s>0
+\]
+almost surely by Fubini, since both coordinates are nondegenerate
+Gaussians at positive times. Thus the full-vector transport
+coefficient is positive. Every coordinate has depth one, so all coordinate
+transport coefficients vanish, as does $c_1$. Neither $\mathbf e_2$
+nor $\mathbf e_3$ belongs to $\V$, yet neither is orthogonal to it.
+A small nonzero $M_{23}=M_{32}$ preserves both invariant spaces,
+so even a matrix without zero entries can have $\V\subsetneq\mathcal C$.
+
+For $c_1>0$ we need a vertex $i$ of depth two. To see why this
+requires an extra dimension, take a shortest propagation path
+$y,j,i$ from a source. There are positive integers $l,n$ with
+${(M^l)}_{ij}{(M^n)}_{jy}\ne0$.
+But the absence of an edge from $y$ to $i$ gives
+\[
+ 0={(M^{l+n})}_{iy}=\sum_k{(M^l)}_{ik}{(M^n)}_{ky}.
+\]
+Cancellation requires at least two nonzero summands. Each such
+index $k$ has depth one by its edge to $y$ and cannot be a source
+by its edge to $i$.
+Counting $i$ as well gives $d\ge s+3\ge4$.
+
+The full matrix in~\eqref{eq:matrix} attains equality at
+$\varepsilon=0$. The spans of $(\mathbf e_1,b_+)$ and $(b_-,\mathbf e_4)$
+are orthogonal and invariant. The first is the propagation space
+of the source. The fourth axis is orthogonal to it, yet vertex 4
+is adjacent to both 2 and 3. Thus the depths are $(1,1,1,2)$ and $Y_{k,4}=0$.
+Now $c_1=\E|G_{1,4}(\tau)|/2>0$. Four is therefore the minimum
+dimension for a nonzero $h^{3/4}$ term in the expected loss
+difference after fresh rounding.
+
+\begin{cor}[Nonconstant reference]\label{cor:moving}
+In Theorem~\ref{thm:fixed} take $x_0\ne a$, $L=I$, $C=M$ and $r=0$.
+The least dimensions for positive limits
+in~\eqref{eq:strong},~\eqref{eq:wp} and~\eqref{eq:risk}
+are $1$, $4$ and $5$, respectively.
+\end{cor}
+
+\begin{proof}
+Since $M$ is invertible, $m'(0)=-M(x_0-a)\ne0$, so there is a
+source and~\eqref{eq:strong} is positive even in dimension one.
+If $y$ is the only source, then $m(t)-a$ lies on the $y$-axis
+because every non-source stays at its target. Differentiating
+at zero shows that $M\mathbf e_y\in\mathbb R\mathbf e_y$. Thus $y$ is
+isolated and $\V=\mathcal C$. The other two limits can therefore
+be positive only if there are at least two sources, giving
+$d\ge4$ and $d\ge5$, respectively.
+
+To attain these bounds, we split the original source into two
+coordinates. Start from the three-dimensional example or from
+the matrix in~\eqref{eq:matrix} at $\varepsilon=0$. In dimension $d+1$ write
+$f_\pm=(\mathbf e_1\pm\mathbf e_2)/\sqrt2$ and let the isometry
+$\iota$ send $\mathbf e_1$ to $f_+$ and each remaining
+$\mathbf e_j$ to $\mathbf e_{j+1}$. Set
+\[
+ \widetilde M=\iota M\iota^\top+f_-f_-^\top,\qquad
+ \widetilde a=0,\qquad \widetilde x_0=f_-/2 .
+\]
+This gives $M$ on the isometric copy and eigenvalue one on its
+orthogonal complement, hence positive definiteness. For $j\ge2$,
+$\widetilde M_{1,j+1}=\widetilde M_{2,j+1}=M_{1j}/\sqrt2$,
+so the graph remains connected. Round the standard coordinates
+independently on unit grids and take $C=\widetilde M$, $r=0$. The path
+$\exp(-t)f_-/2$ has exactly two sources, 1 and 2. Their axes span
+the same plane as $f_+,f_-$. Since $\widetilde M\iota=\iota M$,
+the new propagation space is
+\[
+ \widetilde{\V}=\iota\V\oplus\mathbb R f_-=
+ \operatorname{span}\{\mathbf e_1,\mathbf e_2,\mathbf e_3+\mathbf e_4\}.
+\]
+It is perpendicular to $\mathbf e_3-\mathbf e_4$ in both examples
+and also to $\mathbf e_5$ in dimension five. The latter vertex
+has depth two via vertex 3. Corollary~\ref{cor:structure} now
+gives a positive transport coefficient in dimension four and
+a positive risk coefficient in dimension five.
+\end{proof}
+
+\subsection{What the total change in loss measures}\label{sec:mask}
+
+To complete Proposition~\ref{prop:min}, note that both schemes
+in $\Delta_D$ have the same discrete reference $m_T$. Only the
+interval between draws changes. From any subsequence extract one
+on which $\eta/h\to\lambda_*$ and, for every $i\in\mathcal I$,
+$z_{i,h}=(m_{T,i}-b_i)/\sqrt h\to z_i\in[-\infty,\infty]$.
+Applying Lemma~\ref{lem:joint} at both intervals gives, for $D=X,Y$,
+\begin{equation}\label{eq:common}
+ \frac{\Delta_D}{\sqrt h}\ \longrightarrow\
+ \frac12\sum_{\substack{i\in\mathcal I\\ |z_i|<\infty}}
+ J_i\,\E\big[|z_i+G_{0,i}(\tau)|
+              -|z_i+\sqrt{\lambda_*}G_{0,i}(\tau)|\big].
+\end{equation}
+Only marginal expectations enter this comparison, so we can use
+the same Gaussian variable in both terms. In~\eqref{eq:kink} the
+expected change in the polynomial is $O(h)$ by Lemma~\ref{lem:block},
+centring for steps with fresh draws
+and the second moment bound. To handle possibly unbounded
+offsets, subtract $|z_{i,h}|$ from each rescaled absolute value
+before passing to the limit. The resulting terms are
+uniformly integrable, and at infinite offsets their limiting
+expectations vanish by centring. Formula~\eqref{eq:common} also
+covers $\lambda_*=0$.
+
+When $C=M$, each summand is nonnegative. To see this, add
+independent centred Gaussian noise to match the larger variance
+and apply Jensen's inequality conditionally. For every non-source $j$ of depth one,
+$m_{T,j}=a_j=b_j$ by Lemma~\ref{lem:span}, so $z_{j,h}=0$.
+Its contribution alone is
+$J_j(1-\sqrt{\lambda_*})\sqrt{S_{jj}(\tau)/(2\pi)}$.
+Since $\lambda_*\le1/2$ when $R\ge2$ eventually, this proves~\eqref{eq:mask} along every subsequence. The upper bounds follow
+from Lipschitz continuity on the bounded state set and the moment
+estimates. Equation~\eqref{eq:gammafixed} proves the ratio assertion.
+
+In~\eqref{eq:matrix} at $\varepsilon=0$ only coordinates 2 and 3
+contribute to~\eqref{eq:common}. At this same parameter, taking
+$C=\mathbf e_4\mathbf e_4^\top$, $r=0$, gives $\Delta_Y=0$ exactly
+since $Y_{k,4}=0$ for both schemes, while
+the coefficient of $\Gamma$ in~\eqref{eq:gammafixed} is unchanged.
+The common term thus depends on which loss we evaluate.

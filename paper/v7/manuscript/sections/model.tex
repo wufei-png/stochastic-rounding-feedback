@@ -1,0 +1,162 @@
+\section{The approximation and the observations}\label{sec:model}
+
+\subsection{Reading the state on a grid}
+
+Fix a real symmetric positive definite $d\times d$ matrix $M$ and
+$x_0,a\in\mathbb R^d$. We store the state exactly and evaluate
+the gradient of ${(x-a)}^\top M(x-a)/2$ at a rounded copy.
+On the unbounded grid with spacings $g_i>0$ put
+\begin{equation}\label{eq:round}
+ Q_i(x,U)=g_i\lceil x_i/g_i-U_i\rceil,\qquad e(x,U)=Q(x,U)-x.
+\end{equation}
+For fixed $x$ and independent uniforms $U_i$ on $(0,1)$, the
+residuals are independent and centred. Their variances are
+\[
+ v_i(x)=g_i^2 p_i(x)(1-p_i(x)),\qquad
+ p_i(x)=x_i/g_i-\lfloor x_i/g_i\rfloor .
+\]
+Each variance is $g_i$-Lipschitz in $x_i$, including at grid points.
+
+Draw independent copies $U_b$ of $U$ for blocks $0\le b<N$.
+Use the same draw throughout the $R$ updates in block $b$.
+Start all three recursions at $x_0$ and write $A_s=I-sM$.
+For $bR\le k<(b+1)R$, we have
+\begin{equation}\label{eq:chains}
+ \begin{aligned}
+ m_{k+1}&=a+A_\eta(m_k-a),\\
+ X_{k+1}&=a+A_\eta(X_k-a)-\eta M e(X_k,U_b),\\
+ Y_{k+1}&=a+A_\eta(Y_k-a)-\eta M e(m_k,U_b).
+ \end{aligned}
+\end{equation}
+Thus $X_{k+1}=X_k-\eta M(Q(X_k,U_b)-a)$. The approximation $Y$
+changes only the evaluation point of the residual. Within a block
+$X_k$ may already depend on $U_b$. The residuals in $Y$ are
+exogenous because the points $m_k$ are deterministic, although
+their laws may vary over time and they share a draw within each
+block.
+
+Bounded residuals and the linear dynamics keep all states bounded
+on finite time intervals. Only finitely many rounded values can
+occur, and their histories determine the states. Hence both
+terminal laws have finite support at each mesh.
+
+We consider sequences with
+\begin{equation}\label{eq:regime}
+ T=NR,\qquad h=R\eta\downarrow0,\qquad
+ \tau_h=Nh=T\eta\longrightarrow\tau\in(0,\infty).
+\end{equation}
+The positive integer $R$ may vary. All schemes end at $\tau_h$
+and each uses its own discrete Euler reference. The continuous
+trajectory and propagation kernel are given by
+\[
+ P(t)=\exp(-tM),\qquad m(t)=a+P(t)(x_0-a),\qquad K(t)=P(t)M.
+\]
+For fixed $1\le p<\infty$ write $\|Z\|_p={(\E|Z|^p)}^{1/p}$,
+using the Euclidean norm. Constants $C_*,C_p$ may change and
+depend on the fixed model, $p$ and the time horizon, uniformly
+in $R$. Write $\lesssim$ for a bound up to such a constant and
+$\asymp$ for bounds in both directions.
+
+\subsection{Three ways to assess the error}
+
+The synchronous error $\|X_T-Y_T\|_p$ uses the shared draws
+in~\eqref{eq:chains}. For any fixed linear map $L$ into a
+finite-dimensional Euclidean space, $W_p(LX_T,LY_T)$ is the
+infimum of the $L^p$ distance over all couplings of the observed
+terminal laws.
+
+For the risk comparison we round the terminal state once more
+with an independent draw $U'$. Let $r\in\mathbb R^d$ and let $C$
+be a symmetric $d\times d$ matrix. Define
+\begin{align}
+ L_{\rm ev}(x)&=L_{\rm ev}(a)+r^\top(x-a)
+                      +\tfrac12{(x-a)}^\top C(x-a),\notag\\
+ \bar L(x)&=\E L_{\rm ev}(Q(x,U'))
+       = L_{\rm ev}(x)+\tfrac12\sum_i C_{ii}v_i(x).
+       \label{eq:loss}
+\end{align}
+The last equality follows from centring and coordinate independence.
+The training loss corresponds to $C=M$, $r=0$. Write $J_i=C_{ii}g_i$.
+At a grid point $b_i$ the slope of the averaged loss in coordinate
+$i$ jumps by $J_i$. Indeed, for
+$|x_i-b_i|\le g_i$, $v_i(x)=g_i|x_i-b_i|-{(x_i-b_i)}^2$.
+If $\mathcal I=\{i:m_i(\tau)\in g_i\mathbb Z\}$ and
+$b_i=m_i(\tau)$ for $i\in\mathcal I$, there is a polynomial $q$ of
+degree at most two such that, in a neighbourhood of $m(\tau)$,
+\begin{equation}\label{eq:kink}
+ \bar L(x)=q(x)+\tfrac12\sum_{i\in\mathcal I}J_i|x_i-b_i|,
+ \qquad \nabla^2q=C-\diag(C_{11},\ldots,C_{dd}).
+\end{equation}
+
+We use superscripts $(R,\eta)$ to distinguish schemes. For $D=X,Y$ let
+\[
+ \mathcal R_D(R',s)=\E\bar L\big(D^{R',s}_{\tau_h/s}\big),
+ \qquad (R',s)\in\{(R,\eta),(1,\eta),(1,h)\}.
+\]
+The terminal indices are $T$, $T$ and $N$, respectively. The
+last two schemes redraw at every update. Define
+\begin{equation}\label{eq:contrasts}
+ \begin{aligned}
+ \Xi_{R,\eta}&=\mathcal R_X(R,\eta)-\mathcal R_Y(R,\eta),\\
+ \Delta_D&=\mathcal R_D(R,\eta)-\mathcal R_D(1,\eta),\\
+ \Gamma&=\Delta_X-\Delta_Y=\Xi_{R,\eta}-\Xi_{1,\eta}.
+ \end{aligned}
+\end{equation}
+Thus $\Xi$ compares recursions under one scheme, $\Delta_D$
+measures the effect of reuse at fixed step size, and $\Gamma$
+is the part of that effect missed by the approximation. Define
+$\Xi_{1,h}$ analogously. For $R=1$, $\Gamma$ vanishes identically
+even if $\Xi_{1,\eta}$ is nonzero.
+
+\subsection{An exact comparison in four updates}\label{sec:short}
+
+For the opening example and its perturbations use unit grids,
+$x_0=a={(1/2,0,0,0)}^\top$, $r=0$ and
+\begin{equation}\label{eq:matrix}
+ M_\varepsilon=\begin{pmatrix}
+ 1&1/4&1/4&\varepsilon\\
+ 1/4&1&0&1/4\\
+ 1/4&0&1&-1/4\\
+ \varepsilon&1/4&-1/4&1
+ \end{pmatrix},
+ \qquad |\varepsilon|\le1/4,\qquad C=M_\varepsilon .
+\end{equation}
+Strict diagonal dominance gives positive definiteness. At
+$\varepsilon=0$, set $\tau=1/4$, $R=2$, $\eta=1/(8N)$.
+Table~\ref{tab:exact} uses only rational arithmetic.
+
+\begin{table}[ht]
+\caption{Expected loss changes after independent rounding.
+The baseline for $\Delta_X,\Delta_Y$ and $\Gamma$ is $2N$ fresh
+updates of size $\eta$. The final column uses $N$ fresh steps
+of size $2\eta$ as its baseline. Values are rounded to seven
+decimal places.}\label{tab:exact}
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$N$ & $\Delta_X$ & $\Delta_Y$ & $\Gamma$ &
+ $\Xi_{2,\eta}-\Xi_{1,2\eta}$\\
+\midrule
+1 & 0.0140390 & 0.0125046 & $+0.0015345$ & $+0.0016403$\\
+2 & 0.0036627 & 0.0046662 & $-0.0010035$ & $+0.0002110$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is a way to reproduce the entries. For code $q\in\mathbb Z^4$
+at $x$, take the box of draws satisfying
+$x_j-q_j\le U_j<x_j-q_j+1$ for every $j$.
+Move to $x'=x-\eta M(q-a)$ and intersect that box with the
+box for each possible next code $q'$ at $x'$. Send mass equal to
+the current mass times the intersection volume to
+$x'-\eta M(q'-a)$. For $Y$ the reference is constant at $a$,
+so the same code at $a$ is used in both residuals.
+With fresh draws use single boxes at every update.
+Finally sum~\eqref{eq:loss} against the masses.
+At $N=2$ this gives exactly
+\[
+ \Gamma=-296192754240685811/295147905179352825856 .
+\]
+At $N=2$ the larger rise for $Y$ gives $\Gamma<0$ and the larger
+fall gives a positive last entry in Table~\ref{tab:exact}.
+Adding $\Xi_{1,2\eta}-\Xi_{1,\eta}$ to that entry recovers $\Gamma$.

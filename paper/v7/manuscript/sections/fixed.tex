@@ -1,0 +1,108 @@
+\section{Which errors survive?}\label{sec:fixed}
+
+\subsection{Noise sources and the propagation graph}
+
+Call $j$ a \emph{source} if $m_j(\cdot)$ is not identically equal to
+a grid point. A constant strictly between grid points is a source.
+With $\mathbf e_j$ the $j$th unit vector and $\Pi_\mu$ the spectral
+projection of $M$ at $\mu$, put
+\begin{equation}\label{eq:space}
+ \V_j=\operatorname{span}\{\Pi_\mu\mathbf e_j:\mu\in\operatorname{spec}M\},
+ \qquad \V=\sum_{j\ {\rm source}}\V_j .
+\end{equation}
+The space $\V_j$ contains the response at all subsequent times
+to a noise input at $j$. To record which coordinates this input
+can reach, join $j$ to $i$ if $K_{ij}$ is not identically zero.
+Equivalently, ${(M^l)}_{ij}\ne0$ for some $1\le l\le d$
+(Lemma~\ref{lem:span}). The graph is undirected and has a loop at
+each vertex. Let $d_i$ be the least \emph{positive} length of a path
+from any source to $i$, with $d_i=\infty$ if no such path exists.
+The loop gives each source depth one. A single edge accounts
+for all linear propagation between successive noise inputs,
+however many updates intervene. A non-source can also have
+depth one if it responds linearly to a source while its own
+deterministic value stays on the grid.
+
+The processes $G_0$ and $G_1$ describe $X-m$ on the $\sqrt h$
+scale and $X-Y$ on the $h^{3/4}$ scale, respectively.
+Let $W_0,W_1$ be independent standard $d$-dimensional Brownian motions.
+Define successively, for $\ell=0,1$,
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ G_\ell(t)&=-\int_0^t K(t-s)\diag_j\big(\sqrt{b_{\ell j}(s)}\big)
+                                      \sd W_\ell(s),\\
+ b_{0j}(s)&=v_j(m(s)),\qquad
+ b_{1j}(s)=g_j|G_{0,j}(s)|.
+ \end{aligned}
+\end{equation}
+Here $\diag_j$ forms the diagonal matrix of the indicated entries.
+Write $S(t)=\cov(G_0(t))$. Conditional on $W_0$, $G_1$ is a centred
+Gaussian process. Its conditional covariance depends on $G_0$.
+
+\subsection{The leading coefficients}
+
+\begin{thm}[Three observations]\label{thm:fixed}
+Under~\eqref{eq:chains}--\eqref{eq:regime} with fixed model parameters,
+fix $1\le p<\infty$ and a linear observation $L$.
+Let $\mathcal N_L$ project orthogonally onto ${(L\V)}^\perp$
+in the target space of $L$. Then
+\begin{align}
+ h^{-3/4}\|X_T-Y_T\|_p
+    &\longrightarrow \|G_1(\tau)\|_p, \label{eq:strong}\\
+ h^{-3/4}W_p(LX_T,LY_T)
+    &\longrightarrow \|\mathcal N_L L G_1(\tau)\|_p, \label{eq:wp}\\
+ h^{-3/4}\Xi_{R,\eta}
+    &\longrightarrow c_1
+        :=\tfrac12\sum_{i:\,d_i=2}J_i\,\E|G_{1,i}(\tau)|.
+       \label{eq:risk}
+\end{align}
+The first limit is positive exactly when there is a source.
+The second is positive exactly when some $j$ with $d_j=1$ satisfies
+$L\V_j\not\subseteq L\V$. If every $C_{ii}>0$, the third is positive
+exactly when some $d_i=2$. For general $C$ the signed sum
+in~\eqref{eq:risk} determines the coefficient.
+\end{thm}
+
+At scale $h^{3/4}$, motion within $L\V$ can be removed by changing
+the coupling of the observed endpoints. A coordinate kink contributes
+only if the approximation keeps that coordinate at a grid point
+and feedback excites it at depth two. When a coefficient vanishes, the theorem gives a
+little-$o$ bound. The terminal laws can even have disjoint
+supports when the transport coefficient vanishes
+(Section~\ref{sec:examples}).
+
+\begin{cor}\label{cor:arms}
+In the setting of Theorem~\ref{thm:fixed},
+\begin{align}
+ \Xi_{R,\eta}&=\tfrac12\sum_i J_i W_1(X_{T,i},Y_{T,i})+o(h^{3/4}),
+       \label{eq:coords}\\
+ \Gamma&=c_1(h^{3/4}-\eta^{3/4})+o(h^{3/4}).
+       \label{eq:gammafixed}
+\end{align}
+If $R\ge2$ eventually and $c_1\ne0$, the ratio of the left-hand
+side of~\eqref{eq:gammafixed} to its leading term tends to one.
+\end{cor}
+
+\begin{prop}[Minimum dimensions and the common loss term]\label{prop:min}
+For $C=M$, $r=0$, the least dimensions in which the limits
+in~\eqref{eq:strong},~\eqref{eq:wp} and~\eqref{eq:risk} can be
+nonzero are $1$, $3$ and $4$, respectively. The second minimum
+is attained with $L=I$.
+
+Still with $C=M$, $r=0$, suppose some $d_i=2$ and $R\ge2$ eventually.
+Then a non-source of depth one exists. For each such index~$j$,
+\begin{equation}\label{eq:mask}
+ \liminf_{h\downarrow0}\frac{\Delta_Y}{\sqrt h}
+ \ \ge\ J_j(1-2^{-1/2})\sqrt{S_{jj}(\tau)/(2\pi)}>0 .
+\end{equation}
+Both $\Delta_X$ and $\Delta_Y$ are of order $\sqrt h$, and
+$\Gamma/\Delta_X\asymp h^{1/4}$.
+\end{prop}
+
+Thus the relative error in predicting the change in expected loss
+can tend to zero even when the feedback coefficient $c_1$ is positive.
+Sections~\ref{sec:process} and~\ref{sec:observations} prove
+Theorem~\ref{thm:fixed}. Sections~\ref{sec:minima} and~\ref{sec:mask}
+prove the two parts of Proposition~\ref{prop:min}.
+In Section~\ref{sec:family} we perturb the four-dimensional
+example by adding a direct input to the coordinate of depth two.

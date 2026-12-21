@@ -1,0 +1,19 @@
+Airfoil training, MAE and worst upper error 0.00004085 0.00021310
+rival        MAE          lower gain after integration sensitivity
+zero         0.00816035   0.00793645
+diagonal     0.00411414   0.00393966
+linear       0.00325839   0.00303449
+scalar_flow  0.00418985   0.00401538
+Held-out confirmed misses [('1024', '512'), ('4160', '256'), ('4160', '512')]
+Yacht Gamma, MAE, confirmed misses, gain over row model, lower gain
+P    0.00083544    2
+S    0.00085677    2    0.00002134    0.00001734
+S0   0.00095067    2    0.00011523    0.00011123
+E    0.00214327    6    0.00130783    0.00122250
+Yacht DX, MAE, confirmed misses, gain over row model, lower gain
+P    0.00084117    2
+S    0.00086251    2    0.00002134    -0.00000266
+S0   0.00095640    2    0.00011523    0.00009123
+E    0.00213753    6    0.00129636    0.00115533
+Yacht DY, MAE, confirmed misses, gain over row model, lower gain
+E    0.00000684    0

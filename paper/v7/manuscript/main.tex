@@ -1,0 +1,82 @@
+% The APT class and bibliography style are unmodified.
+\newcommand{\DoNotLoadEpstopdf}{}
+\RequirePackage{fix-cm}
+\documentclass[aap,press]{apt}
+\firstpage{1}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{lineno}
+\linenumbers{}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\authornames{wufei}
+\shorttitle{Stochastic rounding with state feedback}
+\hypersetup{
+  pdftitle={Which Errors Reveal State Feedback in Stochastic Rounding?},
+  pdfauthor={wufei}
+}
+\numberwithin{equation}{section}
+\newcommand{\E}{\kE}
+\newcommand{\V}{\mathcal{V}}
+\DeclareMathOperator{\diag}{diag}
+% ArticleTemplate.tex requests MSC 2020. Only the printed label in this copy
+% needs updating. The second occurrence controls horizontal alignment.
+\usepackage{etoolbox}
+\patchcmd{\ams}{2010}{2020}{}{}
+\patchcmd{\ams}{2010}{2020}{}{}
+
+\begin{document}
+\title{Which Errors Reveal State Feedback\\in Stochastic Rounding?}
+\thispagestyle{empty}
+
+\authoronetwo[Shanghai Jiao Tong University]{wufei}
+\addressone{Shanghai Jiao Tong University, 800 Dongchuan Road,
+  Minhang District, Shanghai 200240, China.}
+\emailtwo{\href{mailto:wufeii.sjtu@gmail.com}{wufeii.sjtu@gmail.com}}
+
+\begin{abstract}
+Evaluating a rounding residual along a deterministic trajectory
+preserves the leading fluctuations of a quadratic gradient recursion.
+We identify the feedback error under shared thresholds, in
+Wasserstein distance and in expected loss after independent rounding.
+At the three-quarter power of the refresh interval, the errors
+first have nonzero coefficients in dimensions one, three and four,
+respectively. At kinks receiving direct noise we derive a smaller
+term by conditioning on the terminal fluctuation. Threshold reuse
+adds a drift. Two weak links explain distinct failures of uniformity.
+We bound a discrete covariance prediction of synchronous root mean
+square error. On six regression objectives it was accurate to five
+per cent. Errors in the cost of reuse were harder to predict.
+\end{abstract}
+
+\keywords{Stochastic rounding; stochastic approximation; coupling; Wasserstein distance; weak error}
+\ams{60F17}{62L20; 65G50}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/fixed}
+\input{sections/process}
+\input{sections/observations}
+\input{sections/examples}
+\input{sections/regular}
+\input{sections/family}
+\input{sections/outer}
+\input{sections/finite}
+\input{sections/validation}
+
+\appendix
+\input{appendices/smoothing}
+\input{appendices/density}
+\input{appendices/simulation}
+
+\input{sections/ai-note}
+
+\fund{}
+This research received no specific grant from any funding agency
+in the public, commercial or not-for-profit sectors.
+
+\competing{}
+The author declares no competing interests.
+
+\bibliographystyle{APT}
+\bibliography{references}
+\end{document}

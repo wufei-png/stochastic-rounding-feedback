@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Execute from a complete clone. Rebuilt artifacts stay out of the reference trees.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=4
+export MPLCONFIGDIR="$PWD/.local/mpl" PYTHONPATH=src
+unset PYTHONOPTIMIZE
+py=.venv/bin/python
+
+inputs() {
+    "$py" - <<'PY'
+import json
+from pathlib import Path
+from common import data
+fingerprints = {}
+for task in ("airfoil", "yacht", "diabetes"):
+    rows, hashes = data(task)
+    fingerprints.update(hashes)
+    print(task, rows.shape, hashes, flush=True)
+assert fingerprints == json.loads(Path("frozen/manifest.json").read_text())["inputs"]
+PY
+    bash validation/replay.sh inputs
+    sha256sum -c --quiet evidence/archives.sha256
+}
+legacy() {
+    OMP_NUM_THREADS=1 "$py" history/rebuild.py
+}
+initial() {
+    make all-results
+    cmp results/audit.csv runs/formal/audit.csv
+    for f in channel check; do cmp "results/exploratory/$f.csv" "runs/channel/$f.csv"; done
+    for f in coordinate decomposition; do
+        cmp "results/exploratory/$f.csv" "runs/formal/exploration/$f.csv"
+    done
+    for f in figures/*.png; do cmp "$f" "runs/formal/$f"; done
+}
+finite() {
+    make -f finite/Makefile confirm
+    make -f finite/extra.mk compare-finite followup verify-extra
+    "$py" validation/audit.py | cmp - validation/audit.txt
+}
+validation() {
+    bash validation/replay.sh forecasts
+    bash validation/replay.sh endpoints
+    bash validation/replay.sh compare
+    PYTHONPATH=src:finite/extra:validation/src "$py" validation/v2/moment.py | cmp - validation/v2/pilot.txt
+    cmp runs/validation2/figure.pdf paper/v7/manuscript/figures/validation.pdf
+}
+forecast() {
+    make predict
+    make -f finite/Makefile forecast
+    "$py" - <<'PY'
+from pathlib import Path
+from run import check_tables
+check_tables(Path("frozen"), Path("runs/prediction-only"))
+check_tables(Path("runs/finite-prediction"), Path("finite/frozen"))
+PY
+    bash validation/replay.sh forecasts
+}
+case "$1" in
+    inputs|legacy|initial|finite|validation|forecast) "$1" ;;
+    all) inputs; legacy; initial; finite; validation ;;
+    *) echo "usage: bash reproduce/experiments inputs|legacy|initial|finite|validation|forecast|all" >&2; exit 2 ;;
+esac
+echo "Completed $1"

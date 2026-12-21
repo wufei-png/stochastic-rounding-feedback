@@ -1,0 +1,134 @@
+\section{The density assumption for the continuous pair}\label{app:density}
+
+We verify Assumption~1 of Gordy and Juneja~\cite{gj} for
+$(\Lambda_\tau,H)$ in Section~\ref{sec:constant}. The joint law
+is independent of the auxiliary sample size. We show that its
+density $g(x,z)$ and its first two derivatives in the first
+variable are bounded by $C_* /(1+|z|^6)$, an envelope with finite
+absolute moments through order four. The direct identification
+in~\eqref{eq:continuous} does not require this regularity.
+
+Put $L_*=\Lambda_\tau$ and $U_s=G_{0,2}(s)=G_{0,3}(s)$.
+Write $U_s=A_s^*+\beta_s L_*$ by Gaussian regression, so $A^*$ is
+independent of $L_*$ and $\beta$ is continuous and bounded.
+
+With
+$w(s)=k_2{(\tau-s)}^2+k_3{(\tau-s)}^2$ define
+\[
+ B(x)=\int_0^\tau w(s)|A_s^*+\beta_s x|\sd s .
+\]
+Then $B=B(L_*)$. Differentiating the normal density with respect
+to this random variance introduces negative powers of the variance.
+For the second derivative we shall also need to condition on one
+more scalar observation jointly Gaussian with $(U,L_*)$. We
+therefore bound the negative moments uniformly under this extra
+conditioning.
+
+\subsection{Conditional negative moments}
+
+Choose $m$ disjoint ordered intervals $I_l$ of positive length in
+a final interval where $w\ge c_0>0$. The vector of integrals
+$\int_{I_l}U_t\sd t$ has positive definite covariance. In a
+nontrivial linear combination, consider the last interval with
+nonzero coefficient. Brownian increments just before its right
+endpoint enter only this term. Their integrated kernel is nonzero
+there because $K^0_{21}(0)=1/4$, giving strictly positive variance.
+Conditioning on $L_*$ and at most one more observation subtracts a
+positive semidefinite matrix of rank at most two from the covariance.
+On the kernel of the subtracted matrix, a subspace of dimension
+at least $m-2$, the conditional covariance retains the original
+positive lower bound.
+
+The event $B\le t$ forces each integral to have modulus at most
+$t/c_0$. Project the vector of integrals onto an $(m-2)$-dimensional
+subspace of that kernel. The projection then lies in a ball of
+radius $\sqrt m\,t/c_0$. Its conditional density is bounded uniformly
+in its mean and in the additional observation. A volume bound
+therefore gives a conditional probability of at most $C_m t^{m-2}$ for $0<t\le1$. For a negative moment of
+order $q>0$, choose $m>q+2$ and integrate this bound against
+$qt^{-q-1}\sd t$ on $(0,1)$. These uniform estimates use
+Gaussian regression versions of the conditional laws and hence apply
+to $B(x)$ for each $x$, including after conditioning on a noisy
+linear observation of $A^*$.
+
+\subsection{Differentiation in the outer variable}
+
+We smooth the absolute value inside the variance before
+differentiating. Let $Z$ be an independent standard normal.
+For $0<\delta\le1$ set
+\[
+ B_\delta(x)=\int_0^\tau w(s)\E_Z|A_s^*+\beta_s x+\delta Z|\sd s,
+ \qquad
+ g_\delta(x,z)=f_{L_*}(x)\E\phi_{B_\delta(x)}(z).
+\]
+Here $\E_Z$ integrates only $Z$. We have $B_\delta\ge B(x)$,
+$|B_\delta'|\le\int w|\beta_s|\sd s$, and
+\[
+ B_\delta''(x)=2\int_0^\tau
+ w(s)\beta_s^2\phi_{\delta^2}(A_s^*+\beta_s x)\sd s.
+\]
+For $j=0,1,2$, differentiation and scaling of the normal density give
+\begin{equation}\label{eq:density-der}
+ (1+|z|^6)|\partial_b^j\phi_b(z)|
+           \le C_j(b^{-1/2-j}+b^{5/2-j}).
+\end{equation}
+By symmetry and convexity, the function
+$y\mapsto\E|y+\delta Z|$ is minimised at zero. Hence
+$B_\delta(x)\ge\delta\sqrt{2/\pi}\int_0^\tau w(s)\sd s>0$.
+For fixed $\delta$ this deterministic lower bound permits
+differentiation under the expectation.
+Consider first the terms in the first two derivatives of
+$g_\delta$ that do not contain $B_\delta''$. They satisfy the
+claimed envelope uniformly in $\delta$ by~\eqref{eq:density-der}
+and the negative moment bounds. The positive moments grow at most
+polynomially in $|x|$, and the Gaussian density and its derivatives
+absorb this growth.
+
+The term with $B_\delta''$ requires a separate argument. Its
+integrand contains a normal density whose variance tends to zero.
+We absorb this density into the conditioning. Put
+$\sigma_s^2=\var(A_s^*)$ and $d_s^2=\sigma_s^2+\delta^2$.
+For each $s$, weighting an expectation over $A^*$ by
+$\phi_{\delta^2}(A_s^*+\beta_s x)$ amounts to conditioning on
+$A_s^*+\delta Z=-\beta_s x$ and multiplying by
+$\phi_{d_s^2}(\beta_s x)$. The conditional negative moments are
+bounded as above. The positive moments of $B_\delta(x)$ grow at
+most polynomially in $|x|+|\beta_s x|/d_s$, since the regression
+coefficient of each $A_t^*$ on the standardised observation is
+bounded by its standard deviation. The two Gaussian factors
+$f_{L_*}(x)\phi_{d_s^2}(\beta_s x)$ absorb the polynomial growth.
+By~\eqref{eq:density-der} the resulting bound, apart from
+${(1+|z|^6)}^{-1}$, is $C_*/\sigma_s$. This is integrable since
+\[
+ \sigma_s^2
+ =S_{22}(s)-\frac{\cov{(U_s,\Lambda_s)}^2}{V_0}
+ \ \ge\ S_{22}(s)\frac{V_s}{V_0}\ \gtrsim\ s(\tau-s).
+\]
+The inequality uses independence of the future increment of
+$\Lambda$ and Cauchy\textendash{}Schwarz. The last bound follows from the
+nonzero values of $K^0_{21}$ and $\ell$ at zero.
+
+To remove the smoothing, take any $(x_\delta,z_\delta)\to(x,z)$
+as $\delta\downarrow0$.
+Then $B_\delta(x_\delta)\to B(x)$ almost surely and
+$B_\delta'(x_\delta)$ converges to the integral of
+$w(s)\beta_s\operatorname{sgn}(A_s^*+\beta_s x)$, since for almost
+every $s$ the Gaussian $A_s^*+\beta_s x$ has no atom at zero.
+For the term involving $B_\delta''$ use the conditional representation
+just given. For fixed $0<s<\tau$ one can realise the conditioned
+path by subtracting its regression on $A_s^*+\delta Z$ and adding
+the regression at $-\beta_s x_\delta$. In this realisation the conditional paths converge uniformly
+almost surely, since the covariance is continuous and $\sigma_s>0$.
+Higher positive and negative moments give uniform integrability
+at fixed $s$. The bound $C_*/\sigma_s$ permits integration over $s$.
+Thus the values of $g_\delta$ and its first two $x$ derivatives at
+$(x_\delta,z_\delta)$ have limits depending only on $(x,z)$.
+
+The three limits are continuous by a diagonal sequence argument.
+Convergence is uniform on compact sets. Otherwise we could
+choose points in a compact set where the error stays bounded
+away from zero and extract a convergent subsequence, contradicting
+the limit just proved. The fundamental theorem of calculus in the
+first variable identifies the limits as the density
+$g(x,z)=f_{L_*}(x)\E\phi_{B(x)}(z)$ and its derivatives. All three
+inherit the required envelope.

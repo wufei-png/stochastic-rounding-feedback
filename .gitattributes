@@ -1,0 +1,4 @@
+# Preserve the source manifest and the original figure.
+/paper/** -text
+*.pdf binary
+*.png binary

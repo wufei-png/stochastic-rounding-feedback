@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the extended research manuscript and identify the release used for reproduction."
+title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
+type: software
+authors:
+  - name: "wufei"
+version: "1.0.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/wufei-png/stochastic-rounding-feedback"
+url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
+  authors:
+    - name: "wufei"
+  year: 2026
+  version: "7 (minor revision)"
+  notes: "Author's extended research manuscript. Reproduction package v1.0.0."
+  url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0"

@@ -1,0 +1,276 @@
+\section{Reduction to independent draws and the joint limit}\label{sec:process}
+
+\subsection{One draw per block}
+
+For fixed scalar inputs $x,y$ in coordinate $i$ put $z=|x-y|$
+and let $\theta$ be the fractional part of $z/g_i$. Under a
+common draw, the number of intervening grid thresholds is
+$\lfloor z/g_i\rfloor$ plus a Bernoulli variable with parameter
+$\theta$. The residual difference $\delta e_i$ therefore has law
+$g_i(\operatorname{Bernoulli}(\theta)-\theta)$ up to sign. Hence
+\begin{equation}\label{eq:twopoint}
+ \begin{aligned}
+ \E|Q_i(x,U)-Q_i(y,U)|&=z,\qquad \E|\delta e_i|\le2z,\\
+ \E[{(\delta e_i)}^2]&=g_i^2\theta(1-\theta)\le g_i z,\qquad
+ |\E[{(\delta e_i)}^2]-g_i z|\le z^2 .
+ \end{aligned}
+\end{equation}
+For $z\le g_i$ the variance is exactly $g_i z-z^2$. These are
+fixed-input identities, consistent with the common-threshold
+coupling in Wang and Wang~\cite[Proposition~1 and Theorem~1]{wang}.
+We apply them conditionally only when both inputs are known before
+the draw.
+
+\begin{lem}[Block comparison]\label{lem:block}
+Let $(\widehat m,\widehat X,\widehat Y)$ be~\eqref{eq:chains} with
+step $h$ and a new draw at each update. Use $U_b$ for update $b$,
+including in the residual evaluated at $\widehat m_b$. Then
+\begin{equation}\label{eq:block}
+ \left\|\max_{0\le b\le N}|D_{bR}-\widehat D_b|\right\|_p
+       \lesssim h,\qquad D=m,X,Y.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:split}
+ \Gamma=\underbrace{(\Xi_{R,\eta}-\Xi_{1,h})}_{O(h)}
+                       +(\Xi_{1,h}-\Xi_{1,\eta}).
+\end{equation}
+The bounds are uniform for the matrices in~\eqref{eq:matrix}.
+\end{lem}
+
+\begin{proof}
+Condition on the history before $U_b$, writing $\E_b$ for
+conditional expectation. By Section~\ref{sec:model}, every
+evaluation point stays within $C_*h$ of its block start, uniformly
+in $R$. In coordinate $i$ the random lattice $g_i(\mathbb Z+U_{b,i})$
+meets such a neighbourhood with probability at most $2C_*h/g_i$.
+A union bound over the coordinates of $X_{bR}$ and $m_{bR}$
+covers all updates in the block.
+
+Freeze the velocities at the block start. Unless a lattice meets
+one of these neighbourhoods, all rounded values stay fixed and
+the block increment differs from the frozen increment by $O(h^2)$.
+The error is $O(h)$ on the exceptional event, which has conditional
+probability $O(h)$. Thus the conditional mean absolute error is $O(h^2)$.
+
+Collect the three differences at the start of the block in
+$D_b^*$. The frozen update and the single large step both start
+at points known before the draw. By~\eqref{eq:twopoint} and
+equivalence of norms, the difference of their increments has
+conditional first absolute moment at most a constant times
+$h|D_b^*|$. Including the freezing error gives, for $J_b^*=|D_{b+1}^*-D_b^*|$,
+\[
+ J_b^*\lesssim h,\qquad \E_b J_b^*\lesssim h(|D_b^*|+h).
+\]
+Put $A_b^*=h+\sum_{j<b}J_j^*$. This bounds both $h$ and $|D_b^*|$.
+Since $J_b^*\lesssim A_b^*$, the mean value theorem bounds
+the increase in the corresponding power by
+$C_p{(A_b^*)}^{p-1}J_b^*$. Taking conditional expectations gives
+$\E_b[{(A_{b+1}^*)}^p]\le(1+C_p h){(A_b^*)}^p$. Iterating from $A_0^*=h$
+proves~\eqref{eq:block}. On the bounded set of states $\bar L$ is
+Lipschitz, which proves~\eqref{eq:split}. The constants are
+uniform for bounded matrices and states when the grid spacings
+are bounded above and away from zero.
+\end{proof}
+
+Sharing the draw between each block and its large step suffices
+for~\eqref{eq:block}. If the schemes use independent sequences of
+draws and there is at least one source, Lemma~\ref{lem:joint} gives
+the terminal root mean square difference
+$\|X_T-\widehat X_N\|_2\sim\sqrt{2h\,\operatorname{tr}S(\tau)}$.
+
+The estimate in~\eqref{eq:split} concerns only marginal expectations
+and is independent of the coupling between schemes. The first
+difference includes changes in both the evaluation points and
+the integration of the drift within a block. All terms in $\Gamma$
+larger than order $h$ come from comparing two step sizes with
+fresh draws.
+
+\subsection{Two fluctuation scales}
+
+For the next calculation we suppress hats and take steps of
+length $h$ with fresh draws, indexed by $0\le k<N$. In particular,
+$m_k$ is now the Euler reference with step $h$. Write $\E_k$ for
+expectation given $\mathcal F_k=\sigma(U_j:j<k)$.
+The recursions for $Z_k=X_k-m_k$ and $D_k=X_k-Y_k$ have the
+same linear part. Their respective innovations are
+\begin{equation}\label{eq:innov}
+ -hM e(X_k,U_k),\qquad
+ -hM\{e(X_k,U_k)-e(m_k,U_k)\}.
+\end{equation}
+Both are conditionally centred. For the second innovation the
+conditional second moment is at most a constant times $h^2|Z_k|$.
+The factor measuring displacement from the deterministic path
+accounts for the smaller scale of the feedback error.
+
+For fresh draws this argument gives an exact finite-mesh
+quantity as well. Put $W_k=A_h^{N-1-k}M$. Orthogonality of the
+martingale differences in~\eqref{eq:innov} gives
+\begin{equation}\label{eq:bracket}
+ \E|X_N-Y_N|^2=h^2\sum_{k<N}\sum_j
+ |W_k\mathbf e_j|^2\,\E v_j(X_k-m_k).
+\end{equation}
+This identity uses the variance of a \emph{difference} under common
+draws. For a difference of expected losses we will instead need
+the change in variance $v_j(X_k)-v_j(m_k)$.
+
+\begin{lem}[Joint fluctuations]\label{lem:joint}
+For the original schemes, interpolate the values at times $bh$
+linearly between block boundaries. On each fixed bounded time
+interval, extending the schemes by fresh blocks as needed,
+\begin{equation}\label{eq:joint}
+ \left(\frac{X-m}{\sqrt h},\frac{X-Y}{h^{3/4}}\right)
+     \ \Longrightarrow\ (G_0,G_1)
+\end{equation}
+in the uniform topology. In the first component one may replace
+$X-m$ by $Y-m$.
+The suprema of both normalised processes have bounded moments of
+every fixed finite order. Joint moments also converge along
+sequences of times tending to fixed times. The conclusions still
+hold if $M$ varies with $h$ and converges to a positive definite
+matrix. In that case use the discrete reference for each row
+and the limiting matrix in~\eqref{eq:pair}.
+\end{lem}
+
+\begin{proof}
+For the moment bounds with independent draws we use a martingale
+inequality. If $S_j^*=\sum_{k<j}\zeta_k$ is a vector martingale with
+differences $\zeta_k$, then for $p\ge2$,
+\begin{equation}\label{eq:moment}
+ \E\max_j|S_j^*|^p\lesssim
+ \E\left[{\Big(\sum_k\E_k|\zeta_k|^2\Big)}^{p/2}\right]
+                       +\sum_k\E|\zeta_k|^p .
+\end{equation}
+To see this, expand $|S_{k+1}^*|^p$ about $S_k^*$ and sum in
+expectation. The linear terms vanish by conditional centring.
+The remainder at step $k$ is bounded by
+$C_p(|S_k^*|^{p-2}|\zeta_k|^2+|\zeta_k|^p)$. Condition the first
+term on the past before bounding $|S_k^*|$ by
+$B_*=\max_{j\le n}|S_j^*|$. Doob's inequality gives
+$\|B_*\|_p\le p\|S_n^*\|_p/(p-1)$. Indeed, conditioning at
+the first crossing and applying Jensen gives
+$t\,\kP(B_*>t)\le\E[|S_n^*|\mathbf1_{\{B_*>t\}}]$.
+Integrate against $pt^{p-2}\sd t$ and apply H\"older.
+Finally, apply H\"older to $B_*^{p-2}\sum_k\E_k|\zeta_k|^2$
+and absorb the resulting power of $\|B_*\|_p$ to
+obtain~\eqref{eq:moment}.
+
+Multiplication by $A_h^{-k}$ removes the propagation, and both
+$A_h^{\pm k}$ are bounded for bounded $kh$ and small $h$.
+For the first innovation,~\eqref{eq:moment} gives
+$\|\max_k|Z_k|\|_p\lesssim\sqrt h$. For the second, the variance sum
+is bounded by $C_* h\max_k|Z_k|$. Each jump is bounded by $C_* h$,
+so its $p$th moment is bounded by ${(C_* h)}^{p-2}$ times its second
+moment. Thus
+\begin{equation}\label{eq:momD}
+ \E\max_k |D_k|^p\lesssim h^{3p/4}+h^{p-1/2}
+                         \lesssim h^{3p/4}.
+\end{equation}
+The second moment suffices for $p<2$. The estimate for $Y-m$
+follows by subtraction.
+
+Set $Z_k^0=Z_k/\sqrt h$ and $Z_k^1=D_k/h^{3/4}$. The drift of the
+normalised pair, namely the mean of the next increment given
+$\mathcal F_k$, is $-h(MZ_k^0,MZ_k^1)$. The diagonal blocks of
+the covariance conditional on the same past are
+\begin{align*}
+ &h M\diag_j(v_j(m_k))M+O(h|Z_k|),\\
+ &h M\diag_j(g_j|Z_{k,j}^0|)M+O(h^{1/2}|Z_k|^2).
+\end{align*}
+Lipschitz continuity gives the first line and~\eqref{eq:twopoint}
+the second, since $h^{1/2}g_j|Z_{k,j}|=hg_j|Z_{k,j}^0|$.
+The expected sum of error norms is $O(\sqrt h)$
+in each. For the cross covariance, multiply the uniform bound
+on the first residual by the \emph{first} absolute moment of
+the difference in~\eqref{eq:twopoint}. This gives a bound
+$C_*h^{3/4}|Z_k|$ per step and $O(h^{1/4})$ in expected sum.
+Thus the Brownian drivers in~\eqref{eq:pair} can be independent
+even though the second covariance depends on the first process.
+
+We apply Isp\'any and Pap~\cite[Corollary~2.2]{ip} to the step
+process with value $(Z_k^0,Z_k^1)$ at $k=\lfloor Nt\rfloor$.
+This process starts at zero, and increment $k+1$ is $\mathcal F_{k+1}$-measurable.
+On this clock the limiting rates for the sums of conditional
+means and covariances are the physical rates at $\tau t$
+multiplied by $\tau$. Indeed, $Nh\to\tau$ and
+$\max_{kh\le t}|m_k-m(kh)|=O_t(h)$ for fixed $M$, by the Euler
+product formula. For converging matrices the error relative to
+the limiting path is $o(1)$. Thus the predictable sums approximate
+the integrals of the continuous drift and covariance functions
+evaluated along the step process, uniformly on bounded intervals
+in probability. The moment bounds control the end intervals of
+length $1/N$ and the error from $Nh-\tau$. From any subsequence
+of meshes we can extract one with strictly increasing row sizes
+$N$. To apply the corollary, fill any skipped rows with $h=\tau/N$
+in this argument for independent draws. All conditional second
+moments are finite. Bounded unscaled states give a deterministic
+bound $O(h^{1/4})$ on the full normalised jumps, so conditional
+Lindeberg holds.
+
+In physical time the limiting equations are
+\[
+ \rd G_\ell=-M G_\ell\sd t-M\diag_j(\sqrt{b_{\ell j}})\sd W_\ell,
+ \qquad \ell=0,1.
+\]
+Their coefficients are continuous. For any initial pair, solve
+the first linear equation with $W_0$, then the second with $W_1$
+using the first solution in its integrand. This gives weak
+uniqueness and, from zero,~\eqref{eq:pair}.
+
+The time changes $t\mapsto t/\tau_h$ restore physical time and
+converge locally uniformly to $t\mapsto t/\tau$. Continuity of
+the limit and vanishing jumps justify linear interpolation.
+Higher moments give uniform integrability. Equation~\eqref{eq:block}
+transfers the result to blocks. By~\eqref{eq:momD} and~\eqref{eq:block},
+replacing $X-m$ by $Y-m$ in the first component costs $O(h^{1/4})$
+in the $L^p$ norm of the scaled supremum.
+\end{proof}
+
+\subsection{Where the fluctuations can lie}
+
+\begin{lem}[Support and excitation]\label{lem:span}
+For each scheme and every step, $Y_k-m_k\in\V$. For $0<b\le t$ the
+matrix
+\begin{equation}\label{eq:suffix}
+ S_b(t)=\int_{t-b}^t K(t-s)\diag_j(v_j(m(s)))K{(t-s)}^\top\sd s
+\end{equation}
+has range $\V$. In particular, $S_t(t)=S(t)$. For $t>0$,
+$S_{ii}(t)>0$ exactly when $d_i=1$. For any fixed linear map $A$,
+\begin{equation}\label{eq:excite}
+ \E|A G_1(t)|^2>0
+ \quad\Longleftrightarrow\quad
+ A\V_j\ne\{0\}\ \text{for some } j\text{ with }d_j=1.
+\end{equation}
+In particular $G_{1,i}(t)$ has positive variance exactly for
+$d_i\le2$.
+\end{lem}
+
+\begin{proof}
+The expansions of $P(t)$ and $K(t)$ in the distinct exponentials
+$\exp(-\mu t)$ show that $K_{ij}\equiv0$ exactly when all
+${(\Pi_\mu)}_{ij}=0$. The Vandermonde matrix for powers $1$ to the
+number of distinct eigenvalues is invertible since $\mu>0$.
+This proves the graph criterion. For a non-source $j$, linear
+independence of the constant and the exponentials gives
+${(\Pi_\mu(x_0-a))}_j=0$ for every $\mu$. Thus
+$m_{k,j}=a_j\in g_j\mathbb Z$ exactly, for any step size.
+Only sources contribute to the convolution for $Y_k-m_k$, and
+each $A_\eta^l M\mathbf e_j$ lies in $\V_j$.
+
+For a source, $v_j(m(s))>0$ almost everywhere on each interval
+of positive length by analyticity of the trajectory. The quadratic
+form of the covariance is an integral of nonnegative terms. Hence
+a vector $z$ is in the kernel
+of~\eqref{eq:suffix} exactly when $z^\top K(t-s)\mathbf e_j$
+vanishes throughout the interval for every source. The exponential
+expansion makes this equivalent to $z\perp\V$. Taking $z=\mathbf e_i$
+gives the assertion about $S_{ii}$. Finally, the isometry in~\eqref{eq:pair} and the Gaussian
+identity $\E|G_{0,j}(s)|=\sqrt{2S_{jj}(s)/\pi}$ give
+\[
+ \E|A G_1(t)|^2
+ =\int_0^t\sum_j |A K(t-s)\mathbf e_j|^2
+                      g_j\sqrt{2S_{jj}(s)/\pi}\sd s .
+\]
+For $s>0$ the square root is positive exactly at depth one.
+The same analytic argument proves~\eqref{eq:excite}. Loops allow
+a path of length one to be extended to length two.
+\end{proof}

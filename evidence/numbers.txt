@@ -1,0 +1,54 @@
+Table 1    N, Delta_X, Delta_Y, Gamma, same-interval gap
+1                            0.0140390 0.0125046 +0.0015345 +0.0016403
+2                            0.0036627 0.0046662 -0.0010035 +0.0002110
+
+Development and duration checks
+Airfoil fixed vs refreshed, native/export sign reversals 4
+Yacht P errors above .001 even at lower limit 2
+Diabetes finest RMS biases 0.597% 0.137%
+large lower endpoint above 120% of prediction 24
+block lower endpoint above 120% of prediction 24
+gamma lower endpoint above 120% of prediction 24
+Cancellation at N=65536, per h. Leading, measured, D23, share of gap 0.220556 0.372021 0.095348 62.95%
+Same interval, change, Gamma 0.024018 0.165875 0.189893
+tau 0.25 B, calibrated U, measured [interval] 0.030106 0.036291 0.030610 [0.030359, 0.030861]
+tau 2.0 B, calibrated U, measured [interval] 0.114654 0.111394 0.116056 [0.115423, 0.116688]
+Lower bound on improvement 0.003967
+
+Table 2    Equal-cell MAE per h for L, B-L, Gamma
+Zero                         .07131 .01837 .04378
+Unconditioned                .02032 .02797 .03999
+Calibrated                   .01237 .02797 .02818
+Theorem~\ref{thm:regular}    .01180 .02797 .02886
+Independent background       .01537 .02607 .02375
+Local replacement            .00398 .00431 .00428
+Jump alerts, true/false/missed 5 6 0
+
+Table 3    Selected rows and predictor counts
+Power Plant~\cite{power}     9568 4
+Real Estate~\cite{estate}    414 6
+Wine Quality~\cite{red}      1599 11
+Abalone~\cite{abalone}       4177 7
+Auto MPG~\cite{auto}         392 7
+Energy Efficiency~\cite{energy} 768 8
+
+Round 1 regression Gamma MAE in millionths
+zero 468.0
+limit 314.4
+ind 46.8
+local 56.7
+
+Table 4    Gamma MAE in millionths by objective and overall, hits at 100 and 1000
+Zero                         518 111 545 391.2 7 24
+Drift                        1037 149 1284 823.5 17 21
+Independent                  289 257 90 211.9 22 27
+Local                        99 64 71 77.8 23 27
+Moment                       93 36 120 83.1 23 27
+Hybrid                       71 55 180 102.0 22 26
+Local 20% band {'?': 20, 'in': 6, 'out': 1}
+Hybrid saving vs local -24.2 -82.0 14.4
+Hybrid saving vs ind 109.9 34.8 155.3
+Large-step RMS settings 33
+lead {'in': 40, 'out': 4, '?': 1} max 9.894%
+y {'in': 45} max 0.751%
+closed {'in': 45} max 0.934%

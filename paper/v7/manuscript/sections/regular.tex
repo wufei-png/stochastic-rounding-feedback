@@ -1,0 +1,394 @@
+\section{What remains at order \texorpdfstring{$h$}{h}}\label{sec:regular}
+
+When the approximation already fluctuates across a kink, the leading
+signed error cancels. Two effects can survive one order further in
+$h^{1/4}$. Feedback changes the variance supplied to the kink.
+Reusing a threshold also changes the mean velocity within a block.
+We calculate both effects for a moving reference, with no restriction
+on the phases of the source coordinates.
+
+\subsection{Two coefficients}
+
+In this section take fixed model parameters and $Nh=\tau$.
+Write $\mathcal Z$ for the non-sources, so that
+$\mathcal Z\subseteq\mathcal I$. We first assume
+\begin{equation}\label{eq:regular}
+  \sum_j M_{ij}^2 v_j(m(\tau))>0,\qquad i\in\mathcal I .
+\end{equation}
+This requires direct noise near the terminal time for each terminal
+kink. It is automatic if the terminal reference lies inside a cell.
+Put $\sigma_i^2=S_{ii}(\tau)$ and $c_{ji}(s)={[S(s)P(\tau-s)]}_{ji}$.
+The first coefficient uses a conditional variance,
+\begin{align}
+ \beta_i&=\frac{1}{\pi}\int_0^\tau\sum_{j\in\mathcal Z}
+     g_j K_{ij}{(\tau-s)}^2
+     \sqrt{\frac{S_{jj}(s)-c_{ji}{(s)}^2/\sigma_i^2}{\sigma_i^2}}\sd s,
+       \qquad i\in\mathcal I,\label{eq:conditional}\\
+ \mathcal B&=\tfrac12\sum_{i\in\mathcal I}J_i \beta_i .\notag
+\end{align}
+The subtraction under the square root conditions the input at time
+$s$ on $G_{0,i}(\tau)=0$. Only coordinates that stay on the grid
+along the whole reference enter the sum over $j$.
+
+To define the second coefficient, fix $s$ and a cell $[l,l+g_j]$
+containing $m_j(s)$. Round the other coordinates of $m(s)$ independently.
+With those codes held fixed, let $v_-,v_+$ be the two values of
+${[M(Q-a)]}_j$ when code $j$ is $l,l+g_j$, respectively.
+Thus $v_+-v_-=M_{jj}g_j>0$. Define
+\begin{equation}\label{eq:velocity}
+ \omega_j(s,l)=\E_{\!-j}\big[{(v_+)}_+-{(-v_-)}_+\big],
+ \qquad x_+=\max(x,0),
+\end{equation}
+where $\E_{\!-j}$ averages over the other codes.
+Use the cell containing $m_j(s)$ for a source, resolving isolated
+ties arbitrarily. For $j\in\mathcal Z$, use the cell to the right of
+$a_j$ if $G_{0,j}(s)>0$ and to the left otherwise.
+Write $\omega(s)$ for the vector of the resulting values and define
+\begin{align}
+ I_\tau&=\int_0^\tau K(\tau-s)\{\omega(s)-M(m(s)-a)\}\sd s,\notag\\
+ \mathcal D&=\tfrac12\E\!\left[
+ {\left(\nabla q(m(\tau))+
+    \tfrac12\sum_{i\in\mathcal I}J_i\mathbf e_i
+          \operatorname{sgn} G_{0,i}(\tau)\right)}^\top I_\tau
+                         \right].\label{eq:drift}
+\end{align}
+Here $q$ is the smooth part of~\eqref{eq:kink}.
+The subtracted velocity accounts for the change of Euler reference.
+
+\begin{thm}[Regular terminal kinks]\label{thm:regular}
+Under~\eqref{eq:regular} with $Nh=\tau$, for every $i\in\mathcal I$
+the fresh-step difference
+$\E|X_{N,i}-b_i|-\E|Y_{N,i}-b_i|$
+at the grid point $b_i=m_i(\tau)$ equals $h \beta_i+o(h)$.
+For any sequence of block lengths $R$ in~\eqref{eq:regime},
+\begin{align}
+ \Xi_{1,h}&=h\mathcal B+o(h),\label{eq:freshB}\\
+ \Xi_{R,\eta}-\Xi_{1,h}&=(h-\eta)\mathcal D+o(h),\label{eq:reuseD}\\
+ \Gamma&=(h-\eta)(\mathcal B+\mathcal D)+o(h).\label{eq:regularGamma}
+\end{align}
+\end{thm}
+
+For $C_{ii}>0$ for all $i$, $\mathcal B>0$ exactly when
+$\mathcal Z$ is nonempty under~\eqref{eq:regular}. Indeed, for
+$i=j\in\mathcal Z$ the diagonal kernel is positive, and independent
+noise still to come gives strict positivity of the conditional
+variance for $0<s<\tau$. If all coordinates are sources,
+$\mathcal B=0$ and a drift alone can give a nonzero coefficient
+in~\eqref{eq:regularGamma}. In particular, if $\mathcal I$ is empty
+the fresh-step error is $O(h^{3/2})$. The two means agree and the
+covariance difference is a sum of $O(1/h)$ propagated innovations
+with covariance differences $O(h^2\sqrt h)$ by Lipschitz continuity
+of the variances. Localisation as in Section~\ref{sec:observations}
+then gives the bound.
+
+For numerical evaluation write the two values of~\eqref{eq:velocity}
+at $j\in\mathcal Z$ as their average plus or minus half their
+difference. The random part of $\omega_j$ is proportional to
+$\operatorname{sgn}G_{0,j}(s)$. The expected product of this sign
+and $\operatorname{sgn}G_{0,i}(\tau)$ is $2\arcsin(\rho)/\pi$, where
+$\rho=c_{ji}(s)/\sqrt{S_{jj}(s)\sigma_i^2}$. Indeed, the two Gaussian
+variables are projections of a standard planar Gaussian onto
+directions separated by angle $\arccos(\rho)$, giving disagreement
+probability $\arccos(\rho)/\pi$.
+
+\subsection{A signed comparison for atomic terminal laws}\label{sec:signed}
+
+We give one estimate for the regular case and for the weak link
+in Section~\ref{sec:outer}. Use fresh steps of length $h$.
+The matrix may now converge to a positive definite limit and
+$\tau_h$ may vary as in~\eqref{eq:regime}. For a terminal coordinate
+$i$ let $w_k$ be row $i$ of $A_h^{N-1-k}M$. Choose
+$0<r_*\le1$ and put
+\begin{equation}\label{eq:scales}
+ \rho=h^{1/4}/r_*\to0,\qquad v=\rho^2,\qquad
+ d_*=\sqrt h/r_*=r_*v,\qquad s_*=\rho^{3/2}.
+\end{equation}
+At a grid point $b$ write $z_h=(m_{N,i}-b)/(r_*\sqrt h)$ and
+\begin{align}
+ y_k^D&=z_h+\frac{\mathbf e_i^\top A_h^{N-k}(D_k-m_k)}
+                             {r_*\sqrt h},\qquad D=X,Y,\notag\\
+ t_k^D&=y_{k+1}^D-y_k^D=-d_* w_k e(z_k^D,U_k),
+           \qquad z_k^X=X_k,\quad z_k^Y=m_k,\label{eq:project}\\
+ q_k&=r_*^{-2}\sum_j w_{kj}^2v_j(m_k),\qquad
+ F_{h,k}=\sum_j w_{kj}^2\frac{v_j(X_k)-v_j(m_k)}{\sqrt h}.
+ \label{eq:localF}
+\end{align}
+Let $\phi_v$ denote the centred normal density of variance $v>0$.
+
+\begin{lem}\label{lem:signed}
+Suppose $|t_k^Y|\lesssim\sqrt h$ and $q_k$ is bounded below by
+a positive constant over the last $b_0$ units of time, for fixed
+$0<b_0<\tau/2$. Put $s_k^2=s_*^2+\sum_{k<l<N}h q_l$. Then
+\begin{equation}\label{eq:main-sum}
+ \frac{\E|X_{N,i}-b|-\E|Y_{N,i}-b|}{h/r_*}
+   =\sum_{k<N} h\,\E[F_{h,k}\phi_{s_k^2}(y_k^X)]+o(1).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The projection removes the drift. Given the past, the two increments
+are centred and
+\[
+ \E_k{(t_k^X)}^2=h q_k+h v F_{h,k},\qquad
+ \E_k{(t_k^Y)}^2=h q_k,\qquad
+ \sup_k\|F_{h,k}\|_p\lesssim1
+\]
+by Lemma~\ref{lem:joint}. The function
+$g_j^3p_j(1-p_j)(1-2p_j)$ giving the signed third moment of a
+residual is periodic and Lipschitz. Mixed third moments vanish.
+Consequently
+\begin{equation}\label{eq:third}
+ \E\big|\E_k[{(t_k^X)}^3-{(t_k^Y)}^3]\big|
+        \lesssim d_*^3\sqrt h .
+\end{equation}
+Individual third moments need not vanish.
+
+For $kh\ge\tau_h-b_0/2$, uniformly in $x$ and $a_*\ge0$,
+\begin{equation}\label{eq:interval}
+ \kP(|y_k^D-x|\le a_*)\lesssim a_*+\rho^{2/3}.
+\end{equation}
+Indeed, $y_k^Y-z_h$ is a sum of independent terms of total variance
+bounded below. For $|t|\le c/\sqrt h$ and small fixed $c$, the
+squared modulus of the characteristic function of each term
+is the expected cosine of $t$ times the difference of two independent
+copies. The bound $1-\cos z\gtrsim z^2$ for $|z|\le1$ gives a
+product bound $\exp(-c't^2)$ for the modulus of the sum's
+characteristic function $\chi$. With $a'=a_*+\sqrt h/c$ and
+$\kappa(z)={(\sin(z/2)/(z/2))}^2$, extended at zero, we have
+\[
+ \kP(|y_k^Y-x|\le a_*)\lesssim
+ \E\kappa((y_k^Y-x)/a')
+ \lesssim a'\int_{-1/a'}^{1/a'}|\chi(t)|\sd t\lesssim a'.
+\]
+Here $\kappa$ is the characteristic function of the triangular
+density on $[-1,1]$ and is positive on that interval.
+Enlarge the interval by $\rho^{2/3}$ and apply Chebyshev's
+inequality to $\|y_k^X-y_k^Y\|_2\lesssim\rho$ from~\eqref{eq:momD}.
+This proves~\eqref{eq:interval}.
+
+For a standard normal $Z$ put $f_s(y)=\E|y+sZ|$.
+The error after subtracting the linear change in $|y|$ for an
+increment $z$ is at most $2|z|\mathbf1_{\{|y|\le |z|\}}$.
+Using~\eqref{eq:interval} with $Z$ independent gives a smoothing
+cost at either endpoint of order at most
+$s_*(s_*+\rho^{2/3})=o(v)$ in the normalised coordinates.
+For independent $n_k\sim N(0,hq_k)$ independent of the chains,
+replace the increments backwards to obtain
+\begin{align*}
+ &\E f_{s_*}(y_N^D)-\E f_{s_*}\Big(z_h+\sum_{k<N} n_k\Big)\\
+ &\qquad=\sum_{k<N}\E[f_{s_k}(y_k^D+t_k^D)-f_{s_k}(y_k^D+n_k)].
+\end{align*}
+Since $s_k^2\gtrsim s_*^2+\min(b_0,(N-1-k)h)$ and
+$h/s_*^2=r_*^4\rho\to0$, integral comparison, including the last
+term, gives
+\[
+ \sum_{k<N}h/s_k\lesssim1,\quad
+ \sum_{k<N}h/s_k^2\lesssim1+|\log\rho|,\quad
+ \sum_{k<N}h/s_k^3\lesssim1/s_* .
+\]
+
+Taylor expand through degree three given the prefix.
+The Gaussian terms on the left cancel between chains. Since
+$f_s''=2\phi_{s^2}$, the second-order term after subtraction and
+division by $v$ is the sum in~\eqref{eq:main-sum}.
+The fourth-order remainders after division are bounded by
+\[
+ C_*\,d_*^4/(hv s_*)=C_*\,v/s_*=o(1),
+\]
+using $\|f_s^{(4)}\|_\infty\lesssim s^{-3}$,
+$|t_k^X|\lesssim d_*$ and $\E n_k^4\lesssim h^2$.
+The contribution of~\eqref{eq:third} is at most
+$C_*d_*^3(1+|\log\rho|)/(\sqrt h\,v)
+=C_*d_*(1+|\log\rho|)=o(1)$.
+
+There remains the common third moment of $t_k^Y$, of size
+$O(h^{3/2})$, times the difference of
+$f_{s_k}^{(3)}$ at $y_k^X,y_k^Y$. Before the last $b'$ units of
+time, $0<b'<b_0/2$, this difference is $O_{b'}(\rho)$ in $L^1$.
+On the remaining steps use
+$|f_s^{(3)}(y)|\lesssim s^{-2}\exp(-y^2/(4s^2))$.
+Summing~\eqref{eq:interval} over the bands
+$l s_k\le|y_k^D|<(l+1)s_k$ with weights $\exp(-l^2/4)$ bounds
+each expected absolute derivative by
+$C_*(s_k+\rho^{2/3})/s_k^2$.
+Thus the final segment costs at most
+\[
+ C_*\,\frac{\sqrt h}{v}\left(
+ h/s_*+\sqrt{b'}+\rho^{2/3}(1+|\log\rho|)\right).
+\]
+As $\sqrt h/v=r_*^2\le1$, first let $h\to0$, then $b'\to0$.
+Restoring the units $r_*\sqrt h\,v=h/r_*$ proves the lemma.
+\end{proof}
+
+\subsection{Variance at a terminal kink}
+
+Take $r_*=1$ and $b=m_i(\tau)$ in Lemma~\ref{lem:signed}.
+Then $z_h=O(\sqrt h)$ by the fixed terminal time and the Euler
+error. Condition~\eqref{eq:regular} gives the required lower bound.
+For $kh\to s<\tau$, except at the finitely many grid contacts of
+the sources, we have jointly
+\[
+ \begin{aligned}
+ y_k^X&\Longrightarrow {[P(\tau-s)G_0(s)]}_i,\\
+ F_{h,k}&\Longrightarrow\sum_j K_{ij}{(\tau-s)}^2 H_j(s),\\
+ H_j(s)&=
+ \begin{cases}
+ g_j|G_{0,j}(s)|,&j\in\mathcal Z,\\
+ g_j(1-2p_j(m(s)))G_{0,j}(s),&j\notin\mathcal Z .
+ \end{cases}
+ \end{aligned}
+\]
+This follows from Lemmas~\ref{lem:joint} and~\ref{lem:span} and
+the two one-sided derivatives of $v_j$ at a grid point.
+Also $s_k^2$ tends to the variance of the independent input to
+$G_{0,i}(\tau)$ after $s$. The density in~\eqref{eq:main-sum}
+therefore gives in the limit the conditional density at zero
+of $G_{0,i}(\tau)$ given the past through $s$.
+
+To pass to the integral, remove the last $b'$ units of time.
+The omitted sum is at most $C_*(h/s_*+\sqrt{b'})$ in absolute value
+by the bound on $\E|F_{h,k}|$ and the lower bound on $s_k$.
+On the rest, use uniform integrability and dominated convergence
+of the step-function integrals. The limiting tail is
+$O(\sqrt{b'})$ by the same density bound.
+Each density-weighted expectation of $H_j(s)$ equals
+\[
+ \phi_{\sigma_i^2}(0)\,\E[H_j(s)\mid G_{0,i}(\tau)=0].
+\]
+The source terms vanish by Gaussian centring. For the other terms
+Gaussian regression gives~\eqref{eq:conditional}.
+This proves the coordinate assertion. The polynomial in~\eqref{eq:kink}
+contributes $o(h)$ as in Section~\ref{sec:observations}, giving~\eqref{eq:freshB}. The same argument for a single coordinate
+applies to the stationary reference of~\eqref{eq:matrix} when
+$\varepsilon$ converges and the limiting row satisfies~\eqref{eq:regular}.
+There $z_h=0$ for coordinates 2 to 4 even for varying $\tau_h$.
+
+\subsection{A threshold used throughout a block}\label{sec:crossing}
+
+We prove~\eqref{eq:reuseD}. At a block start $x$ define
+$\omega_j(x)$ by~\eqref{eq:velocity} with $x$ in place of $m(s)$,
+using the cell of $x_j$. Denote the successive codes of $X$ in
+that block by $Q_0,\ldots,Q_{R-1}$. For $x_j$ more than $C_*h$
+from the grid, with $C_*$ sufficiently large,
+\begin{equation}\label{eq:crossing}
+ \E_b[Q_{l,j}-Q_{0,j}]=-l\eta\,\omega_j(x)+O(h^2),
+                         \qquad 0\le l<R .
+\end{equation}
+Here $\E_b$ conditions on the history before the block, as in
+Lemma~\ref{lem:block}. We can freeze the other codes at their
+initial values. An error in the change of code $j$ requires
+both its threshold and another threshold to lie in their respective
+$O(h)$ windows, an event of conditional probability $O(h^2)$.
+
+For fixed other codes, measure the distance above the threshold
+in units of $\eta$, writing $z=(x_j-l_0-g_j U_j)/\eta$ for lower
+grid point $l_0$. The map subtracts $v_+$ on $z>0$ and $v_-$
+on $z<0$. If $v_-\ge0$, an interval of length $l v_+$ switches
+from upper to lower by update $l$. If $v_+\le0$, a length
+$-l v_-$ switches in the opposite direction.
+If $v_-<0<v_+$, the intervals first crossing at update $k$ are
+\[
+ (k v_-,(k-1)v_-),\qquad ((k-1)v_+,k v_+) .
+\]
+Together they map once onto $(-v_+,-v_-)$ up to endpoints.
+Further updates act there by translation modulo $v_+-v_-$.
+Each such pair initially has upper-code length $v_+$ and thereafter
+upper-code length $-v_-$. All these intervals lie in the support
+of $z$ by the distance condition. Multiplication by the density
+$\eta/g_j$ and the code gap $g_j$ proves~\eqref{eq:crossing}.
+Within $C_*h$ of the grid the left side is still $O(h)$ by the
+threshold window bound.
+
+Subtract the same-draw large step from each block update, propagating
+the previous discrepancy by $A_h$. For $X$ the new term from the
+successive codes is $-\eta M\sum_{l<R}(Q_l-Q_0)$.
+The other new term is a centred difference of residuals at the two
+starting points, multiplied by $-hM$.
+By~\eqref{eq:crossing} the conditional mean of the first term is
+\[
+ \tfrac12 h(h-\eta)M\omega(X_{bR})+O(h^3)
+\]
+away from the exceptional windows. Its bound everywhere is $O(h^2)$.
+For $Y$, the corresponding conditional mean of the new terms is
+\[
+ (A_\eta^R-A_h)(Y_{bR}-a)
+ =\tfrac12 h(h-\eta)M^2(Y_{bR}-a)+O(h^3),
+\]
+since its residuals have deterministic evaluation points.
+
+For $bh\to s>0$ outside the isolated source contacts, the probability
+of a block start in any exceptional grid window tends to zero.
+Indeed, the non-sources fluctuate on scale $\sqrt h$ and have
+nondegenerate Gaussian limits. The cell choices for these indices
+converge jointly with the terminal signs by Lemma~\ref{lem:joint}.
+The other codes in~\eqref{eq:velocity} have probabilities continuous
+at $m(s)$, including at grid points. Thus $\omega(X_{bR})$ has
+joint limit $\omega(s)$ with those signs. The bounds above justify
+taking expectations and integrating in $s$.
+
+For clarity we verify that the centred terms have no effect on
+the expected loss at order $h$. For either chain let $L_b$ be
+its new centred term at block $b$, propagated by $A_h^{N-1-b}$.
+Then $\E|L_b|\lesssim h^2$ by the absolute increment bounds in the
+proof of Lemma~\ref{lem:block}. Also
+$\|\sum_b L_b\|_2\lesssim h$ by that lemma and the bound on
+the sum of the conditional means. To linearise a kink, use the
+sign at the large-step endpoint. The scaled endpoint distance
+from the kink, say $Z_h$, has a limiting law without an atom at
+zero, and the block displacement is $O_{L^2}(h)$. Thus the
+probability of changing sign tends to zero and the expected
+linearisation error is $o(h)$ by Cauchy\textendash{}Schwarz.
+
+For a bounded Lipschitz approximation $f$ to the sign, replace
+only draw $b$ in the large-step path by an independent copy.
+The new $f(Z_h^{(b)})$ has zero expected product with $L_b$ by
+conditional independence and centring given the past. Given the
+past and both draws the next states are at most $C_*h$ apart.
+Future common draws amplify the conditional expected distance by
+at most $1+C_*h$ per step by~\eqref{eq:twopoint} for $X$ and by
+linearity for $Y$. With normalising scale $\alpha=\sqrt h$ this gives
+\[
+ \frac1h\left|\sum_b\E[(f(Z_h)-f(Z_h^{(b)}))L_b]\right|
+ \lesssim \operatorname{Lip}(f)\frac h\alpha .
+\]
+First let $h\to0$, then approximate the sign in $L^2$ using the
+absence of a limiting atom and the bound on $\|\sum_b L_b\|_2/h$.
+For $q$ the gradient can be evaluated at $m(\tau)$ with $o(h)$
+cost by the moment bounds.
+
+It remains to sum the conditional means. For both chains the
+terminal signs have the same joint limit with the block cell
+choices. Propagating by $A_h^{N-1-b}$, subtracting and integrating
+gives~\eqref{eq:drift} and~\eqref{eq:reuseD}, since
+$A_h^{N-1-b}M\to K(\tau-s)$. The errors after summation are $o(h)$
+even when $R$ varies. Applying~\eqref{eq:freshB} at $\eta$ and
+subtracting proves~\eqref{eq:regularGamma}.
+
+\subsection{Two checks on the drift}\label{sec:checks}
+
+On a scalar unit grid with $M=C=1$, $r=0$ and
+$x_0=a=p_*\in(0,1)$, the averaged loss has slope $1/2-p_*$
+in the starting cell. We have $\mathcal B=0$ and
+$\omega(s)=1-2p_*$. Hence
+\begin{equation}\label{eq:scalar}
+ \Xi_{R,\eta}-\Xi_{1,h}
+  =(h-\eta){(p_*-1/2)}^2(1-\exp(-\tau))+o(h).
+\end{equation}
+
+In~\eqref{eq:matrix}, $x_0=a={(1/2,0,0,0)}^\top$ with unit grids
+gives $\omega_1=0$. For $j>1$ the other codes contribute
+$\pm M_{j1}/2$ with equal probability. Thus~\eqref{eq:velocity}
+gives $(1-|M_{j1}|/4)$ times the sign choosing the cell.
+For fixed $\varepsilon\ne0$,~\eqref{eq:regular} holds.
+At $\varepsilon=0$, only the same-interval formula~\eqref{eq:reuseD}
+extends to the full loss by the following modification. Use
+$G_{1,4}$ in place of $G_{0,4}$ for both cell and terminal signs
+in~\eqref{eq:drift}. Indeed, $Y_4$ is identically zero, and $X_4$
+has scale $\alpha=h^{3/4}$ with a conditionally centred Gaussian
+limit of almost surely positive conditional variance at each
+positive time. This follows from~\eqref{eq:pair}, $K_{42}(0)\ne0$
+and $S_{22}(s)>0$ for $s>0$. The exceptional windows, linearisation
+and replacement estimates still vanish since $h/\alpha\to0$.
+The fourth component of the deterministic reference correction is
+zero. This argument leaves open the order-$h$ correction to the
+fresh-step absolute moment of coordinate 4.

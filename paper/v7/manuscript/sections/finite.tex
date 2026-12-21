@@ -1,0 +1,301 @@
+\section{When is the mesh fine enough?}\label{sec:finite}
+
+\subsection{A discrepancy that survives \texorpdfstring{65\,536}{65536} draws}
+
+We first describe the calculations that led us to examine regular
+kinks and the size of a single jump. These examples informed the
+predictions tested in Section~\ref{sec:validation}.
+
+For~\eqref{eq:matrix} at $\tau=1$, $R=2$, take
+$N=256,1024,4096,16384,65536$ and
+$c=0,1/8,1/2,1,2,4$ whenever $\varepsilon=c h^{1/4}\le1/4$.
+We used 32\,768 independent streams per configuration, reduced to
+16\,384 at the largest $N$. We integrated the final read and used
+paired differences with the predictable controls described below.
+The values of $\Psi$ were estimated separately using 65\,536
+Gaussian paths, conditional integration over $H$ and 1024 time
+panels. For all 24 configurations, the fresh large-step gap,
+the block gap and $\Gamma$ each exceeded 1.2 times the corresponding
+prediction in~\eqref{eq:single}--\eqref{eq:relative}, even at the
+lower ends of pointwise 95 per cent intervals with the forecasts
+held fixed. The largest feasible $c$ was four.
+These meshes do not resolve the joint outer limit.
+
+At $N=65536$ and $\varepsilon=0$, divide losses by $h$.
+The fresh large-step prediction was $0.22056$ and the estimated
+gap was $0.37202$ with interval $[0.36836,0.37568]$.
+The two regular kinks contributed $0.09535$ $[0.09474,0.09596]$,
+compared with $0.09449$ from~\eqref{eq:conditional} after weighting
+by $J_i/2$. This component alone accounts for about 63 per cent
+of the shortfall. The block gap was $0.39604$ and the fresh
+microstep gap was $0.20615$. Thus the same-interval increase
+was $0.02402$ $[0.02026,0.02778]$, while $\Gamma/h$ was
+$0.18989$ $[0.18486,0.19492]$.
+
+The time dependence of the two regular contributions offers a
+check on the conditioning in~\eqref{eq:conditional}.
+At $\varepsilon=0$, for $\tau=1/4,2$ the predicted sums in units
+of $h$ were $0.030106,0.114654$. Dropping the conditioning and
+calibrating at time one at the same mesh gave $0.036291,0.111394$
+at $h=1/65536$. The fresh-step estimates were $0.030610$
+$[0.030359,0.030861]$ and $0.116056$ $[0.115423,0.116688]$.
+These intervals are simultaneous over both times and three
+reciprocal step sizes $4096,16384,65536$. There were 65\,536 streams
+per short-time cell and 32\,768 per long-time cell. Both estimates still
+exceeded the conditional predictions. At the coarsest mesh and
+$\tau=1/4$ the estimate was $0.033007$ $[0.032500,0.033514]$,
+outside the five per cent band. This experiment had no fresh
+microstep arm and hence did not measure $\Gamma$.
+
+Even the sign can change. With two fresh steps at
+$\varepsilon=0$, $0<h\le1/2$, the sum of the two regular
+contributions is $-h^2(1-h)/32$. To see this, condition by symmetry
+on the first code in coordinate 1 being one. At the next draw
+coordinate 2 is $-h/8$ and reads $-1$ with probability $h/8$.
+The independent first coordinate reads one with probability
+$(1-h)/2$. According as the second code in coordinate 2 is zero
+or $-1$, the conditional expected terminal absolute values are
+$h(1-h)/8$ and $h-h(1-h)/8$. For $Y$ the two symmetric increments
+have weights $h(1-2h)/8$ and $h/8$, giving mean absolute value
+$h/8$. Subtraction and symmetry of coordinates 2 and 3 give the
+claim. With $h=1/8$ the contribution divided by $h$ is
+$-0.003418$ at the same time $1/4$.
+
+A further paired calculation at $\tau=1$, $N=65536$ and $c=1$
+isolated the fourth kink.
+In units of $h^{3/4}$, its large-step contribution was $0.003818$.
+Setting just the fourth \emph{training residual} to zero, retaining
+the drift and the final read, reduced it to $0.000733$
+$[0.000728,0.000739]$. The leading forecast was $0.000722$
+with integration standard error about $0.000004$.
+Thus a subsequent read of a coordinate can be material even
+after its first fluctuation has been accounted for.
+The intervention changes the dynamics. It provides no expansion
+through order~$h$ for the original loss.
+
+\subsection{A moving example with a small input}\label{sec:narrow}
+
+The order-$h$ formula has its own limitation. A single jump in
+coordinate $i$ due to its own read has size $hM_{ii}g_i$ before
+propagation. Relative to the leading terminal standard deviation,
+its size is
+\begin{equation}\label{eq:chi}
+ \chi_i=\sqrt h\,M_{ii}g_i/\sqrt{S_{ii}(\tau)} .
+\end{equation}
+A small input can keep this ratio large at fine meshes.
+Consider the unit grid and the family
+\begin{equation}\label{eq:three}
+ M_b=\begin{pmatrix}9/8&1/8&b\\1/8&9/8&b\\b&b&1\end{pmatrix},
+ \quad
+ \begin{aligned}
+  a&={(1/4,5/8,0)}^\top,\\
+  x_0&=a+{(3/8,-3/8,0)}^\top,
+ \end{aligned}
+ \quad 0<b\le1/2 .
+\end{equation}
+The first two coordinates move in opposite directions. Their
+difference direction is an eigenvector with eigenvalue one.
+The remaining two eigenvalues are positive since $5/4-2b^2>0$.
+The third coordinate stays at zero in the deterministic recursion
+and receives noise directly from both sources.
+Take $\tau=1$, $C=\mathbf e_3\mathbf e_3^\top$, $r=0$, so that
+near zero the final read gives loss $|x_3|/2$ up to a constant.
+
+\begin{prop}\label{prop:narrow}
+In~\eqref{eq:three}, $\lim_{b\downarrow0}\lim_{h\downarrow0}
+\Xi_{1,h}/h$ exists and is strictly positive. In contrast,
+uniformly in $R$ and $b$ for sufficiently small $h$,
+\[
+ |\Xi_{R,\eta}|+|\Xi_{1,h}|+|\Gamma|\ \lesssim\ b\sqrt h .
+\]
+In particular all three quantities are $o(h)$ if $b/\sqrt h\to0$.
+\end{prop}
+
+\begin{proof}
+For fixed $b$ only the term $i=j=3$ remains
+in~\eqref{eq:conditional}. By analyticity $K_{3j}/b$ converges
+uniformly for $j=1,2$ as $b\downarrow0$ to a kernel with value
+one at zero. The source paths are independent of $b$. Hence
+$G_{0,3}/b$ has convergent covariances and positive limiting
+variance at every positive time. Each interior time leaves a
+positive independent future variance at the terminal time.
+Thus the conditional variance of the earlier scaled coordinate
+given the terminal one has a positive limit there.
+Divide both variances under the square root by $b^2$ and use
+dominated convergence, with $K_{33}(t)\to\exp(-t)$.
+This proves the iterated limit and gives $\chi_3\asymp\sqrt h/b$.
+
+For the uniform bound, write the third update of $X$ as the sum
+of an upstream input with multiplier $-b\eta$ and its own code
+with multiplier $-\eta$. Freeze the first two codes at block
+starts. The total expected absolute cost of this replacement in
+the summed input is $O(bh)$ by the window argument of
+Lemma~\ref{lem:block}. The frozen residuals are bounded martingale
+differences, giving cumulative $L^2$ norm $O(b\sqrt h)$ including
+the multiplier. The sum of the two deterministic deviations
+$m_{k,j}-a_j$ is zero. Replacing the two actual block starts
+by their deterministic values in the drift costs $O(b\sqrt h)$
+in $L^1$ over the whole interval by Lemma~\ref{lem:joint}.
+These estimates apply to every prefix of complete blocks.
+
+Until the first nonzero third code in a block, coordinate 3 can
+move by at most $C_*bh$. Given its starting value $x_3$, the
+probability of any nonzero third code is at most
+$C_*(|x_3|+bh)$. Indeed a code must then be nonzero somewhere
+in the interval $[x_3-C_*bh,x_3+C_*bh]$ with that same threshold.
+The bound follows from monotonicity and the unit grid.
+Since the codes are bounded, $z_k=\E|X_{kR,3}|$ satisfies
+\[
+ z_k\lesssim b\sqrt h+h\sum_{l<k}z_l .
+\]
+Iteration gives $z_N\lesssim b\sqrt h$. For $Y$, only the first
+two residuals occur. Each block contributes an independent centred
+term of size $O(bh)$ to the terminal third coordinate, since
+the third row of $A_\eta^l M_b$ in columns 1 and 2 is $O(b)$
+uniformly for $l\eta\le1$ by differentiation in $b$.
+Thus $\|Y_{T,3}\|_2\lesssim b\sqrt h$.
+The averaged loss is Lipschitz on the common bounded state set.
+Apply the same bounds to fresh steps of sizes $h$ and $\eta$.
+\end{proof}
+
+Proposition~\ref{prop:narrow} concerns the loss of a direct input
+as two edges shrink together. In Theorem~\ref{thm:family} the
+indirect input persists at cancellation. The resulting scales
+$\sqrt h$ and $h^{1/4}$ for the respective link parameters have
+different origins. Proposition~\ref{prop:narrow} gives no transition
+formula when $b$ is comparable with $\sqrt h$.
+
+\subsection{Predicting synchronous error at a finite step}\label{sec:forecasts}
+
+For synchronous root mean square error (RMS) with fresh steps,
+we can approximate~\eqref{eq:bracket} using only covariance
+matrices. Let $V_k$ be the exact covariance of $Y_k$.
+For $A=A_h$ it satisfies
+\begin{equation}\label{eq:covupdate}
+ V_0=0,\qquad V_{k+1}=A V_k A^\top+
+               h^2 M\diag_j(v_j(m_k))M .
+\end{equation}
+The \emph{discrete $Y$} prediction substitutes
+$\E v_j(Z_k)$ in~\eqref{eq:bracket}, $Z_k\sim N(0,V_k)$.
+An alternative \emph{closure} uses
+$\E v_j(m_k+Z_k)$ in~\eqref{eq:covupdate} at every step and
+uses the resulting covariance in the same substitution.
+Each expectation is a one-dimensional normal integral of a periodic
+quadratic. Both predictions keep the negative square and possible
+cell crossings in~\eqref{eq:twopoint}. Neither recursion requires
+a simulated training path.
+
+\subsection{What can be guaranteed before simulation?}
+
+The discrete $Y$ prediction admits deterministic bounds at any
+mesh. The key is to keep separate the cost of replacing $X_k$ by
+$Y_k$ and the cost of making $Y_k$ Gaussian.
+Define
+\[
+ \begin{aligned}
+ \mathcal T(B,z)&=A B A^\top+h^2 M\diag_j(z_j)M,\\
+ \nu_{kj}&=\E v_j(Z_k),\qquad Z_k\sim N(0,V_k),\\
+ \alpha_{kj}&=h\max_{0\le l<k,\,i} g_i\big|{(A^l M)}_{ji}\big|,
+                  \qquad \alpha_{0j}=0 .
+ \end{aligned}
+\]
+Let $U_0^-=U_0^+=0$ and compute
+\begin{equation}\label{eq:bounds}
+ r_{kj}=g_j\big(\alpha_{kj}+\sqrt{{(U_k^+)}_{jj}}\big),\quad
+ z_{kj}^\pm={[\nu_{kj}\pm r_{kj}]}_{[0,g_j^2/4]},\quad
+ U_{k+1}^\pm=\mathcal T(U_k^\pm,z_k^\pm),
+\end{equation}
+where brackets denote clipping to the indicated interval.
+
+\begin{prop}\label{prop:enclosure}
+For fresh steps the true mean square error and the squared
+discrete $Y$ forecast both lie in
+$[\operatorname{tr}U_N^-,\operatorname{tr}U_N^+]$.
+Under~\eqref{eq:regime} with fixed model the width is $O(h^{7/4})$.
+With at least one source the relative error of the discrete $Y$
+RMS forecast is therefore $O(h^{1/4})$.
+\end{prop}
+
+\begin{proof}
+Coordinate $j$ of $Y_k-m_k$ is a sum of independent centred
+two-point variables with support lengths at most $\alpha_{kj}$.
+Its $W_1$ distance from $Z_{k,j}$ is at most $\alpha_{kj}$.
+Indeed, omit zero summands and standardise by the total standard
+deviation, taking the bound as trivial if this is zero.
+Goldstein~\cite[(5) and Theorem~2.1, (16)]{goldstein}
+bounds the distance by twice the variance-weighted average
+of the distances of the standardised summands from their
+zero-biased laws. For a centred two-point variable $B$ this law
+is uniform between its values, by integrating the derivative in
+$\E[B f(B)]=\E[B^2]\E[f'(B^*)]$. The quantile coupling at mass
+$p$ on the upper point costs a fraction
+$[p^2+{(1-p)}^2]/2$ of the support length. Restoring the scale
+proves the bound.
+
+The covariance $U_k$ of $X_k-Y_k$ starts at zero and follows
+$\mathcal T$ with input $\E v_j(X_k-m_k)$ by~\eqref{eq:innov}.
+When $U_k\preceq U_k^+$, the difference of this input from
+$\nu_{kj}$ is bounded by $r_{kj}$ by the shared coupling,
+Cauchy\textendash{}Schwarz and the Lipschitz bound on $v_j$.
+Induction in the positive semidefinite order proves the enclosure
+for $U_k$ and also for the recursion with input $\nu_{kj}$.
+The latter has terminal trace equal to the squared forecast
+by~\eqref{eq:bracket} with the Gaussian substitution.
+
+On bounded time intervals $V_k=O(h)$, $\nu_{kj}=O(\sqrt h)$ and
+$\alpha_{kj}=O(h)$. For $u=\max_{k\le N}\operatorname{tr}U_k^+$,
+summing the propagated upper inputs gives
+$u\lesssim h(\sqrt h+\sqrt u)$, hence $u=O(h^{3/2})$.
+Now $r_{kj}=O(h^{3/4})$, giving width $O(h^{7/4})$ on summation.
+Apply~\eqref{eq:strong} with $p=2$ to get the relative bound.
+\end{proof}
+
+For example, in the scalar model of~\eqref{eq:scalar} with
+$p_*=1/2$, $\tau=1$, $N=65536$, the square roots of the two
+bounds are about $7.345$ and $8.032$ in units of $10^{-5}$.
+The forecast is $7.696$ in the same units, within five per cent
+throughout that interval. At $N=32$ the lower bound is zero.
+These are numerical evaluations of the bounds.
+
+\subsection{Keeping one entire block in a loss forecast}
+
+For loss, consider any one of the three schemes and number its
+blocks by $k=0,\ldots,n-1$. Write $m_k^*$ for the block-start
+reference, $D$ for the drift matrix over a block and $T_k^X,T_k^Y$
+for the two random block maps. For example, in the reused scheme
+$D=A_\eta^R$. The map $T_k^Y$ uses all the actual microstep
+reference points, whatever its starting state. Put
+\[
+ \delta_k^A(x)=T_k^A(x)-a-D(x-a),\quad A=X,Y,\qquad
+ H_k=D^{n-1-k}.
+\]
+Here $\delta_k^Y$ is independent of $x$. With the actual $X$
+block start $x_k$, define
+\[
+ z_k=m_n^{*}+H_k D(x_k-m_k^*)+\sum_{l>k}H_l\delta_l^Y .
+\]
+The signed loss difference of this scheme satisfies the exact
+identity
+\begin{equation}\label{eq:local}
+ \Xi=\sum_{k<n}\E\big[
+ \bar L(z_k+H_k\delta_k^X(x_k))-
+ \bar L(z_k+H_k\delta_k^Y)\big].
+\end{equation}
+Indeed, telescope the expectations of chains taking first $k$
+blocks from $X$ and the rest from $Y$. Only the next block changes,
+and subsequent exogenous updates propagate its change linearly.
+
+The \emph{local} forecast replaces $x_k$ by a Gaussian with the
+mean and covariance of the corresponding $Y$ block start.
+It independently replaces the suffix sum by a centred Gaussian
+with the same covariance. It retains the dependence of $z_k$ and
+$\delta_k^X$ on the same starting point and evaluates both maps
+over one full block. An \emph{independent} comparison uses a
+separate Gaussian copy of the starting point in $z_k$.
+This leaves the two marginal input distributions unchanged.
+For both calculations we obtain the covariances of $Y$ exactly.
+Within a block the covariance of residuals in one coordinate at
+deterministic phases $p,p'$ is $g_j^2(\min(p,p')-pp')$ by
+intersection of threshold intervals. Different blocks are independent.
+The two Gaussian replacements in~\eqref{eq:local} are approximations
+with no general error bound.

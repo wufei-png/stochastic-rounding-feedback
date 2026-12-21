@@ -1,0 +1,185 @@
+\section{The signed difference on the discrete chain}\label{sec:outer}
+
+The kink in coordinate 4 determines the risk error in
+Theorem~\ref{thm:family}. We also need bounds for coordinates 2
+and 3 that are negligible compared with $h/u$ even if $u$ tends
+to zero slowly.
+
+\begin{lem}\label{lem:weak}
+In the setting of Theorem~\ref{thm:family}, take steps of length
+$h$ with independent draws and let $A_i(h)=\E|X_{N,i}|-\E|Y_{N,i}|$. For $i=2,3$ we have
+$A_i(h)=O(h)$ uniformly as $\varepsilon\to0$. For $i=4$, if
+$u\to0$ and $h^{1/4}/u\to0$, then
+\begin{equation}\label{eq:weak}
+ A_4(h)=\frac h u\big(K_{\rm out}+o(1)\big).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:signed} with $b=0$. For $i=2,3$ use
+$r_*=1$. The variance rate $q_k={(w_{k,i1}^\varepsilon)}^2/4$
+is bounded below on a common final interval by continuity and
+$M_{i1}=1/4$. The right side of~\eqref{eq:main-sum} is bounded by
+$C_*\sum h/s_k+o(1)=O(1)$.
+
+For $i=4$ take $r_*=u$. Equation~\eqref{eq:factor} gives
+$|t_k^Y|\lesssim\sqrt h$ and
+$q_k=\ell_{h,k}^2/4$, bounded below on a common final interval
+since $\ell(0)=1$. Here $\rho=1/c\to0$ in~\eqref{eq:scales}.
+Take a subsequence on which $\varepsilon/u$ has fixed sign
+$\sigma$. If $kh\to s<\tau$ then $y_k^Y=\sigma\Lambda_{h,k}$
+and $\|y_k^X-y_k^Y\|_2\lesssim\rho\to0$. Moreover
+\begin{equation}\label{eq:sumlimit}
+ (y_k^X,F_{h,k})\Longrightarrow(\sigma\Lambda_s,F_s),
+ \qquad s_k^2\longrightarrow V_s .
+\end{equation}
+In~\eqref{eq:localF} the source term vanishes in the limit since
+$w_{k1}^2=O(u^2)$ and the rescaled variance difference is bounded
+in $L^p$. Coordinate 4 drops out by $G_{0,4}=0$ and Lipschitz
+continuity. For $j=2,3$, $v_j(X_k)=|X_{k,j}|-X_{k,j}^2$ on
+$|X_{k,j}|\le1$, an event of probability tending to one. The joint
+limit with the auxiliary coordinate now gives $F_s$. A Riemann
+sum using~\eqref{eq:factor} gives the variance limit.
+
+With $b_0$ as in Lemma~\ref{lem:signed}, fix $0<b<b_0/2$. For $kh<\tau_h-b$ the variances in~\eqref{eq:sumlimit}
+are bounded away from zero. Uniform integrability, evenness of
+$\phi_v$ and dominated convergence of the step-function integrals
+give the limit $\int_0^{\tau-b}\E[F_s\phi_{V_s}(\Lambda_s)]\sd s$
+for this part of the sum. For $kh\ge\tau_h-b$ write $l=N-1-k$.
+Separating the last mesh point, we bound the absolute contribution by
+\[
+ C_*\left(\frac{h}{s_*}+
+        \sum_{1\le l\le b/h}\frac h{\sqrt{lh}}\right)
+ \lesssim h/s_*+\sqrt b .
+\]
+Here $h/s_*=r_*^4\rho^{5/2}\to0$. The limiting integral over
+$(\tau-b,\tau)$ is $O(\sqrt b)$. Letting $h\downarrow0$ and
+then $b\downarrow0$, we obtain $K_{\rm out}+o(1)$ for the full
+sum by~\eqref{eq:continuous}, as required. Restoring the
+original units in~\eqref{eq:main-sum} proves~\eqref{eq:weak}
+for either sign.
+\end{proof}
+
+\subsection{Subtracting the fresh-draw comparison}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:family}]
+In the outer regime the polynomial and the kinks in coordinates
+2 and 3 contribute $O(h)$ in total. The kink in coordinate 4 contributes
+the difference in~\eqref{eq:weak} multiplied by $J_4/2$.
+Returning to blocks by~\eqref{eq:block} costs a further
+$O(h)=o(h/u)$. This proves the first assertion of~\eqref{eq:outer}.
+
+The same perturbation is in the outer regime at step $\eta$,
+since $u/\eta^{1/4}\ge c\to\infty$. Hence
+\[
+ \Xi_{1,\eta}=\frac{\eta}{2u}K_{\rm out}+o(\eta/u).
+\]
+Since $0<\eta/h\le1$, the remainder here is also $o(h/u)$.
+Subtraction proves the second assertion of~\eqref{eq:outer}.
+To compare with~\eqref{eq:relative}, put $c'=c/\lambda^{1/4}$.
+Since $c'\ge c\to\infty$, we have
+$c\lambda^{3/4}\Psi(c')=\lambda c'\Psi(c')
+=\lambda K_{\rm out}+o(1)$ even for $\lambda\to0$.
+The bracket in~\eqref{eq:relative} is therefore
+$(1-\lambda)K_{\rm out}/c+o(1/c)$ in this regime.
+
+For bounded $c$,~\eqref{eq:bounded} transfers to blocks at
+cost $O(h)$. At step $\eta$ the regime may change. If $\lambda$
+tends to a positive limit, $c/\lambda^{1/4}$ stays bounded
+and~\eqref{eq:bounded} yields
+$\Xi_{1,\eta}=\eta^{3/4}\Psi(c/\lambda^{1/4})/2+o(\eta^{3/4})$.
+If $\lambda\to0$, both the proposed leading term and $\Xi_{1,\eta}$
+are $O(\eta^{3/4})=o(h^{3/4})$. The first bound follows from boundedness
+of $\Psi$, the second from Lipschitz continuity and~\eqref{eq:momD}.
+
+It remains to check that subtraction preserves relative accuracy.
+For $\lambda\le1/2$ monotonicity gives
+\[
+ (1-2^{-3/4})\Psi(c)
+ \le \Psi(c)-\lambda^{3/4}\Psi(c/\lambda^{1/4})\le \Psi(c).
+\]
+The absolute remainders for bounded $c$ are therefore small
+relative to the difference. In the outer regime $1-\lambda\ge1/2$
+gives the same conclusion. From any subsequence we may extract
+one on which $c$ has a finite limit or $c\to\infty$, and on
+which $\lambda$ converges. This proves~\eqref{eq:single}
+and~\eqref{eq:relative} along arbitrary joint sequences under
+their respective hypotheses, since $\Psi(c)\asymp{(1+c)}^{-1}$.
+\end{proof}
+
+\subsection{Dependence on the perturbation}
+
+The critical scale depends on how the direct link varies.
+Replacing $\varepsilon$ in~\eqref{eq:matrix} by $\varepsilon^2$
+gives $u=\varepsilon^2$ in Theorem~\ref{thm:family}, so the
+transition occurs at $|\varepsilon|\asymp h^{1/8}$.
+If instead the link stays zero and the symmetric entries
+$M_{12}=M_{13}$ vary together near $1/4$, the two invariant
+spaces persist and $Y_{k,4}=0$. As the entries tend to $1/4$,
+Lemma~\ref{lem:joint} and the fixed-kink argument recover the
+unperturbed coefficient.
+
+The transition can disappear if the reference varies with $h$
+but stays constant in time. Take
+$\varepsilon=h^{1/4}$ in~\eqref{eq:matrix} and set
+$a_4=x_{0,4}=h^{1/4}$. Coordinate 4 is now a source at
+distance $h^{1/4}\gg\sqrt h$ from the nearest kink. With fresh
+draws the moment bounds in Lemma~\ref{lem:joint} are uniform for these
+bounded initial states and targets. Hence the probability that
+coordinate 4 ends outside its cell is smaller than any power
+of $h$, and the local polynomial contributes $O(h)$.
+
+For coordinates 2 and 3 apply Lemma~\ref{lem:signed}
+with $r_*=1$, including the extra term $w_{k,i4}^2v_4(a)$ in
+$q_k$ (here $w_{k,i4}=w_{k,i4}^\varepsilon$).
+The final variance lower bound still follows from coordinate 1.
+The moment estimates used in the lemma are uniform in these
+bounded stationary references. The two contributions are $O(h)$,
+so $\Xi_{R,\eta}=O(h)$ by the block comparison.
+
+\subsection{How much of the change in risk is missed?}
+
+Return to the reference and training loss of Theorem~\ref{thm:family}.
+Let $S^0$ denote $S$ at $\varepsilon=0$. The kinks in coordinates 2 and 3
+give the common coefficient
+\[
+ A_\tau=\sum_{j=2,3}\sqrt{S^0_{jj}(\tau)/(2\pi)}>0 .
+\]
+
+\begin{cor}\label{cor:ratio}
+Along every joint sequence of Theorem~\ref{thm:family} with $R\ge2$
+eventually,
+\begin{align}
+ \Delta_D&=(1-\sqrt\lambda)A_\tau\sqrt h+o(\sqrt h),
+                      \qquad D=X,Y,\label{eq:both}\\
+ \frac{\Gamma}{\Delta_X}
+ &\sim\frac{h^{1/4}\big[\Psi(c)-\lambda^{3/4}\Psi(c/\lambda^{1/4})\big]}
+             {2(1-\sqrt\lambda)A_\tau}
+ \ \asymp\ \frac{\sqrt h}{h^{1/4}+u}.\label{eq:ratio}
+\end{align}
+For $c\to\infty$ the ratio is asymptotic to
+$(1+\sqrt\lambda)K_{\rm out}\sqrt h/(2A_\tau u)$.
+\end{cor}
+
+\begin{proof}
+Apply~\eqref{eq:kink} at $a$ with time $s=h$ or $\eta$ between
+draws. For either chain, centring for steps with fresh draws, the second
+moment bounds and Lemma~\ref{lem:block} give an $O(s)$ change in
+the polynomial part. Coordinate 1 lies inside a cell. At each of
+the other three coordinates the slope jump is one. By the
+varying-matrix part of Lemma~\ref{lem:joint}, the kink contribution
+divided by $\sqrt s$ tends to $\sqrt{S^0_{jj}(\tau)/(2\pi)}$,
+positive for $j=2,3$ and zero for $j=4$. Subtracting
+gives~\eqref{eq:both} since $o(\sqrt\eta)=o(\sqrt h)$ even
+if $\lambda\to0$.
+Now $1-\sqrt\lambda\ge1-1/\sqrt2$. Divide~\eqref{eq:relative}
+and~\eqref{eq:outer} by~\eqref{eq:both}, using
+$(1-\lambda)/(1-\sqrt\lambda)=1+\sqrt\lambda$.
+\end{proof}
+
+For $R=1$ both changes vanish and the ratio is undefined.
+The choice of loss also matters.
+If only coordinate 4 is assessed, the common term in~\eqref{eq:both}
+disappears. At $\varepsilon=0$ that evaluation gives $\Delta_Y=0$
+by Section~\ref{sec:mask} and, for $R\ge2$ and sufficiently small
+$h$, $\Gamma/\Delta_X=1$.

@@ -1,0 +1,126 @@
+\section{Numerical methods}\label{app:simulation}
+
+\subsection{Paired observations}
+
+Consider $n$ fresh steps of size $t$, $A=A_t$, $W_k=A^{n-1-k}M$
+and $P_k=A^{n-k}$. For the experiments of
+Section~\ref{sec:validation} let $b_j$ be a nearest grid point
+to $m_{n,j}$, with ties rounded away from zero, and put
+\[
+ u_{kj}=t^2\sum_{l=k}^{n-1}\sum_i {(W_l)}_{ji}^2v_i(m_l).
+\]
+This is the remaining noise variance of $Y$ including draw $k$.
+It depends only on the reference and the step size.
+
+For $D=X,Y$ we used the predictable slopes
+\[
+ \begin{aligned}
+ s_{kj}^D={}&C_{jj}(b_j-a_j)+\sum_{i\ne j}C_{ji}(m_{n,i}-a_i)\\
+ &+\tfrac12 J_j\operatorname{erf}\!
+   \left(\frac{m_{n,j}-b_j+{[P_k(D_k-m_k)]}_j}{\sqrt{2u_{kj}}}\right).
+ \end{aligned}
+\]
+We evaluated the error function at the nearest multiple of $1/512$
+in $[-8,8]$, using zero when $u_{kj}\le10^{-30}$.
+With $z_k^X=X_k$ and $z_k^Y=m_k$ the control for chain $D$ was
+\[
+ -t\sum_{k<n}{(s_k^D)}^\top W_k e(z_k^D,U_k).
+\]
+Subtracting it from the loss preserves the expectation by conditional
+centring. For the earlier time-one study in
+Section~\ref{sec:finite} only the smoothed signs of the last three
+coordinates entered the control, with the corresponding loss weights.
+We used the mean of squared synchronous errors to estimate the
+left side of~\eqref{eq:bracket}. For each configuration in
+Section~\ref{sec:validation} the interval for its difference from
+the sample mean of the predictable sum contained zero.
+
+\subsection{Numerical integration}
+
+For the continuous RMS coefficient we integrated the covariance
+equations by an adaptive Runge\textendash{}Kutta method and checked them
+by spectral integration. For $\mathcal B,\mathcal D$ we enumerated
+the codes of the sources. We located cell changes from a scan of
+2048 equal time panels and split the quadrature there. On each
+piece we mapped $[0,\pi/2]$ to the unit interval by $u\mapsto\sin^2 u$
+and used 64-point Gauss\textendash{}Legendre quadrature. Changing to 32 points
+altered the coefficients by less than $5\times10^{-12}$ on these
+examples. Agreement of two quadratures cannot exclude a missed
+crossing.
+
+For~\eqref{eq:local} we integrated out the Gaussian suffix. In the
+independent calculation we also integrated out the separate prefix
+in $z_k$. The off-diagonal covariance cancels from the loss
+difference. The diagonal terms are continuous piecewise linear,
+so a slope change at distance $d$ in the direction of a displacement
+$w$ uses the integral
+\[
+ \E{(w-d+\sigma Z)}_+
+   =\sigma\phi_1((w-d)/\sigma)+(w-d)\Phi((w-d)/\sigma)
+\]
+for standard normal $Z$ with distribution function $\Phi$.
+We used the positive part at $\sigma=0$ and beyond nine standard
+deviations. As a control we subtracted the integrated slope at
+the unshifted background times
+$H_k(-tM e(x,U)-\delta_k^Y)$, with $t$ now the block duration.
+This vector is centred given the Gaussian input $x$. At a grid
+point with zero smoothing variance we used the right slope.
+
+Each of 16 independent groups used
+$\max(256,\min(2048,\lfloor65536/n\rfloor))$ new input and
+threshold pairs per block, with $n$ the number of blocks in that
+scheme. The local and independent-background calculations shared
+pairs within a scheme and used independent streams across schemes.
+For each method we formed contrasts by subtracting scheme
+estimates with the same group index. We divided the sample
+standard deviation of the 16 group differences by four to obtain
+the standard error. For a single scheme we applied the same rule
+to its 16 group estimates. For the hybrid forecast~\eqref{eq:hybrid}
+we added the estimated variances of the three independent components
+$G_B-G_L$, $\widehat\xi_L$ and $\widehat\xi_F$ and took the
+square root.
+The sensitivity calculation lets each saved forecast vary by
+three such standard errors in either direction. It measures
+numerical variability and gives no bound on approximation bias.
+
+\subsection{Moment forecast}
+
+We integrated the final loss against normals with the propagated
+means and covariances. For $Y$ we used the exact moments and for
+fresh $X$ the covariance closure in Section~\ref{sec:forecasts}.
+In a reused block take $x=\mu+Z$, $Z\sim N(0,V)$, and put
+$e_0=-hM e(x,U)$, $\delta=\delta_k^X(x)-e_0$ and $w=DZ+e_0$.
+By conditional centring of $e_0$ the output moments for this input
+are
+\[
+ \begin{aligned}
+ \mu'&=a+D(\mu-a)+\E\delta,\\
+ V'&=DVD^\top+\E e_0 e_0^\top
+     +\E[\delta w^\top+w\delta^\top+\delta\delta^\top]
+     -(\E\delta){(\E\delta)}^\top .
+ \end{aligned}
+\]
+The second moment of $e_0$ uses only marginal normal integrals.
+We estimated the terms involving $\delta$ with 1024 new pairs
+per block in each of 16 independent recursions and projected
+the updated covariance onto the positive semidefinite cone.
+Nine of the 27 configurations required removal of an eigenvalue
+below $-10^{-12}$. Both projection and substitution of sample
+means in the last term can introduce bias.
+
+\subsection{Random streams}
+
+We numbered configurations from zero in the order of systems
+in Section~\ref{sec:validation}, restarting at zero for Abalone.
+Within a controlled system we used the three increasing $N$ at
+$R=2$, then $R=4$. Within each regression objective we used
+lexicographic order of $(g,N,R)$, placing the extra $N=512$
+case last in the second round.
+For configuration $i$ and stream $s$ starting at zero, the
+simulation keys were $10^6 i+s$ plus $71941\times10^{11}$ or
+$73441\times10^{11}$ in the two rounds. For local integration the
+offsets were $81941\times10^{11}$ and $83441\times10^{11}$ with
+$1000i+100j+l$ added for scheme $j=0,1,2$ (large, block, fine)
+and group $l=0,\ldots,15$. We used xoshiro256** and the midpoints
+of $2^{52}$ equal intervals for thresholds. Moment integration
+used PCG64 with seed $417250+i$.

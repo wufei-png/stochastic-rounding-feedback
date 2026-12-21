@@ -1,0 +1,185 @@
+\section{Proof of the three error formulae}\label{sec:observations}
+
+Lemma~\ref{lem:joint} gives~\eqref{eq:strong} by moment convergence.
+Every source has depth one, and $\V_j$ contains $\mathbf e_j$.
+Thus~\eqref{eq:excite} with $A=I$ gives the positivity criterion.
+In the absence of sources $x_0=a$ is on the grid and all three
+recursions are constant.
+
+\subsection{A lower bound and the need for smoothing}
+
+Write $E=L\V$ and let $\mathcal P_L=I-\mathcal N_L$ project onto $E$.
+Centre the observations at $Lm_T$, writing $U=L(X_T-m_T)$ and
+$V=L(Y_T-m_T)$. By Lemma~\ref{lem:span}, $V\in E$. Distance to $E$
+gives a lower bound for every coupling. Projecting $U$ onto $E$
+and applying the triangle inequality gives the upper bound
+\begin{equation}\label{eq:sandwich}
+ \|\mathcal N_L U\|_p
+ \le W_p(U,V)
+ \le \|\mathcal N_L U\|_p+W_p(\mathcal P_L U,V).
+\end{equation}
+Under the synchronous coupling $\mathcal N_L U=\mathcal N_L L(X_T-Y_T)$.
+The joint limit thus identifies the normal term. We need to show
+that the remaining distance is $o(h^{3/4})$.
+
+Conditional centring of the limiting displacement alone does
+not suffice. For example, let $B_*,Z_*$ be
+independent standard normals and put $V_t=t\lfloor B_*/t\rfloor$,
+$U_t=V_t+tZ_*$. Then $(V_t,(U_t-V_t)/t)$ converges with all moments
+to $(B_*,Z_*)$ as $t\downarrow0$. Yet
+\[
+ W_p(U_t,V_t)\ge t\|\operatorname{dist}(Z_*,\mathbb Z)\|_p .
+\]
+Here the lattice spacing equals the displacement scale.
+To rule out this obstruction in~\eqref{eq:sandwich}, we remove
+feedback on a short final interval. We can then replace
+the independent sum on this interval by a Gaussian that smooths
+both preceding sums.
+
+\subsection{Transport within the image of the source space}\label{sec:transport}
+
+By Lemma~\ref{lem:block}, replacing the blocks by steps of length
+$h$ with independent draws costs $O(h)$ per centred endpoint,
+including the change of reference. Suppress hats and work in
+units of $\sqrt h$.
+We may assume
+$E\ne\{0\}$, since otherwise the last distance in~\eqref{eq:sandwich}
+is zero. Put $A=\mathcal P_L L$ and define
+\[
+ H_k=A A_h^{N-1-k}M,\qquad
+ \xi_k=-\sqrt h\,H_k e(X_k,U_k),\qquad
+ \zeta_k=-\sqrt h\,H_k e(m_k,U_k).
+\]
+The two projected, centred and scaled endpoints are
+$\sum_{k<N}\xi_k$ and $\sum_{k<N}\zeta_k$. These are sums of
+martingale differences. The $\zeta_k$ are independent.
+
+Fix $0<b<\tau$. In the first sum replace $\xi_k$ by $\zeta_k$ on
+the suffix $\mathcal J_b=\{k:0\le k<N,\ kh\ge\tau_h-b\}$.
+The differences in this coupling are bounded by $C_*\sqrt h$ and
+have conditional second moments bounded by $C_* h|X_k-m_k|$.
+By~\eqref{eq:moment}, for $p\ge2$,
+\begin{equation}\label{eq:cut}
+ \left\|\sum_{k\in\mathcal J_b}(\xi_k-\zeta_k)\right\|_p
+ \lesssim \sqrt{b+h}\,h^{1/4}
+             +{\big((b+h)h^{p/2-1/2}\big)}^{1/p}.
+\end{equation}
+For $p<2$ use the bound with $p=2$. After division by $h^{1/4}$,
+the upper limit as $h\downarrow0$ is at most $C_p\sqrt b$.
+Both sums now have the same suffix. Its evaluation points are
+deterministic and its draws are fresh, so it is independent of
+both prefixes.
+
+We first replace the common suffix by a Gaussian with the same
+covariance. This Gaussian will smooth both prefixes.
+Some increments may have singular covariance, so we
+group them before making the replacement.
+Write $Q_k=\E\zeta_k\zeta_k^\top$ on $E$ and $s_k=kh\,\tau/\tau_h$.
+Uniformly on the suffix, the Euler approximation gives
+\[
+ Q_k=h\,D(s_k)+o(h),\qquad
+ D(s)=A K(\tau-s)\diag_j(v_j(m(s)))K{(\tau-s)}^\top A^\top .
+\]
+The integral of $D$ over $(\tau-b,\tau)$ is positive definite
+on $E$ by~\eqref{eq:suffix} and $A\V=E$. A Riemann sum gives
+finitely many distinct interior times with positive definite
+matrix sum. By continuity, choosing one time from each of
+sufficiently small disjoint neighbourhoods preserves a common
+positive lower bound. Each neighbourhood contains at least
+$c_b/h$ indices. Taking one from each per group gives at least
+$c_b/h$ disjoint groups, each with covariance at least
+$c'_b h I_E$ and norm at most $C_b\sqrt h$.
+
+Reorder only this independent suffix. Replacing the first group
+by a matching Gaussian costs $O_{b,p}(\sqrt h)$ in $W_p$. After
+$l\ge1$ replacements, the Gaussian smoothing covariance is at
+least $c'_b l h I_E$. Lemma~\ref{lem:smooth} in
+Appendix~\ref{app:smooth} bounds the next cost by
+$C_{b,p}h^{3/2}/(lh)$, coupling the unchanged terms identically.
+Once all groups are replaced, the lower bound on the covariance
+is independent of $h$. Each remaining increment costs
+$O_{b,p}(h^{3/2})$, giving a total $O_{b,p}(\sqrt h(1+|\log h|))$.
+
+Keep the Gaussian suffix and replace each prefix in
+\emph{reverse} order by independent $N(0,Q_k)$ increments.
+At step $k$ condition on the finite history of pairs
+$(Q(X_j,U_j),Q(m_j,U_j))$, $j<k$. This fixes $X_k$ and both
+preceding sums. The current draw and all later Gaussian
+replacements are mutually independent and independent of the
+history. The latter replacements supply covariance at least
+$c''_b I_E$.
+The two possible original increments $\xi_k,\zeta_k$ are
+conditionally centred and bounded by $C_*\sqrt h$. Their conditional
+moments agree with those given $\mathcal F_k$. In particular,
+\[
+ \|\E_k(\xi_k\xi_k^\top)-Q_k\|_{L^p}
+ \lesssim h\|X_k-m_k\|_p\lesssim h^{3/2}
+\]
+by Lipschitz continuity of $v_j$. For $\zeta_k$ the covariance
+error is zero. The conditional estimate in Lemma~\ref{lem:smooth}
+costs $O_{b,p}(h^{3/2})$ per step after integrating over the past.
+Both comparisons end at the same Gaussian law and the prefix
+cost is $O_{b,p}(\sqrt h)$.
+
+For fixed $b$ the two Gaussian comparisons together cost $o(h^{1/4})$ in the
+scaled units. Returning to the original units,~\eqref{eq:cut} gives
+$\limsup_{h\downarrow0}h^{-3/4}W_p(\mathcal P_L U,V)\le C_p\sqrt b$,
+where $C_p$ is independent of $b$. Now let $b\downarrow0$.
+Equation~\eqref{eq:sandwich} proves~\eqref{eq:wp}.
+Its positivity criterion follows from~\eqref{eq:excite} with
+$A=\mathcal N_L L$. For $p=2$, taking this $A$ and $t=\tau$ in the
+second-moment formula in the proof of Lemma~\ref{lem:span}
+gives the squared coefficient.
+
+\subsection{The independent final rounding}
+
+Again use steps of length $h$ with fresh draws, so both endpoints
+have mean $m_N$. Since $m_N\to m(\tau)$, the moment bounds in
+Lemma~\ref{lem:joint} make the probability of leaving the
+neighbourhood in~\eqref{eq:kink} at the endpoint smaller than any
+fixed power of $h$. The states are bounded, so the same holds
+for the error in expectation from using the expansion globally.
+The linear terms about $m_N$ cancel in expectation.
+By Cauchy\textendash{}Schwarz the remaining quadratic difference
+has expected absolute value at most
+\[
+ C_*\|X_N-Y_N\|_2
+       \big(\|X_N-m_N\|_2+\|Y_N-m_N\|_2\big)=O(h^{5/4}).
+\]
+
+We distinguish kinks according to whether the approximation
+fluctuates in the corresponding coordinate. First take $i\in\mathcal I$
+of depth one. The offset of $m_{N,i}$ from $b_i$ need not be
+small on the $\sqrt h$ scale. From any subsequence we can extract
+one on which $z_h=(m_{N,i}-b_i)/\sqrt h\to z$ in the extended
+real line. Put $U_h=(Y_{N,i}-m_{N,i})/\sqrt h$,
+$V_h=(X_{N,i}-Y_{N,i})/h^{3/4}$. The scaled absolute-value difference is
+\[
+ \frac{|z_h+U_h+h^{1/4}V_h|-|z_h+U_h|}{h^{1/4}} .
+\]
+For finite $z$, $z+G_{0,i}(\tau)$ has no atom at zero, so this
+quotient converges in law to
+$\operatorname{sgn}(z+G_{0,i}(\tau))G_{1,i}(\tau)$.
+For $z=\pm\infty$ the sign tends in probability to $\pm1$.
+The quotient is bounded in absolute value by $|V_h|$, which
+gives uniform integrability. Given $W_0$, the limiting sign is fixed and the feedback
+fluctuation is centred. The expectation therefore tends to
+zero, regardless of the rate at which $\tau_h$ approaches $\tau$.
+
+For $d_i>1$, Lemma~\ref{lem:span} gives $Y_{N,i}=m_{N,i}=b_i$
+exactly. The absolute value now acts on the feedback displacement
+alone. The scaled expectation tends to $\E|G_{1,i}(\tau)|$,
+which is positive precisely at depth two among these coordinates.
+We obtain~\eqref{eq:risk} and the assertion for positive diagonal
+weights by returning to the block schemes via Lemma~\ref{lem:block}.
+This completes the proof of Theorem~\ref{thm:fixed}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:arms}]
+For $Lx=x_i$ the image $L\V$ is the whole line at depth one
+and zero otherwise. Formulae~\eqref{eq:wp} and~\eqref{eq:risk}
+therefore give~\eqref{eq:coords}. For the fresh-draw comparison
+apply~\eqref{eq:risk} separately with step $\eta$ and $T$ draws.
+Its remainder $o(\eta^{3/4})$ is $o(h^{3/4})$. Subtraction
+gives~\eqref{eq:gammafixed}. The relative assertion follows since
+$1-{(\eta/h)}^{3/4}\ge1-2^{-3/4}$ when $R\ge2$.
+\end{proof}
