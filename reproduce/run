@@ -48,6 +48,7 @@ case "${1:-check}" in
     demo) shift; demo "$@" ;;
     check) check ;;
     tables) python3 reproduce/tables.py ;;
+    paper-figures) "$py" reproduce/figures.py --paper-only ;;
     figures) "$py" reproduce/figures.py ;;
     airfoil) "$py" examples/airfoil.py ;;
     inputs|legacy|initial|finite|validation|forecast) bash reproduce/experiments "$1" ;;
@@ -62,5 +63,5 @@ case "${1:-check}" in
         git diff --exit-code --quiet HEAD --
         echo "Full reproduction passed"
         ;;
-    *) echo 'usage: bash reproduce/run demo|tables|check|airfoil|inputs|legacy|forecast|initial|finite|validation|figures|compare|papers|full' >&2; exit 2 ;;
+    *) echo 'usage: bash reproduce/run demo|tables|check|airfoil|inputs|legacy|forecast|initial|finite|validation|paper-figures|figures|compare|papers|full' >&2; exit 2 ;;
 esac

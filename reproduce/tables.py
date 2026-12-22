@@ -32,9 +32,13 @@ def table(label, expected):
     body = text.split(r"\label{tab:" + label + "}")[1].split(r"\midrule", 1)[1].split(r"\bottomrule")[0]
     lines = [x for x in body.splitlines() if "&" in x]
     for line, (name, fields) in zip(lines, expected, strict=True):
-        source = [x.strip().replace("$", "") for x in line.strip().removesuffix("\\\\").split("&")]
-        assert name == source[0], (name, source)
-        assert fields == source[1:1 + len(fields)], (label, name, fields, source)
+        source = [x.strip().replace("$", "").replace(r"\,", "")
+                  for x in line.strip().removesuffix("\\\\").split("&")]
+        if label == "data":
+            # The last column describes preprocessing in words.
+            assert len(source) == 4 and source[-1]
+            source.pop()
+        assert [name, *fields] == source, (label, name, fields, source)
         print(f"{name:<28}", *fields)
 
 
@@ -48,7 +52,10 @@ def exact():
         same = export["BL"][2]
         if n == 2:
             assert gamma == Fraction(-296192754240685811, 295147905179352825856)
-            assert same > 0 and modes["state"]["BF"][2] > 0
+            dx, dy, stored = modes["state"]["BF"]
+            assert same > 0 and x > 0 and y > 0 and dx > dy > 0
+            assert f"{float(stored):+.6f}" == "+0.000028"
+            assert f"{float(gamma - stored):+.6f}" == "-0.001032"
         rows.append((str(n), [f"{float(x):.7f}", f"{float(y):.7f}",
                               f"{float(gamma):+.7f}", f"{float(same):+.7f}"]))
     table("exact", rows)
@@ -156,7 +163,7 @@ def validation(replay):
     models = [("Zero", "zero"), ("Unconditioned", "free"), ("Calibrated", "cal"),
               (r"Theorem~\ref{thm:regular}", "limit"), ("Independent background", "ind"),
               ("Local replacement", "local")]
-    table("controlled", [(name, [f"{mae(ctrl, k, m, True):.5f}".removeprefix("0")
+    table("controlled", [(name, [f"{mae(ctrl, k, m, True):.5f}"
                                  for k in ("L", "same", "Gamma")]) for name, m in models])
     warnings = Counter((float(p["chi"]) > .5, band(p, "L", "limit")) for p in ctrl)
     print("Jump alerts, true/false/missed", warnings[True, "out"], warnings[True, "in"], warnings[False, "out"])
@@ -178,7 +185,7 @@ def validation(replay):
         for t, n in ((.0001, 23), (.001, 27)):
             counts = Counter(classification(p, method, t) for p in second)
             assert counts["?"] == len(second) - n
-            fields.append(str(counts["hit"]))
+            fields.append(f"{counts['hit']}/{n}")
         rows.append((label, fields))
     table("second", rows)
     print("Local 20% band", dict(Counter(band(p, "Gamma", "local") for p in second)))
@@ -200,6 +207,8 @@ def validation(replay):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with Python assertions enabled.")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--replay", action="store_true")
     args = cli.parse_args()

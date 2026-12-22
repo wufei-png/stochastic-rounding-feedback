@@ -45,9 +45,9 @@ def assemble(out):
     actual = {str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in (out / "manuscript").rglob("*") if p.is_file()}
     expected = {p: d for p, d in files.items() if p.startswith("manuscript/")}
-    if len(expected) != 23 or actual != expected:
-        raise SystemExit("Source does not match the frozen 23-file tree")
-    print("Verified APT ZIP, two unmodified style files and all 23 source files.")
+    if len(expected) != 27 or actual != expected:
+        raise SystemExit("Source does not match the frozen 27-file tree")
+    print("Verified APT ZIP, two unmodified style files and all 27 source files.")
 
 
 if __name__ == "__main__":

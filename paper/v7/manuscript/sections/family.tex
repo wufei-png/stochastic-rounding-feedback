@@ -50,7 +50,8 @@ and $G_{0,4}=0$. Define
 using the continuous conditional version identified below.
 
 \begin{thm}[A direct perturbation]\label{thm:family}
-For the family~\eqref{eq:matrix} just specified, $\Psi$ is even,
+For the family~\eqref{eq:matrix} with the reference and evaluation
+specified above, $\Psi$ is even,
 continuous and strictly positive. It decreases strictly for $c\ge0$.
 Moreover $\Psi(0)=\E|H|$ and $c\Psi(c)\to K_{\rm out}\in(0,\infty)$
 as $c\to+\infty$. Under~\eqref{eq:regime} set
@@ -58,7 +59,9 @@ as $c\to+\infty$. Under~\eqref{eq:regime} set
  u=|\varepsilon|\longrightarrow0,\qquad c=u/h^{1/4},\qquad
  \lambda=\eta/h=1/R .
 \]
-Along every such joint sequence, allowing $u=0$,
+Use the same $\varepsilon$ and terminal time $\tau_h$ in all
+schemes at each mesh. Along every such joint sequence, allowing
+$u=0$,
 \begin{equation}\label{eq:single}
  \Xi_{R,\eta}\sim \tfrac12 h^{3/4} \Psi(c).
 \end{equation}
@@ -68,7 +71,7 @@ If $R\ge2$ eventually, then
  \left[\Psi(c)-\lambda^{3/4}\Psi\big(c/\lambda^{1/4}\big)\right]
  \ \asymp\ \frac{h}{h^{1/4}+u}.
 \end{equation}
-In particular, in the outer regime $c\to\infty$, $u\to0$,
+For any $R$ in the outer regime $c\to\infty$, $u\to0$, we have
 \begin{equation}\label{eq:outer}
  \Xi_{R,\eta}=\frac{h}{2u}K_{\rm out}+o(h/u),\qquad
  \Gamma=\frac{h-\eta}{2u}K_{\rm out}+o(h/u).
@@ -76,12 +79,13 @@ In particular, in the outer regime $c\to\infty$, $u\to0$,
 \end{thm}
 
 At $u=0$ we recover the coefficient in Section~\ref{sec:examples}.
-At $u\asymp h^{1/4}$ the two fluctuations are comparable.
-As $c\to\infty$, an $o(h^{3/4})$ error can exceed the leading
-term. We therefore supplement Lemma~\ref{lem:joint} with a
-signed estimate for the discrete chain (Lemma~\ref{lem:weak}).
-For fixed $u>0$, Theorem~\ref{thm:regular} instead gives the
-coefficient at order $h$ when $Nh=\tau$.
+For fixed $u>0$ and $Nh=\tau$, Theorem~\ref{thm:regular} gives
+an order-$h$ expansion. Neither calculation controls the error
+as $u$ decreases with $h$. When $c$ stays bounded, joint convergence
+of the two fluctuations suffices. When $c\to\infty$, even an
+$o(h^{3/4})$ remainder could dominate $h/u$. We first compute the
+tail of $\Psi$, then prove the corresponding signed estimate for
+the discrete chain in Lemma~\ref{lem:weak}.
 
 \subsection{The continuous coefficient}\label{sec:constant}
 

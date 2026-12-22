@@ -44,7 +44,7 @@ validation() {
     bash validation/replay.sh endpoints
     bash validation/replay.sh compare
     PYTHONPATH=src:finite/extra:validation/src "$py" validation/v2/moment.py | cmp - validation/v2/pilot.txt
-    cmp runs/validation2/figure.pdf paper/v7/manuscript/figures/validation.pdf
+    cmp runs/validation2/figure.pdf evidence/validation-v1.0.0.pdf
 }
 forecast() {
     make predict

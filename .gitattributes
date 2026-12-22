@@ -1,4 +1,4 @@
-# Preserve the source manifest and the original figure.
+# Preserve the source manifests and the frozen paper and figures.
 /paper/** -text
 *.pdf binary
 *.png binary

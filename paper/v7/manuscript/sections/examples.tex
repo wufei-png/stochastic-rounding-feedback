@@ -55,8 +55,10 @@ then vanish, as they also do without sources.
 \subsection{Examples in the minimum dimensions}\label{sec:minima}
 
 Take unit grids, $x_0=a={(1/2,0,\ldots,0)}^\top$, $C=M$ and $r=0$.
-Coordinate 1 is the only source. In one dimension take $M=1$, so
-$S_{11}(s)=(1-\exp(-2s))/8$. With $A=1$ the second-moment
+Only coordinate~1 is a source. Figure~\ref{fig:geometry}
+compares the errors after $N$ fresh steps of size $h=1/N$.
+
+In one dimension take $M=1$, so $S_{11}(s)=(1-\exp(-2s))/8$. With $A=1$ the second-moment
 formula in the proof of Lemma~\ref{lem:span} has a positive
 integrand at every interior point. Thus one dimension suffices for a
 synchronous $h^{3/4}$ term.
@@ -71,7 +73,23 @@ because the rounded values are integral, whereas
 After multiplication by $N^{N-1}$ the first quantity is zero
 modulo $N$. In the second only the last term survives, giving
 $\pm1$ modulo $N$. The total variation distance (supremum over
-events) is therefore one at every such mesh.
+events) is therefore one at every such mesh. Up to time one both chains stay
+in $[0,1]$ since $X$ moves by $\pm h/2$ and $Y$ takes a convex
+combination of its previous value and either zero or one.
+Both final codes give the same loss, so $\Xi_{1,h}=0$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/geometry.pdf}
+\caption{Fixed reference, $\tau=1$. Estimates of (a)~$\|X_N-Y_N\|_2$,
+(b)~the normal projection bound and (c)~$\Xi_{1,h}$ in units of
+$h^{3/4}$, with pointwise 95 per cent intervals. Paired symbols
+in (a) and (b) are offset horizontally. The rows give the limiting
+coefficients of Theorem~\ref{thm:fixed}, evaluated numerically.
+In (b) the limit is that for joint $W_2$. For $d=1$ the zero
+series in (b) and (c) are omitted. The sketches show (d)~the normal
+displacement and (e)~a step from zero to $\eta/4$ when $q_3-q_2=1$.}\label{fig:geometry}
+\end{figure}
 
 To find the minimum dimension for transport, let $s$ be the
 number of sources in a general fixed system.
@@ -98,11 +116,16 @@ them independently, giving
        \big(|G_{0,2}(s)|+|G_{0,3}(s)|\big)\sd s>0
 \]
 almost surely by Fubini, since both coordinates are nondegenerate
-Gaussians at positive times. Thus the full-vector transport
-coefficient is positive. Every coordinate has depth one, so all coordinate
-transport coefficients vanish, as does $c_1$. Neither $\mathbf e_2$
-nor $\mathbf e_3$ belongs to $\V$, yet neither is orthogonal to it.
-A small nonzero $M_{23}=M_{32}$ preserves both invariant spaces,
+Gaussians at positive times. The normal displacement in
+Figure~\ref{fig:geometry}\,(d) gives a positive joint $W_p$ coefficient
+in~\eqref{eq:wp}. All marginal transport coefficients vanish
+since each coordinate has depth one. The kinks in~\eqref{eq:kink}
+act separately on $x_2$ and $x_3$, both of which fluctuate on
+the $\sqrt h$ scale. Given $W_0$, their limiting signs are fixed
+and the feedback displacement is centred, so $c_1=0$.
+
+Neither $\mathbf e_2$ nor $\mathbf e_3$ belongs to $\V$, yet neither
+is orthogonal to it. A small nonzero $M_{23}=M_{32}$ preserves both invariant spaces,
 so even a matrix without zero entries can have $\V\subsetneq\mathcal C$.
 
 For $c_1>0$ we need a vertex $i$ of depth two. To see why this
@@ -122,10 +145,28 @@ The full matrix in~\eqref{eq:matrix} attains equality at
 $\varepsilon=0$. The spans of $(\mathbf e_1,b_+)$ and $(b_-,\mathbf e_4)$
 are orthogonal and invariant. The first is the propagation space
 of the source. The fourth axis is orthogonal to it, yet vertex 4
-is adjacent to both 2 and 3. Thus the depths are $(1,1,1,2)$ and $Y_{k,4}=0$.
-Now $c_1=\E|G_{1,4}(\tau)|/2>0$. Four is therefore the minimum
-dimension for a nonzero $h^{3/4}$ term in the expected loss
-difference after fresh rounding.
+is adjacent to both 2 and 3. Thus the depths are $(1,1,1,2)$.
+
+With $q=Q(X_k,U_b)$, the fourth row of~\eqref{eq:chains} gives
+\[
+ X_{k+1,4}=X_{k,4}-\eta\big(q_4+(q_2-q_3)/4\big),
+ \qquad Y_{k,4}=0.
+\]
+The code difference $q_2-q_3$ now drives coordinate~4.
+The kink $|x_4|/2$ in Figure~\ref{fig:geometry}\,(e) takes the
+absolute value of the feedback displacement itself. Hence
+$c_1=\E|G_{1,4}(\tau)|/2>0$,
+attaining the lower bound of four dimensions for the loss.
+
+Since $Y_N\in a+\V$, the root mean square distance
+$\|\mathcal N_I(X_N-a)\|_2$ in Figure~\ref{fig:geometry}\,(b)
+bounds joint $W_2$ from below by~\eqref{eq:sandwich}. The squared
+distance is ${(X_{N,2}-X_{N,3})}^2/2$ in dimension three, with an
+additional $X_{N,4}^2$ in dimension four. The bound and $W_2$
+share the coefficient in~\eqref{eq:wp}. In panel (c) the estimates
+on the finest mesh are $0.00649$ and $0.02325$, respectively,
+against limits of zero and approximately $0.01378$.
+Section~\ref{sec:finite} examines this discrepancy.
 
 \begin{cor}[Nonconstant reference]\label{cor:moving}
 In Theorem~\ref{thm:fixed} take $x_0\ne a$, $L=I$, $C=M$ and $r=0$.

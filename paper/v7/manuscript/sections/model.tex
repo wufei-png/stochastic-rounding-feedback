@@ -28,12 +28,22 @@ For $bR\le k<(b+1)R$, we have
  Y_{k+1}&=a+A_\eta(Y_k-a)-\eta M e(m_k,U_b).
  \end{aligned}
 \end{equation}
-Thus $X_{k+1}=X_k-\eta M(Q(X_k,U_b)-a)$. The approximation $Y$
-changes only the evaluation point of the residual. Within a block
-$X_k$ may already depend on $U_b$. The residuals in $Y$ are
-exogenous because the points $m_k$ are deterministic, although
-their laws may vary over time and they share a draw within each
-block.
+The quadratic objective lets us isolate the choice of where to
+evaluate $e$. Its gradient is affine, so
+\[
+ M(Q(x,U)-a)=M(x-a)+M e(x,U).
+\]
+At any point fixed before the draw, averaging the rounded
+gradient therefore gives the exact gradient. Both recursions
+retain the same affine drift, and $Y$ changes only the argument
+of the residual. For a nonlinear gradient $F$, even a fresh draw
+can give $\E F(Q(x,U))\ne F(x)$.
+
+Within a block, $X_k$ may already depend on $U_b$, so centring at
+a fixed input no longer justifies conditional centring at $X_k$.
+The inputs $m_k$ in $Y$ are deterministic. Their residuals remain
+centred, though they share a draw within the block and their laws
+may change from step to step.
 
 Bounded residuals and the linear dynamics keep all states bounded
 on finite time intervals. Only finitely many rounded values can
@@ -65,7 +75,8 @@ finite-dimensional Euclidean space, $W_p(LX_T,LY_T)$ is the
 infimum of the $L^p$ distance over all couplings of the observed
 terminal laws.
 
-For the risk comparison we round the terminal state once more
+The introduction compares two readings of the terminal state.
+For the rest of the paper, risk refers to the second. We round once more
 with an independent draw $U'$. Let $r\in\mathbb R^d$ and let $C$
 be a symmetric $d\times d$ matrix. Define
 \begin{align}
@@ -76,7 +87,8 @@ be a symmetric $d\times d$ matrix. Define
        \label{eq:loss}
 \end{align}
 The last equality follows from centring and coordinate independence.
-The training loss corresponds to $C=M$, $r=0$. Write $J_i=C_{ii}g_i$.
+Evaluating the stored state gives $L_{\rm ev}$ alone.
+The training objective corresponds to $C=M$, $r=0$. Write $J_i=C_{ii}g_i$.
 At a grid point $b_i$ the slope of the averaged loss in coordinate
 $i$ jumps by $J_i$. Indeed, for
 $|x_i-b_i|\le g_i$, $v_i(x)=g_i|x_i-b_i|-{(x_i-b_i)}^2$.
@@ -93,8 +105,8 @@ We use superscripts $(R,\eta)$ to distinguish schemes. For $D=X,Y$ let
  \mathcal R_D(R',s)=\E\bar L\big(D^{R',s}_{\tau_h/s}\big),
  \qquad (R',s)\in\{(R,\eta),(1,\eta),(1,h)\}.
 \]
-The terminal indices are $T$, $T$ and $N$, respectively. The
-last two schemes redraw at every update. Define
+The terminal indices are $T$, $T$ and $N$. The last two schemes
+use fresh draws. Put
 \begin{equation}\label{eq:contrasts}
  \begin{aligned}
  \Xi_{R,\eta}&=\mathcal R_X(R,\eta)-\mathcal R_Y(R,\eta),\\
@@ -110,7 +122,7 @@ even if $\Xi_{1,\eta}$ is nonzero.
 
 \subsection{An exact comparison in four updates}\label{sec:short}
 
-For the opening example and its perturbations use unit grids,
+Take unit grids,
 $x_0=a={(1/2,0,0,0)}^\top$, $r=0$ and
 \begin{equation}\label{eq:matrix}
  M_\varepsilon=\begin{pmatrix}
@@ -123,7 +135,7 @@ $x_0=a={(1/2,0,0,0)}^\top$, $r=0$ and
 \end{equation}
 Strict diagonal dominance gives positive definiteness. At
 $\varepsilon=0$, set $\tau=1/4$, $R=2$, $\eta=1/(8N)$.
-Table~\ref{tab:exact} uses only rational arithmetic.
+For $N=2$ we recover the four updates of the introduction.
 
 \begin{table}[ht]
 \caption{Expected loss changes after independent rounding.
@@ -131,32 +143,42 @@ The baseline for $\Delta_X,\Delta_Y$ and $\Gamma$ is $2N$ fresh
 updates of size $\eta$. The final column uses $N$ fresh steps
 of size $2\eta$ as its baseline. Values are rounded to seven
 decimal places.}\label{tab:exact}
-\centering
-\begin{tabular}{crrrr}
+\centering\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
 $N$ & $\Delta_X$ & $\Delta_Y$ & $\Gamma$ &
  $\Xi_{2,\eta}-\Xi_{1,2\eta}$\\
 \midrule
-1 & 0.0140390 & 0.0125046 & $+0.0015345$ & $+0.0016403$\\
-2 & 0.0036627 & 0.0046662 & $-0.0010035$ & $+0.0002110$\\
+1 & 0.014\,039\,0 & 0.012\,504\,6 & $+0.001\,534\,5$ & $+0.001\,640\,3$\\
+2 & 0.003\,662\,7 & 0.004\,666\,2 & $-0.001\,003\,5$ & $+0.000\,211\,0$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Here is a way to reproduce the entries. For code $q\in\mathbb Z^4$
-at $x$, take the box of draws satisfying
+To enumerate the paths, for code $q\in\mathbb Z^4$ at $x$ take
+the box of draws in
+${(0,1)}^4$ satisfying
 $x_j-q_j\le U_j<x_j-q_j+1$ for every $j$.
 Move to $x'=x-\eta M(q-a)$ and intersect that box with the
 box for each possible next code $q'$ at $x'$. Send mass equal to
 the current mass times the intersection volume to
-$x'-\eta M(q'-a)$. For $Y$ the reference is constant at $a$,
-so the same code at $a$ is used in both residuals.
-With fresh draws use single boxes at every update.
-Finally sum~\eqref{eq:loss} against the masses.
-At $N=2$ this gives exactly
+$x'-\eta M(q'-a)$. For $Y$ the reference stays at $a$,
+so both residuals use the same code. With fresh draws take
+one box per update.
+
+Finally sum $L_{\rm ev}$ and $\bar L$ against the same terminal
+masses. At $N=2$ the difference between the two increases in
+stored-state loss, in the order $X$ minus $Y$, is $+0.000028$.
+The variance term in~\eqref{eq:loss} contributes $-0.001032$
+to this contrast. The resulting difference is exactly
 \[
  \Gamma=-296192754240685811/295147905179352825856 .
 \]
-At $N=2$ the larger rise for $Y$ gives $\Gamma<0$ and the larger
-fall gives a positive last entry in Table~\ref{tab:exact}.
-Adding $\Xi_{1,2\eta}-\Xi_{1,\eta}$ to that entry recovers $\Gamma$.
+
+Table~\ref{tab:exact} also separates two ways of comparing
+training schemes. The last column holds the time between draws
+fixed. At $N=2$ its entry is positive. To recover $\Gamma$ one
+must add the effect of changing the fresh step from $\eta$ to
+$2\eta$, namely $\Xi_{1,2\eta}-\Xi_{1,\eta}=-0.001215$ to six
+decimal places.

@@ -1,24 +1,27 @@
 \section{What remains at order \texorpdfstring{$h$}{h}}\label{sec:regular}
 
-When the approximation already fluctuates across a kink, the leading
-signed error cancels. Two effects can survive one order further in
-$h^{1/4}$. Feedback changes the variance supplied to the kink.
-Reusing a threshold also changes the mean velocity within a block.
-We calculate both effects for a moving reference, with no restriction
-on the phases of the source coordinates.
+In the opening example the kinks in coordinates 2 and 3 make
+no contribution to $c_1$, yet their contribution at finite step
+sizes can be substantial (Section~\ref{sec:finite}). Two effects
+enter at order $h$. Even with fresh draws, feedback changes the
+variance of the noise propagated to a kink. Reusing a threshold
+can also change the mean velocity within a block.
 
 \subsection{Two coefficients}
 
-In this section take fixed model parameters and $Nh=\tau$.
-Write $\mathcal Z$ for the non-sources, so that
-$\mathcal Z\subseteq\mathcal I$. We first assume
+Fix the model parameters and strengthen~\eqref{eq:regime} to
+$Nh=\tau$. The Euler reference then misses a terminal grid point
+by at most $O(h)$. Write $\mathcal Z\subseteq\mathcal I$ for
+the non-sources. Assume
 \begin{equation}\label{eq:regular}
   \sum_j M_{ij}^2 v_j(m(\tau))>0,\qquad i\in\mathcal I .
 \end{equation}
-This requires direct noise near the terminal time for each terminal
-kink. It is automatic if the terminal reference lies inside a cell.
+Every coordinate ending on the grid must receive noise at a
+positive instantaneous rate at $\tau$. Accumulated variance
+$S_{ii}(\tau)$ can be positive even if this rate vanishes.
+
 Put $\sigma_i^2=S_{ii}(\tau)$ and $c_{ji}(s)={[S(s)P(\tau-s)]}_{ji}$.
-The first coefficient uses a conditional variance,
+Define
 \begin{align}
  \beta_i&=\frac{1}{\pi}\int_0^\tau\sum_{j\in\mathcal Z}
      g_j K_{ij}{(\tau-s)}^2
@@ -26,9 +29,10 @@ The first coefficient uses a conditional variance,
        \qquad i\in\mathcal I,\label{eq:conditional}\\
  \mathcal B&=\tfrac12\sum_{i\in\mathcal I}J_i \beta_i .\notag
 \end{align}
-The subtraction under the square root conditions the input at time
-$s$ on $G_{0,i}(\tau)=0$. Only coordinates that stay on the grid
-along the whole reference enter the sum over $j$.
+The numerator under the square root is the variance of
+$G_{0,j}(s)$ conditional on $G_{0,i}(\tau)=0$. Only coordinates
+that stay on the grid along the whole reference enter the sum
+over $j$.
 
 To define the second coefficient, fix $s$ and a cell $[l,l+g_j]$
 containing $m_j(s)$. Round the other coordinates of $m(s)$ independently.
@@ -56,8 +60,8 @@ Here $q$ is the smooth part of~\eqref{eq:kink}.
 The subtracted velocity accounts for the change of Euler reference.
 
 \begin{thm}[Regular terminal kinks]\label{thm:regular}
-Under~\eqref{eq:regular} with $Nh=\tau$, for every $i\in\mathcal I$
-the fresh-step difference
+For fixed parameters with $Nh=\tau$, suppose~\eqref{eq:regular}
+holds. For each $i\in\mathcal I$ the fresh-step difference
 $\E|X_{N,i}-b_i|-\E|Y_{N,i}-b_i|$
 at the grid point $b_i=m_i(\tau)$ equals $h \beta_i+o(h)$.
 For any sequence of block lengths $R$ in~\eqref{eq:regime},
@@ -93,12 +97,17 @@ probability $\arccos(\rho)/\pi$.
 
 \subsection{A signed comparison for atomic terminal laws}\label{sec:signed}
 
-We give one estimate for the regular case and for the weak link
-in Section~\ref{sec:outer}. Use fresh steps of length $h$.
+A kink tests the difference of two absolute moments. Bounding it
+by the absolute moment of the synchronous difference would lose
+the cancellation we need. We compare both recursions with the
+same Gaussian sum, one increment at a time, using fresh steps
+of length $h$.
 The matrix may now converge to a positive definite limit and
 $\tau_h$ may vary as in~\eqref{eq:regime}. For a terminal coordinate
-$i$ let $w_k$ be row $i$ of $A_h^{N-1-k}M$. Choose
-$0<r_*\le1$ and put
+$i$ let $w_k$ be row $i$ of $A_h^{N-1-k}M$. We measure its
+fluctuations in units of $r_*\sqrt h$, taking $r_*=1$ here and
+$r_*=u$ for the weak input in Section~\ref{sec:outer}.
+For $0<r_*\le1$ put
 \begin{equation}\label{eq:scales}
  \rho=h^{1/4}/r_*\to0,\qquad v=\rho^2,\qquad
  d_*=\sqrt h/r_*=r_*v,\qquad s_*=\rho^{3/2}.
@@ -116,9 +125,9 @@ At a grid point $b$ write $z_h=(m_{N,i}-b)/(r_*\sqrt h)$ and
 Let $\phi_v$ denote the centred normal density of variance $v>0$.
 
 \begin{lem}\label{lem:signed}
-Suppose $|t_k^Y|\lesssim\sqrt h$ and $q_k$ is bounded below by
-a positive constant over the last $b_0$ units of time, for fixed
-$0<b_0<\tau/2$. Put $s_k^2=s_*^2+\sum_{k<l<N}h q_l$. Then
+Suppose $|t_k^Y|\lesssim\sqrt h$ almost surely for all $k<N$.
+For some fixed $0<b_0<\tau/2$ suppose $q_k$ is bounded away
+from zero uniformly for $\tau_h-b_0\le kh<\tau_h$. Put $s_k^2=s_*^2+\sum_{k<l<N}h q_l$. Then
 \begin{equation}\label{eq:main-sum}
  \frac{\E|X_{N,i}-b|-\E|Y_{N,i}-b|}{h/r_*}
    =\sum_{k<N} h\,\E[F_{h,k}\phi_{s_k^2}(y_k^X)]+o(1).
@@ -172,8 +181,9 @@ increment $z$ is at most $2|z|\mathbf1_{\{|y|\le |z|\}}$.
 Using~\eqref{eq:interval} with $Z$ independent gives a smoothing
 cost at either endpoint of order at most
 $s_*(s_*+\rho^{2/3})=o(v)$ in the normalised coordinates.
-For independent $n_k\sim N(0,hq_k)$ independent of the chains,
-replace the increments backwards to obtain
+Take mutually independent $n_k\sim N(0,hq_k)$, independent of
+the chains. Replacing increments in reverse order leaves the
+original prefix unchanged and gives
 \begin{align*}
  &\E f_{s_*}(y_N^D)-\E f_{s_*}\Big(z_h+\sum_{k<N} n_k\Big)\\
  &\qquad=\sum_{k<N}\E[f_{s_k}(y_k^D+t_k^D)-f_{s_k}(y_k^D+n_k)].
@@ -187,24 +197,36 @@ term, gives
  \sum_{k<N}h/s_k^3\lesssim1/s_* .
 \]
 
-Taylor expand through degree three given the prefix.
-The Gaussian terms on the left cancel between chains. Since
-$f_s''=2\phi_{s^2}$, the second-order term after subtraction and
-division by $v$ is the sum in~\eqref{eq:main-sum}.
+Expand each difference on the right to third order given the
+past. The Gaussian sum on the left cancels between chains.
+On the right the first moments vanish and the Gaussian
+replacement removes $hq_k$ from each conditional second moment.
+Since $f_s''=2\phi_{s^2}$, the remaining $hvF_{h,k}$ gives
+the sum in~\eqref{eq:main-sum} after division by $v$.
 The fourth-order remainders after division are bounded by
 \[
  C_*\,d_*^4/(hv s_*)=C_*\,v/s_*=o(1),
 \]
 using $\|f_s^{(4)}\|_\infty\lesssim s^{-3}$,
 $|t_k^X|\lesssim d_*$ and $\E n_k^4\lesssim h^2$.
-The contribution of~\eqref{eq:third} is at most
+
+For the cubic terms put $\mu_k^D=\E_k[{(t_k^D)}^3]$ and
+$a_k^D=f_{s_k}^{(3)}(y_k^D)$ for $D=X,Y$. Apart from the factor
+$1/6$, the signed difference at step $k$ is
+\[
+ \E\big[(\mu_k^X-\mu_k^Y)a_k^X\big]
+   +\E\big[\mu_k^Y(a_k^X-a_k^Y)\big].
+\]
+By~\eqref{eq:third} and $\|f_s^{(3)}\|_\infty\lesssim s^{-2}$,
+the first terms summed and divided by $v$ cost at most
 $C_*d_*^3(1+|\log\rho|)/(\sqrt h\,v)
 =C_*d_*(1+|\log\rho|)=o(1)$.
 
-There remains the common third moment of $t_k^Y$, of size
-$O(h^{3/2})$, times the difference of
-$f_{s_k}^{(3)}$ at $y_k^X,y_k^Y$. Before the last $b'$ units of
-time, $0<b'<b_0/2$, this difference is $O_{b'}(\rho)$ in $L^1$.
+For the second terms $|\mu_k^Y|\lesssim h^{3/2}$.
+Before the last $b'$ units of time, $0<b'<b_0/2$, the smoothing
+variance is bounded away from zero. Thus
+$\|a_k^X-a_k^Y\|_1\lesssim_{b'}\rho$ by~\eqref{eq:momD},
+giving a total after division of $O_{b'}(\rho\sqrt h/v)=o(1)$.
 On the remaining steps use
 $|f_s^{(3)}(y)|\lesssim s^{-2}\exp(-y^2/(4s^2))$.
 Summing~\eqref{eq:interval} over the bands
@@ -255,13 +277,20 @@ Each density-weighted expectation of $H_j(s)$ equals
 \[
  \phi_{\sigma_i^2}(0)\,\E[H_j(s)\mid G_{0,i}(\tau)=0].
 \]
-The source terms vanish by Gaussian centring. For the other terms
-Gaussian regression gives~\eqref{eq:conditional}.
-This proves the coordinate assertion. The polynomial in~\eqref{eq:kink}
-contributes $o(h)$ as in Section~\ref{sec:observations}, giving~\eqref{eq:freshB}. The same argument for a single coordinate
-applies to the stationary reference of~\eqref{eq:matrix} when
-$\varepsilon$ converges and the limiting row satisfies~\eqref{eq:regular}.
-There $z_h=0$ for coordinates 2 to 4 even for varying $\tau_h$.
+For a source, $H_j(s)$ is linear in a centred Gaussian variable
+whose conditional mean at this endpoint is zero. For
+$j\in\mathcal Z$, the conditional mean of $|G_{0,j}(s)|$ is
+$\sqrt{2/\pi}$ times the conditional standard deviation.
+Multiplying by $\phi_{\sigma_i^2}(0)$ gives~\eqref{eq:conditional}.
+The polynomial in~\eqref{eq:kink} contributes $o(h)$ by
+Section~\ref{sec:observations}, proving~\eqref{eq:freshB}.
+
+The absolute moment calculation uses~\eqref{eq:regular} only
+for the row being tested. In~\eqref{eq:matrix}, $z_h=0$ for
+rows 2 to 4 even for varying $\tau_h$. The calculation therefore
+applies to each row satisfying~\eqref{eq:regular} at the limiting
+matrix as $\varepsilon$ converges. At $\varepsilon=0$ this covers
+rows 2 and 3, leaving row 4 for Section~\ref{sec:family}.
 
 \subsection{A threshold used throughout a block}\label{sec:crossing}
 
@@ -361,8 +390,11 @@ terminal signs have the same joint limit with the block cell
 choices. Propagating by $A_h^{N-1-b}$, subtracting and integrating
 gives~\eqref{eq:drift} and~\eqref{eq:reuseD}, since
 $A_h^{N-1-b}M\to K(\tau-s)$. The errors after summation are $o(h)$
-even when $R$ varies. Applying~\eqref{eq:freshB} at $\eta$ and
-subtracting proves~\eqref{eq:regularGamma}.
+even when $R$ varies. The fresh microsteps have their own
+Euler reference and the same terminal time $T\eta=\tau$.
+Applying~\eqref{eq:freshB} to them gives
+$\Xi_{1,\eta}=\eta\mathcal B+o(\eta)$. As $\eta\le h$,
+subtraction yields~\eqref{eq:regularGamma}.
 
 \subsection{Two checks on the drift}\label{sec:checks}
 
@@ -389,6 +421,7 @@ limit of almost surely positive conditional variance at each
 positive time. This follows from~\eqref{eq:pair}, $K_{42}(0)\ne0$
 and $S_{22}(s)>0$ for $s>0$. The exceptional windows, linearisation
 and replacement estimates still vanish since $h/\alpha\to0$.
-The fourth component of the deterministic reference correction is
-zero. This argument leaves open the order-$h$ correction to the
-fresh-step absolute moment of coordinate 4.
+There is no fourth-coordinate kink difference to linearise
+between the two $Y$ schemes, and $M(m(s)-a)=0$. This argument leaves open
+the order-$h$ correction to the fresh-step absolute moment of
+coordinate 4.

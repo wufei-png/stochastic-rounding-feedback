@@ -1,57 +1,60 @@
 # Which Errors Reveal State Feedback in Stochastic Rounding?
 
-[Read the paper · PDF, 42 pages](paper/v7/rounding-visibility-revision-7-minor.pdf) · [LaTeX and build](paper/README.md) · [Research guide](RESEARCH.md) · [Claim index](evidence/index.md) · [Reproduce](reproduce/README.md) · [Cite](CITATION.cff)
+[**Download the paper · 45 pages**](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/Rounding-Visibility-v7.pdf) · [Read on GitHub](paper/v7/Rounding-Visibility-v7.pdf) · [LaTeX](paper/README.md) · [Figures and tables](evidence/index.md#figures-and-tables) · [Reproduce](reproduce/README.md) · [Cite](CITATION.bib) · [中文](README.zh-CN.md)
 
-**wufei · Author's extended research manuscript, revision 7 with minor corrections · December 2026.** The earlier sixth manuscript is under journal review. This independent research release carries no journal acceptance or publication status.
+**wufei · Author manuscript · [v1.1.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) · 23 December 2026.** At release, the sixth manuscript was under review. The journal had yet to receive this revision. No acceptance or journal publication is implied. [Rights and data sources](evidence/data.md#scope-of-the-release)
 
-Can we generate rounding residuals along a deterministic path when the gradient actually reads a rounded state? In this quadratic recursion the answer depends on what we measure. The leading feedback term can appear in a paired path comparison, disappear when we optimally couple the terminal laws, or survive in distribution but cancel in a particular loss.
+## Four updates, two answers
 
-| Observation | What is compared | First possible nonzero coefficient at order $h^{3/4}$ |
-|---|---|---:|
-| Paired error | Terminal states driven by shared thresholds | 1 dimension |
-| Distribution | Wasserstein distance after a fixed linear map | 3 dimensions |
-| Export loss | Expected quadratic loss after independent rounding, with positive diagonal weights | 4 dimensions |
+Does a simpler noise model overstate the cost of reusing rounding thresholds? Keep the training histories fixed. Change only how you read the final state.
 
-Here $h$ is the refresh interval. The thresholds in the last column concern the [fixed-system model](paper/v7/manuscript/sections/fixed.tex) as $h$ decreases at a fixed positive limiting horizon. A zero coefficient can hide a smaller error.
+| Final read | Extra loss in X | Extra loss in Y | Error in the predicted cost, X − Y |
+|---|---:|---:|---:|
+| Stored state | +0.002149 | +0.002121 | **+0.000028** |
+| Rounded once with a fresh draw | +0.003663 | +0.004666 | **−0.001004** |
 
-## Try four updates
+X evaluates each rounding residual at its current state. Y evaluates it on the deterministic discrete path while keeping its own state in the drift. In both rows we compare reusing a threshold vector for two updates with drawing a fresh one at every update, at the same step size. Reuse costs more in both models. Y first understates that cost, then overstates it.
 
-With Python 3.10+ and no external packages, enumerate every possible rounding history with rational probabilities.
+Enumerate all paths with rational probabilities in Python 3.10+ using only the standard library.
 
 ```sh
 python3 examples/four_steps.py
 ```
 
-**X** reads the residual at its own state. **Y** reads it at its scheme's pre-update deterministic reference and retains its own state in the drift. Compare two blocks of two updates with either baseline. Each row uses a fresh, independent final read.
+Read the **B − F** line for each final read. **B − L** changes the baseline to two fresh large steps, keeping the time between draws fixed. [Try other parameters](examples/README.md) · [Derivation and Table 1, pp. 5–6](paper/v7/manuscript/sections/model.tex)
 
-| Baseline | Loss change in X | Loss change in Y | X change − Y change |
-|---|---:|---:|---:|
-| Two fresh large steps | −0.000837 | −0.001048 | +0.000211 |
-| Four fresh microsteps | +0.003663 | +0.004666 | **−0.001004** |
+## What survives a change of observation?
 
-Only the second row keeps the microstep size fixed. Y overstates the extra loss. Switch to stored states in the second half of the output and the gap in that row becomes **+0.000028**. [Change the parameters](examples/README.md) or [derive the probabilities](paper/v7/manuscript/sections/model.tex).
+For a fixed quadratic model at a finite positive limiting horizon, let $h$ be the time between draws. The smallest dimensions admitting a nonzero feedback coefficient at order $h^{3/4}$ depend on the observation. Here the evaluation loss is the training objective.
 
-## Follow the evidence
+| Observation | Minimum dimension | Where to look |
+|---|---:|---|
+| Terminal error under shared draws | 1 | [Theorem 3.1, p. 7](paper/v7/manuscript/sections/fixed.tex) |
+| Wasserstein distance of terminal laws | 3 | [Figure 1, p. 15](paper/v7/manuscript/figures/geometry.pdf) shows a finite-step lower bound from the support of Y |
+| Expected loss after independent final rounding | 4 | [Figure 2, p. 29](paper/v7/manuscript/figures/weak-link.pdf) shows how far the leading prediction falls short on finite meshes |
 
-* [How the question arose](history/README.md). On Airfoil two training schedules switch places when the final read changes. Earlier PocketRL summaries motivate the question. Neither observation isolates the X versus Y substitution.
-* [Derivations and corrections](RESEARCH.md). Follow the three coefficients, the weak-link limit, a failed leading prediction in all 24 four-dimensional configurations, and the conditional variance correction that it prompted.
-* [What transferred](evidence/index.md). The discrete RMS forecast met the 5% criterion in 45 regression configurations covering 33 distinct large-step settings. A later hybrid loss forecast failed its primary comparison. At a **post hoc** loss budget of 0.001 on red wine, Y would allow reuse while X would reject it. This example cannot estimate how often a decision changes.
-* [Where the evidence ends](paper/README.md). The tagged study covers fixed quadratic objectives. Later research on nonlinear training and learned policies is outside this release.
+A vanishing coefficient leaves room for smaller errors. [Figure 3, p. 37](paper/v7/manuscript/figures/validation.pdf) compares two forecast targets. Across both validation rounds the discrete RMS calculation passed the 5% test in 45 regression configurations covering 33 distinct large-step settings. Forecasting loss was harder. The hybrid missed its primary comparison. A [post hoc red-wine budget](RESEARCH.md#when-would-this-change-a-decision) leads to opposite decisions in X and Y.
 
-## Reproduce on CPU
+[Research guide and failed forecasts](RESEARCH.md) · [Claim-by-claim evidence](evidence/index.md) · [Original report](REPORT.md) · [Historical motivation](history/README.md)
 
-Use a full Git clone for the signed experiment record. Start with the [Linux prerequisites](reproduce/README.md). The short check uses the saved results. The full run downloads the public inputs and official APT styles, regenerates the four batches and figures, then compares the rebuilt paper with the reference PDF.
+## Check the paper on CPU
 
-```sh
-git clone --branch v1.0.0 https://github.com/wufei-png/stochastic-rounding-feedback.git
+Use a full clone. The redraw reads the signed [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) experiment tables. That release retains the 42-page manuscript and the original plots. The inputs, predictions, scores and simulation results are unchanged.
+
+```bash
+git clone --branch v1.1.0 https://github.com/wufei-png/stochastic-rounding-feedback.git
 cd stochastic-rounding-feedback
+(cd paper/v7 && sha256sum -c SHA256SUMS)
+bash reproduce/run tables | cmp - evidence/numbers.txt
 uv sync --frozen --python 3.11.14
-bash reproduce/run check
-bash reproduce/run full
+bash reproduce/run paper-figures
+bash reproduce/run papers
 ```
 
-[Reproduction checks and limits](evidence/acceptance.md) · [Data and permissions](evidence/data.md) · [Original report](REPORT.md) · [中文说明](docs/CHINESE.md) · [有限步研究](finite/README.md) · [两轮验证](validation/README.md)
+The table check uses standard Python. The three-figure redraw needs Git and the locked Python environment. The [paper build](paper/README.md) uses TeX Live, Poppler and two separately obtained APT files. The figures are already included for typesetting. See the [CPU instructions](reproduce/README.md) for prerequisites, the offline bundle, all nine original research plots and the full 117-job replay. [What was checked](evidence/acceptance.md)
 
 ## Citation
 
-Cite the [fixed release](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) with the manuscript status and version. [BibTeX](CITATION.bib) and [CFF](CITATION.cff) are supplied. The [author's AI note](paper/v7/manuscript/sections/ai-note.tex) covers the research manuscript. OpenAI Codex also assisted with the reading guide, software, release preparation and reproduction checks.
+wufei (2026). *Which Errors Reveal State Feedback in Stochastic Rounding?* Author manuscript, version 7, 45 pages. [Release v1.1.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0). [BibTeX](CITATION.bib) · [CFF](CITATION.cff)
+
+See the [author's AI note](paper/v7/manuscript/sections/ai-note.tex). OpenAI Codex also assisted with the reading guides, software, release preparation and reproducibility checks.

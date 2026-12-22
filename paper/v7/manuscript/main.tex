@@ -7,7 +7,9 @@
 \usepackage{booktabs}
 \usepackage{lineno}
 \linenumbers{}
-\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1C526E}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
 \authornames{wufei}
 \shorttitle{Stochastic rounding with state feedback}
 \hypersetup{
@@ -34,18 +36,20 @@
 \emailtwo{\href{mailto:wufeii.sjtu@gmail.com}{wufeii.sjtu@gmail.com}}
 
 \begin{abstract}
-Evaluating a rounding residual along a deterministic trajectory
-preserves the leading fluctuations of a quadratic gradient recursion.
-We identify the feedback error under shared thresholds, in
-Wasserstein distance and in expected loss after independent rounding.
-At the three-quarter power of the refresh interval, the errors
-first have nonzero coefficients in dimensions one, three and four,
-respectively. At kinks receiving direct noise we derive a smaller
-term by conditioning on the terminal fluctuation. Threshold reuse
-adds a drift. Two weak links explain distinct failures of uniformity.
-We bound a discrete covariance prediction of synchronous root mean
-square error. On six regression objectives it was accurate to five
-per cent. Errors in the cost of reuse were harder to predict.
+In quadratic gradient descent with stochastic rounding, evaluating
+the rounding residual along a deterministic path preserves the
+leading fluctuation. We derive error coefficients at the next
+scale, the three-quarter power of the time between draws.
+The least dimensions admitting a nonzero coefficient are one
+under shared draws, three for Wasserstein distance and four
+for expected loss after independent final rounding. We quantify
+how a weak input masks feedback at a kink and obtain a finer
+expansion at regular kinks by conditioning on the terminal state.
+On six regression objectives a covariance calculation predicted
+the root mean square error under shared draws to within five per
+cent. In an exact four-step example, rounding the terminal
+state reverses the sign of the error in the predicted cost of
+reusing thresholds.
 \end{abstract}
 
 \keywords{Stochastic rounding; stochastic approximation; coupling; Wasserstein distance; weak error}
@@ -67,6 +71,19 @@ per cent. Errors in the cost of reuse were harder to predict.
 \input{appendices/smoothing}
 \input{appendices/density}
 \input{appendices/simulation}
+
+\section*{Data and code availability}
+The simulation code, forecasts and numerical results are available in the public repository
+\url{https://github.com/wufei-png/stochastic-rounding-feedback}.
+The \href{https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/reproduce/README.md}{reproduction guide for version~1.0.0}
+explains how to obtain the data and check the values in
+Tables~\ref{tab:exact}--\ref{tab:second}. The
+\href{https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/examples/four_steps.py}{four-step example}
+computes both terminal readings in the introduction.
+The accompanying script \path{figures/make_figures.py} draws
+Figures~\ref{fig:geometry}--\ref{fig:transfer} from the version~1.0.0
+tables. Instructions for reproducing the figures are in
+\path{figures/README.md}.
 
 \input{sections/ai-note}
 

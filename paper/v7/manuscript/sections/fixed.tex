@@ -2,6 +2,13 @@
 
 \subsection{Noise sources and the propagation graph}
 
+In~\eqref{eq:matrix} at $\varepsilon=0$, the first coordinate
+drives the second and third equally. Their effects on the fourth
+cancel in $Y$. In $X$ the second and third coordinates are rounded
+separately, so their codes can differ. To describe this mechanism
+in general, we count the successive noise inputs needed to reach
+a coordinate.
+
 Call $j$ a \emph{source} if $m_j(\cdot)$ is not identically equal to
 a grid point. A constant strictly between grid points is a source.
 With $\mathbf e_j$ the $j$th unit vector and $\Pi_\mu$ the spectral
@@ -63,13 +70,15 @@ exactly when some $d_i=2$. For general $C$ the signed sum
 in~\eqref{eq:risk} determines the coefficient.
 \end{thm}
 
-At scale $h^{3/4}$, motion within $L\V$ can be removed by changing
-the coupling of the observed endpoints. A coordinate kink contributes
-only if the approximation keeps that coordinate at a grid point
-and feedback excites it at depth two. When a coefficient vanishes, the theorem gives a
-little-$o$ bound. The terminal laws can even have disjoint
-supports when the transport coefficient vanishes
-(Section~\ref{sec:examples}).
+The synchronous comparison retains the whole displacement.
+Optimising the coupling removes its component in $L\V$ at this
+scale. The order of the operations matters. We first observe
+through $L$ and then project onto ${(L\V)}^\perp$.
+For the loss, only individual coordinates held at grid points
+by $Y$ and excited at depth two can contribute. Thus a change
+in the joint law can escape every term in the loss formula.
+A zero coefficient gives a little-$o$ bound, even for terminal
+laws with disjoint supports (Section~\ref{sec:minima}).
 
 \begin{cor}\label{cor:arms}
 In the setting of Theorem~\ref{thm:fixed},
@@ -99,8 +108,10 @@ Both $\Delta_X$ and $\Delta_Y$ are of order $\sqrt h$, and
 $\Gamma/\Delta_X\asymp h^{1/4}$.
 \end{prop}
 
-Thus the relative error in predicting the change in expected loss
-can tend to zero even when the feedback coefficient $c_1$ is positive.
+As we refine the mesh in the opening example, coordinates 2
+and 3 give the common $\sqrt h$ term. Coordinate 4 alone
+determines $c_1$. The relative error in predicting the total
+increase in loss tends to zero even though $c_1>0$.
 Sections~\ref{sec:process} and~\ref{sec:observations} prove
 Theorem~\ref{thm:fixed}. Sections~\ref{sec:minima} and~\ref{sec:mask}
 prove the two parts of Proposition~\ref{prop:min}.

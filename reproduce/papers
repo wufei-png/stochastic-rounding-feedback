@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 if [[ $# -gt 1 || ${1:-v7} != v7 ]]; then echo 'usage: bash reproduce/papers [v7]' >&2; exit 2; fi
 mkdir -p runs/paper
 out=$(mktemp -d "$PWD/runs/paper/v7.XXXXXXXX")
-ref="$PWD/paper/v7/rounding-visibility-revision-7-minor.pdf"
+ref="$PWD/paper/v7/Rounding-Visibility-v7.pdf"
 (cd paper/v7 && sha256sum --quiet -c SHA256SUMS)
 python3 reproduce/apt.py "$out"
 cd "$out/manuscript"
@@ -20,13 +20,15 @@ test "$(grep -c '^\\bibitem' main.bbl)" = 25
 if grep -Ei 'undefined (references|citations)|Citation .* undefined|Reference .* undefined|Missing character:|Overfull .[hv]box|multiply defined|LaTeX Error:|^Warning--' main.log main.blg; then
     exit 1
 fi
-test "$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')" = 42
+for pdf in "$ref" main.pdf; do
+    test "$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')" = 45
+done
 pdftotext -layout "$ref" reference.txt
 pdftotext -layout main.pdf rebuilt.txt
 cmp reference.txt rebuilt.txt
 pdftoppm -scale-to 1152 -png "$ref" reference
 pdftoppm -scale-to 1152 -png main.pdf rebuilt
 pages=(reference-*.png)
-test "${#pages[@]}" = 42
+test "${#pages[@]}" = 45
 for page in "${pages[@]}"; do cmp "$page" "rebuilt-${page#reference-}"; done
-echo "v7 matches in extracted text and all 42 rendered pages at $out/main.pdf"
+echo "v7 matches in extracted text and all 45 rendered pages at $out/main.pdf"

@@ -1,6 +1,6 @@
 # What can an observation tell us about rounding feedback?
 
-[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [Research paper](paper/v7/rounding-visibility-revision-7-minor.pdf)
+[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [45-page author manuscript](paper/v7/Rounding-Visibility-v7.pdf) · [Figures and tables by page](evidence/index.md#figures-and-tables)
 
 A model of rounding noise can get the scale of a parameter discrepancy right and still send us to the wrong side of a loss budget. To see why, begin with two ways of reading the **same** trained models. Then change the noise model, and keep track of which observation each approximation is supposed to predict.
 
@@ -83,7 +83,7 @@ $$
 
 requires both subtractions. At $R=1$, $\Gamma=0$ even if $\xi_F\ne0$. B−L keeps the refresh interval fixed while changing the integration step and read locations.
 
-**An exact counterexample.** Run `python3 examples/four_steps.py`. Under independent export, B−L gives +0.000211, L−F gives −0.001215 and their sum is **−0.001004**. Reuse increases loss by 0.003663 in X and by 0.004666 in Y relative to F. Relative to L both losses fall, by more in Y. A positive first term can therefore lead to the wrong sign for the question at fixed $\eta$. The [example](examples/README.md) also switches to stored-state loss without changing a single trajectory. It uses interval intersections and rational arithmetic. [Table 1](paper/v7/manuscript/sections/model.tex) · [Exact fractions](validation/short.txt)
+**An exact counterexample.** Run `python3 examples/four_steps.py`. Under independent export, B−L gives +0.000211, L−F gives −0.001215 and their sum is **−0.001004**. Reuse increases loss by 0.003663 in X and by 0.004666 in Y relative to F. Relative to L both losses fall, by more in Y. A positive first term can therefore lead to the wrong sign for the question at fixed $\eta$. With the same trajectories, the [stored-state comparison](examples/README.md) in the introduction gives **+0.000028** for B−F. The cost is positive in both models under both reads. The prediction error changes sign. It uses interval intersections and rational arithmetic. [Table 1](paper/v7/manuscript/sections/model.tex) · [Exact fractions](validation/short.txt)
 
 **Historical evidence on Yacht.** At $\eta=1/512$, $T=1024$ and $R=1$, the loss gap was 0.69 millionths with interval [−2.66, 4.03]. Paired RMS was 28.2% of the RMS fluctuation of X about its reference. The mean loss alone could conceal a substantial paired discrepancy even with fresh draws. At $R=64$ the old predictor of $\Gamma$ gave 0.005142 against 0.002920. At $T=4096$ it gave 0.004655 against 0.003443. Both missed the 0.001 tolerance. The exogenous cost $\Delta_Y$ itself was predicted well. The error was concentrated in the feedback correction. Even before the runs, the [distance between the candidate forecasts](history/README.md#yacht-separates-x-and-y) ruled out the required improvement over the scalar rivals. A later coefficient check used these same endpoints. [Levels and differences](results/yacht.csv) · [Historical scores](evidence/legacy.txt)
 
@@ -108,7 +108,9 @@ The [fixed-model theorem](paper/v7/manuscript/sections/fixed.tex) gives this sam
 
 **A way to see the distinction.** At the minimizer $(1/2,0,\ldots)$ with unit grids, use the nested submatrices of [the four-dimensional example](paper/v7/manuscript/sections/model.tex) at zero direct link. The minimum dimensions for a nonzero coefficient in synchronous error, joint transport and independently rounded training risk are 1, 3 and 4. In one dimension both terminal codes yield loss $1/8$ on the indicated meshes. In three dimensions $Y_2=Y_3$ identically. Thus any joint coupling costs at least the RMS of $(X_2-X_3)/\sqrt2$. In four dimensions $Y_4=0$ and a new term $|X_4|/2$ survives.
 
-![Joint and marginal observations on nested examples](figures/geometry.png)
+[Figure 1 on p. 15](paper/v7/manuscript/figures/geometry.pdf) compares the three observations across five meshes and illustrates two missing directions. The original research plot below adds the marginal comparisons.
+
+![Original research plot of joint and marginal observations](figures/geometry.png)
 
 At $N=65,536$, in units of $h^{3/4}$, the three-dimensional joint support lower bound was 0.1375 while the two marginal empirical $W_2$ values were 0.0155 and 0.0153. Half-sample controls were comparable to or larger than those marginal distances. The bound exploits support. No multidimensional optimal transport problem was solved. [Derivation](paper/v7/manuscript/sections/observations.tex) · [Projection bounds](results/geometry.csv) · [Marginal controls](results/axes.csv)
 
@@ -130,7 +132,7 @@ with $R\ge2$ eventually for the second equivalence. At cancellation the second a
 
 The continuous constant $K_{\rm out}=f_\Lambda(0)\mathbb E[\operatorname{Var}(H\mid W_0)\mid\Lambda=0]$ was about 0.00141910. Dropping the conditioning gives 0.00214630, 51% too high. The continuous absolute-value constant is $2\Theta(0)$ in [Gordy and Juneja's notation](paper/v7/manuscript/sections/family.tex), with the risk factor one half. This attribution concerns the continuous nested calculation. The discrete terminal laws have atoms.
 
-All **24** admissible cells, up to $N=65,536$ and $c=4$, exceeded 120% of the respective predictions for $\xi_L,\xi_B$ and $\Gamma$ even at the lower pointwise 95% interval endpoints. The continuous [tail calculation](frozen/curve.csv) extends to 64. These discrete meshes never reached that regime. An asymptotic equivalent gave poor finite-step advice. [Full failures](results/family.csv) · [Transition plot](figures/transition.png)
+All **24** admissible cells, up to $N=65,536$ and $c=4$, exceeded 120% of the respective predictions for $\xi_L,\xi_B$ and $\Gamma$ even at the lower pointwise 95% interval endpoints. The continuous [tail calculation](frozen/curve.csv) extends to 64. These discrete meshes never reached that regime. An asymptotic equivalent gave poor finite-step advice. [Full failures](results/family.csv) · [Figure 2, p. 29](paper/v7/manuscript/figures/weak-link.pdf) · [Original transition plot](figures/transition.png)
 
 ## Where the missing loss went
 
@@ -190,7 +192,7 @@ $\mathcal B$ sums the conditional kink terms. $\mathcal D$ measures the velocity
 
 After both rounds a [deterministic enclosure](validation/ENCLOSURE.md) was derived for this existing prediction. The proof bounds the Gaussian replacement of independent two-point sums and adds the shared-draw discrepancy. The mean-square enclosure has width $O(h^{7/4})$, giving relative RMS error $O(h^{1/4})$ with a source. In all 61 configurations the [computed bounds](validation/enclosure.csv) were too wide for a 5% guarantee. The numerical illustration uses ordinary floating point.
 
-**What to compute for loss.** There is an exact telescoping identity in [§10.5](paper/v7/manuscript/sections/finite.tex). Take the first $k$ blocks from X and the remaining ones from Y. Increasing $k$ by one replaces just one block, after which propagation is linear. The **local** forecast keeps the exact block, approximates the pre-block state and future noise by Gaussians with Y moments, and uses the same starting fluctuation both inside the block and in its propagated background. The **independent** rival breaks that last dependence while matching the marginal inputs. The identity is exact. The Gaussian substitutions have no general error guarantee. [Implementation](validation/src/local.cpp)
+**What to compute for loss.** There is an exact telescoping identity in [§10.6](paper/v7/manuscript/sections/finite.tex). Take the first $k$ blocks from X and the remaining ones from Y. Increasing $k$ by one replaces just one block, after which propagation is linear. The **local** forecast keeps the exact block, approximates the pre-block state and future noise by Gaussians with Y moments, and uses the same starting fluctuation both inside the block and in its propagated background. The **independent** rival breaks that last dependence while matching the marginal inputs. The identity is exact. The Gaussian substitutions have no general error guarantee. [Implementation](validation/src/local.cpp)
 
 ## What survived external testing?
 
@@ -213,7 +215,7 @@ On 18 regression configurations from Power Plant, Real Estate and red Wine Quali
 | Moment | 83.1 | 23 | 27 |
 | Hybrid | 102.0 | 22 | 26 |
 
-The hybrid failed its primary requirement to beat **both** independent and local by at least 10% with positive improvement lower bounds. Saving versus local was −24.2 [−82.0, 14.4] millionths. On Energy cell 22 the hybrid predicted −210 against +496 [370, 623]. The motivating shape cancellation failed. Nine configurations required clipping covariance eigenvalues below $-10^{-12}$. Local's gain over independent was 134.1 [113.9, 143.8], but its lower bound became −35.4 under the integration sensitivity check. [Comparisons](validation/v2/results/summary.csv) · [Figure 1](paper/v7/manuscript/figures/validation.pdf)
+The hybrid failed its primary requirement to beat **both** independent and local by at least 10% with positive improvement lower bounds. Saving versus local was −24.2 [−82.0, 14.4] millionths. On Energy cell 22 the hybrid predicted −210 against +496 [370, 623]. The motivating shape cancellation failed. Nine configurations required clipping covariance eigenvalues below $-10^{-12}$. Local's gain over independent was 134.1 [113.9, 143.8], but its lower bound became −35.4 under the integration sensitivity check. [Comparisons](validation/v2/results/summary.csv) · [Figure 3, p. 37](paper/v7/manuscript/figures/validation.pdf) · [v1.0.0 Figure 1](evidence/validation-v1.0.0.pdf)
 
 The smaller tolerance left four cases unresolved. Perturbing the local forecasts by three integration standard errors could change five decisions including two resolved cases. Only six of 27 local intervals fell entirely within ±20% of forecast magnitude, one missed and 20 overlapped a boundary. Classification and magnitude answer different questions.
 
@@ -228,7 +230,7 @@ The holdouts test forecasts on **new fixed objectives**, with training loss eval
 .venv/bin/python examples/budget.py
 ~~~
 
-**Post hoc illustration, research §11.6.** On red wine, $g=0.5,N=128,R=2$, discrete Y predicted fresh RMS 0.022565 against 0.022627 observed, an error of −0.27%. Suppose reuse costs at most 0.001 extra loss to be acceptable. At the same $\eta=1/128$, [the paired changes](validation/results/outcomes.csv) yield
+**Post hoc illustration, §12, p. 39.** On red wine, $g=0.5,N=128,R=2$, discrete Y predicted fresh RMS 0.022565 against 0.022627 observed, an error of −0.27%. Suppose reuse costs at most 0.001 extra loss to be acceptable. At the same $\eta=1/128$, [the paired changes](validation/results/outcomes.csv) yield
 
 | Model used to decide | Extra loss | 95% simultaneous interval | Decision |
 |---|---:|---:|---|

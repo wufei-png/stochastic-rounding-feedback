@@ -147,9 +147,13 @@ has expected absolute value at most
        \big(\|X_N-m_N\|_2+\|Y_N-m_N\|_2\big)=O(h^{5/4}).
 \]
 
-We distinguish kinks according to whether the approximation
-fluctuates in the corresponding coordinate. First take $i\in\mathcal I$
-of depth one. The offset of $m_{N,i}$ from $b_i$ need not be
+This argument also applies to $L_{\rm ev}$ itself. For the
+stored-state reading in the introduction it leaves an $O(h)$
+bound on the difference of the two reuse costs, after the block
+comparison. Any $h^{3/4}$ term must therefore come from the
+independent final read.
+
+First take $i\in\mathcal I$ of depth one. The offset of $m_{N,i}$ from $b_i$ need not be
 small on the $\sqrt h$ scale. From any subsequence we can extract
 one on which $z_h=(m_{N,i}-b_i)/\sqrt h\to z$ in the extended
 real line. Put $U_h=(Y_{N,i}-m_{N,i})/\sqrt h$,

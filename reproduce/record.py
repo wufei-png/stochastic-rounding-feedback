@@ -10,6 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "a51ee47bc3df31e08857d58c22010829b45cd24a"
 KEY = "SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA"
+EXPERIMENT_TAG = "9c8d0ec5d4d094ab28ffb12a12947c78e64a57dd"
 # Forecast, simulation code, sealed tables, location, run, number of jobs
 BATCHES = [
     ("ddf2a03", "ddf2a03", "8b34c5f", ".", "formal", 46),
@@ -29,9 +30,20 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def experiment_tag():
+    if git("tag", "--list", "v1.0.0", "--format=%(objectname)") != EXPERIMENT_TAG:
+        raise SystemExit("Expected the original signed v1.0.0 tag. See reproduce/README.md.")
+    git("verify-tag", "v1.0.0")
+    git("merge-base", "--is-ancestor", "v1.0.0", "HEAD")
+
+
 def history():
     if git("rev-parse", "--is-shallow-repository") != "false":
         raise SystemExit("Full history needed. Use git fetch --unshallow and retry.")
+    experiment_tag()
+    original = git("rev-parse", "v1.0.0:paper/v7/manuscript/figures/validation.pdf")
+    if git("hash-object", "evidence/validation-v1.0.0.pdf") != original:
+        raise SystemExit("The original validation plot differs from v1.0.0.")
     git("merge-base", "--is-ancestor", BASE, "HEAD")
     originals = git("ls-tree", "-r", "--name-only", BASE).splitlines()
     originals.remove("README.md")

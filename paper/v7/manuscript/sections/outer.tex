@@ -41,7 +41,8 @@ $|X_{k,j}|\le1$, an event of probability tending to one. The joint
 limit with the auxiliary coordinate now gives $F_s$. A Riemann
 sum using~\eqref{eq:factor} gives the variance limit.
 
-With $b_0$ as in Lemma~\ref{lem:signed}, fix $0<b<b_0/2$. For $kh<\tau_h-b$ the variances in~\eqref{eq:sumlimit}
+With $b_0$ as in Lemma~\ref{lem:signed}, fix $0<b<b_0/2$.
+For $kh<\tau_h-b$ the variances in~\eqref{eq:sumlimit}
 are bounded away from zero. Uniform integrability, evenness of
 $\phi_v$ and dominated convergence of the step-function integrals
 give the limit $\int_0^{\tau-b}\E[F_s\phi_{V_s}(\Lambda_s)]\sd s$
@@ -84,7 +85,9 @@ The bracket in~\eqref{eq:relative} is therefore
 $(1-\lambda)K_{\rm out}/c+o(1/c)$ in this regime.
 
 For bounded $c$,~\eqref{eq:bounded} transfers to blocks at
-cost $O(h)$. At step $\eta$ the regime may change. If $\lambda$
+cost $O(h)$. The same link in the fresh microstep scheme now
+has ratio $u/\eta^{1/4}=c/\lambda^{1/4}$, which can diverge
+even for bounded $c$. If $\lambda$
 tends to a positive limit, $c/\lambda^{1/4}$ stays bounded
 and~\eqref{eq:bounded} yields
 $\Xi_{1,\eta}=\eta^{3/4}\Psi(c/\lambda^{1/4})/2+o(\eta^{3/4})$.
@@ -92,8 +95,9 @@ If $\lambda\to0$, both the proposed leading term and $\Xi_{1,\eta}$
 are $O(\eta^{3/4})=o(h^{3/4})$. The first bound follows from boundedness
 of $\Psi$, the second from Lipschitz continuity and~\eqref{eq:momD}.
 
-It remains to check that subtraction preserves relative accuracy.
-For $\lambda\le1/2$ monotonicity gives
+For $R=1$, $\Gamma=0$ identically. For $R\ge2$ eventually
+we must still show that subtraction preserves relative accuracy.
+Since $\lambda\le1/2$, monotonicity gives
 \[
  (1-2^{-3/4})\Psi(c)
  \le \Psi(c)-\lambda^{3/4}\Psi(c/\lambda^{1/4})\le \Psi(c).
