@@ -1,103 +1,120 @@
 \section{Introduction}
 
-Consider four gradient updates of length $1/16$ on a quadratic
-objective. The recursion $X$ stores each iterate exactly and
-evaluates the gradient at a stochastically rounded copy. Write
-this copy as the state plus a residual. A second random recursion
-$Y$ retains its own state in the drift but takes the residual
-from the deterministic gradient path. This removes the feedback
-from earlier rounding errors to the next residual.
+Suppose we reuse a random threshold for two successive rounding
+decisions in gradient descent. How accurately can we predict the
+resulting change in expected loss? Even the sign of the prediction
+error can depend on whether we round the final iterate.
 
-What does it cost to reuse each vector of rounding thresholds
-for two updates instead of drawing afresh at every update?
+Consider four steps of length $1/16$ on a quadratic objective.
+The recursion $X$ stores the iterate exactly and evaluates the
+gradient at a stochastically rounded copy. Write the copy as the
+iterate plus a rounding residual. Since the gradient is affine,
+we can keep the drift and evaluate just the residual along the
+deterministic gradient path. This gives a second random recursion
+$Y$. All its rounding inputs are known in advance, so its noise
+is a sum of independent contributions, one per draw. In $X$,
+later inputs can depend on earlier rounding errors.
+
 In the four-dimensional example of Section~\ref{sec:short},
-reuse raises the expected loss of the stored state by $0.002149$
-for $X$ and $0.002121$ for $Y$. Thus $Y$ slightly understates
-the cost. Keep the training histories fixed, round each terminal
-state with a fresh independent draw and evaluate the same
-quadratic loss. The increases become $0.003663$ and $0.004666$,
-respectively. Now $Y$ overstates the cost by $0.001004$.
+using each threshold vector twice instead of drawing afresh
+at every step raises the expected loss of the stored iterate by
+$0.002149$ for $X$ and $0.002121$ for $Y$. Thus $Y$ slightly
+understates the cost of reuse. Now keep the training histories
+fixed and round the final iterate once with an independent draw
+before evaluating the same loss. The increases become $0.003663$
+and $0.004666$, respectively. With this single change, $Y$
+overstates the cost by $0.001004$.
 
-\subsection{Which observations reveal feedback?}
+\subsection{Three ways to detect feedback}
 
-Let $h=R\eta$ be the time between draws when $R$ updates of
-length $\eta$ share a threshold vector. Over a fixed time interval
-$X$ and $Y$ have the same leading fluctuation of order $\sqrt h$
-under shared draws. To see the scale of their difference, take
-$R=1$. At two nearby scalar inputs a distance $z$ apart, the same
-threshold gives different rounded values with probability
-proportional to $z$. When $z$ is of order $\sqrt h$, the variance of
-the difference between the two noise increments is therefore
-of order $h^2\sqrt h$. Summing these variances over order $1/h$
-steps suggests a root mean square error of order $h^{3/4}$.
+If $R$ updates of length $\eta$ share a draw,
+the time between draws is $h=R\eta$. Over a fixed time interval,
+$X$ and $Y$ driven by the same draws have the same leading
+fluctuation of order $\sqrt h$.
 
-Theorem~\ref{thm:fixed} gives the limiting coefficients for a
-fixed system and allows $R$ to vary. A coordinate supplies
-noise if its deterministic path does not stay at a grid point.
-One such source suffices for a nonzero error under shared draws.
-For the Wasserstein distance we are free to couple the terminal
-laws anew. After any fixed linear observation, only displacement
-orthogonal to the space of observed linear responses to source
-noise contributes. In three dimensions, for instance, two
-coordinates that agree in $Y$ can separate in $X$. Their
-difference reveals a change in law invisible at this scale
-in either marginal.
+To see the scale of the discrepancy, take $R=1$.
+Two scalar inputs a distance $z<g$ apart on a grid of spacing
+$g$ round differently with probability $z/g$ under a common
+threshold. A displacement of order $\sqrt h$ from
+the deterministic path therefore gives a variance of order
+$h^2\sqrt h$ for the difference of the noise increments.
+Summing over a number of steps proportional to $1/h$
+suggests a root mean square (RMS) discrepancy of order $h^{3/4}$.
 
-An independent final rounding introduces a kink in the expected
-training loss at each grid plane. The kink contributes at order
-$h^{3/4}$ precisely when $Y$ stays on that plane and feedback
-first moves $X$ off it on this scale. The minimum dimensions for
-nonzero coefficients under shared draws, in joint transport and
-in expected training loss are $1,3,4$, respectively, or $1,4,5$
-for a nonconstant reference. The geometry matters even in high
-dimension. For almost every positive definite Hessian the last
-two coefficients vanish (Section~\ref{sec:examples}).
+Theorem~\ref{thm:fixed} identifies the coefficients at this scale
+for a fixed system, allowing $R$ to vary. A coordinate is a
+source of noise if its deterministic path does not stay at a
+grid point. One source suffices for a nonzero coefficient when
+we compare the terminal iterates under shared draws.
 
-\subsection{From a loss difference to the cost of reuse}
+Wasserstein distance allows us to couple the terminal laws anew.
+After a fixed linear observation, only the displacement orthogonal
+to the space of observed linear responses to source noise survives
+at order $h^{3/4}$. In three dimensions, for instance, two
+coordinates that agree in $Y$ can separate in $X$. Their joint law
+reveals a discrepancy that neither marginal detects at this order.
+The difficulty in proving the transport formula is that both laws
+have finite support at every mesh. A joint fluctuation limit alone
+gives too little information about the spacing of their atoms.
 
-For the independently rounded loss write $\Xi_{R,\eta}$ for the
-expected loss of $X$ minus that of $Y$. The error in the predicted
-cost of reuse at fixed microstep $\eta$ is
-$\Gamma=\Xi_{R,\eta}-\Xi_{1,\eta}$. In the opening example
-$\Gamma<0$. Yet if we refine the mesh at duration $1/4$ with
-$R=2$, Corollary~\ref{cor:arms} gives
-$\Gamma/h^{3/4}\to c_1(1-2^{-3/4})>0$. The positive coefficient
-$c_1$ comes entirely from coordinate~4, which remains zero in $Y$.
+Independent final rounding gives the expected training loss a
+kink at each grid plane. The kink contributes at order $h^{3/4}$
+precisely when $Y$ stays on that plane and feedback first moves
+$X$ off it at this scale. The minimum dimensions for a nonzero
+coefficient under shared draws, in joint transport and in expected
+training loss are $1,3,4$, respectively. With a nonconstant
+reference the corresponding minima are $1,4,5$.
+For Lebesgue almost every positive definite Hessian, however,
+the last two coefficients vanish in any dimension
+(Section~\ref{sec:examples}).
 
-A direct input of strength $u$ from coordinate~1 gives the fourth
-coordinate of $Y$ a fluctuation of order $u\sqrt h$. It competes
+\subsection{Predicting the cost of reuse}
+
+For the loss after independent rounding, let $\Xi_{R,\eta}$ be
+the expected loss of $X$ minus that of $Y$. At fixed microstep
+$\eta$, the error in the predicted cost of reuse is
+$\Gamma=\Xi_{R,\eta}-\Xi_{1,\eta}$, positive when $Y$ understates
+the cost and negative when it overstates it.
+In the opening example $\Gamma<0$. Refining the mesh at fixed
+duration $1/4$ with $R=2$ eventually reverses this inequality.
+By Corollary~\ref{cor:arms},
+$\Gamma/h^{3/4}\to c_1(1-2^{-3/4})>0$. Coordinate~4, which
+remains zero in $Y$, accounts for all of $c_1$.
+
+A direct input of strength $u$ from coordinate~1 makes coordinate~4
+fluctuate on the scale $u\sqrt h$ in $Y$. This fluctuation competes
 with feedback when $u$ is of order $h^{1/4}$.
 Theorem~\ref{thm:family} gives a relative asymptotic formula for
 $\Gamma$ along every joint sequence $u\to0$, $h\to0$ in this
-family with $R\ge2$ eventually. In all 24 configurations we
-examined, however, the estimated $\Gamma$ exceeded $1.2$ times
-the leading prediction, even with as many as 65\,536 draws.
+family with $R\ge2$ eventually. Yet the estimate of $\Gamma$
+exceeded $1.2$ times the leading prediction in all 24 configurations
+we tested, even with as many as 65\,536 draws.
 
-Where does the prediction lose accuracy? Replacing a block by
-one fresh step of length $h$ changes $\Xi$ by only $O(h)$
-(Lemma~\ref{lem:block}). With no direct input, two kinks with zero
-$h^{3/4}$ coefficient accounted for much of the shortfall in the
-prediction for $\Xi_{1,h}$ even with fresh steps. This led us
-to condition earlier fluctuations on the terminal coordinate
-ending at the kink.
-Under a terminal variance condition, Theorem~\ref{thm:regular}
-gives the resulting order-$h$ term and a separate drift due
-to threshold crossings within a block.
+Part of the discrepancy was already present with fresh draws.
+Replacing a block by one fresh step of length $h$ changes $\Xi$
+by only $O(h)$ (Lemma~\ref{lem:block}). With no direct input,
+two kinks with zero $h^{3/4}$ coefficient accounted for much of
+the shortfall in the prediction of $\Xi_{1,h}$. To find their
+contribution we condition the earlier fluctuations on the terminal
+coordinate ending at the kink. Under a condition on the terminal
+variance rate, Theorem~\ref{thm:regular} gives the resulting
+order-$h$ term and a separate drift due to threshold crossings
+within a block.
 
-Sections~\ref{sec:finite} and~\ref{sec:validation} ask how far
-these calculations predict finite-step errors. We used the
-four-dimensional family to develop the predictions, then tested
-them on new systems. The synchronous root mean square error proved
-predictable from covariances. For $\Gamma$, errors in the two
-terms of~\eqref{eq:split} sometimes cancelled so closely that
-improving both forecasts increased the mean absolute error
-of their sum.
+We used this four-dimensional family to develop predictions
+for finite step sizes and tested them on new systems
+(Sections~\ref{sec:finite} and~\ref{sec:validation}). A covariance
+calculation predicted the synchronous RMS error
+to within five per cent on six regression objectives. Predicting
+$\Gamma$ was harder. Errors in the two terms of~\eqref{eq:split}
+sometimes cancelled so closely that improving both forecasts
+increased the mean absolute error of their sum.
 
 \subsection{Related work}
 
 \emph{Reading a rounded state.}
-The full-precision accumulator and the rounded gradient input
-appear together in BinaryConnect. For strongly convex quadratics,
+BinaryConnect also stores a full-precision iterate and evaluates
+the gradient at a rounded copy. For strongly convex quadratics,
 Li et al.~\cite[(5), (7) and Corollary~1]{li} bound the expected
 suboptimality of averaged iterates with decreasing step sizes.
 We compare two terminal iterates using a common constant step
@@ -105,7 +122,8 @@ size over a finite interval. For two fixed scalar inputs, Wang
 and Wang~\cite[Proposition~1 and Theorem~1]{wang} show that a
 shared threshold minimises the expected cost of the change in
 rounded values over all couplings, for every convex cost.
-Within a block the next input can itself depend on the threshold.
+In a block of updates the first rounding decision can change the
+next input to that same threshold.
 
 \emph{Freezing the noise.}
 In linear stochastic approximation, Philippenko and Dieuleveut~\cite[Assumption~2 and
@@ -126,11 +144,19 @@ recursion, Wei et al.~\cite[Appendix~C.2, (45)--(47)]{wei}
 bound the mean square effect of the changing score by a term of
 order $h^{3/2}$ plus a transient that can matter at finite times.
 
-Stronger regularity leads to different comparisons.
-Haque et al.~\cite[Assumption~3.3 and Lemma~A.4]{haq} compare
-linear recursions at finite times. They bound the conditional
-second moment of the state-dependent noise by a constant times
-the squared distance to equilibrium. For diffusion-scaled stationary laws,
+The regularity of the noise determines which bounds apply.
+On a grid of spacing $g$, take two inputs a distance $z$ apart.
+Under a shared threshold the difference of their rounding
+residuals has second moment $gz-z^2$ for $z\le g$ and fourth moment
+$g^3z+O(z^2)$ as $z\downarrow0$ (Section~\ref{sec:process}).
+Adding a drift difference of order $z$ leaves both leading terms
+unchanged.
+Haque et al.~\cite[Assumption~3.3 and Lemma~A.4]{haq}, in
+their finite-time comparison of linear recursions, assume a
+conditional second moment for the state-dependent noise bounded
+by a constant times the squared distance to equilibrium.
+
+For diffusion-scaled stationary laws,
 Zhang and Xie~\cite[Assumptions~1--3 and Proposition~1]{zx}
 assume geometric convergence to stationarity and bound the $W_2$
 effect of freezing the noise at equilibrium by $O(\sqrt\gamma)$.
@@ -139,26 +165,25 @@ obtain $O(\gamma^{1/4})$ in $W_2$ on the same scale by comparison
 with additive Gaussian noise. For independent, identically
 distributed inputs both stationary results assume a contractive
 mean operator, an $L^4$-Lipschitz random operator and a finite
-fourth moment at equilibrium. For rounding on a grid of spacing
-$g$, the shared-threshold residual difference at separation $z$
-has second moment $gz-z^2$ and fourth moment $g^3z+O(z^2)$
-as $z\downarrow0$ (Section~\ref{sec:process}). Adding a drift
-difference of order $z$ cannot restore either moment bound.
+fourth moment at equilibrium. The linear dependence on $z$
+above rules out both the quadratic second moment bound and
+the $L^4$-Lipschitz condition for the rounding residual.
 
-Related powers also occur with different time scales and
-dependence. In midpoint tau-leaping with smooth intensities,
+\emph{Other sources of fractional powers.} In midpoint tau-leaping with smooth intensities,
 Anderson et al.~\cite[Section~3.4, Lemma~3.16 and Theorem~3.17]{agk}
 use common jumps and residual intensities. For volume $V$ and
 step $V^{-\beta}$, $1/3<\beta<1$, their error normalisation is
 $V^{(1+\beta)/2}$. At $\beta=1/2$ this is the inverse three-halves
-power of the step. Their limiting martingale has deterministic
-quadratic variation. In~\eqref{eq:pair} it depends on the leading
-fluctuation process. Deheuvels~\cite[(2.6a,b) and Theorem~5.1]{deh}
+power of the step. The quadratic variation of their limiting
+martingale is deterministic. In~\eqref{eq:pair} the corresponding
+quadratic variation depends on the leading fluctuation process.
+Deheuvels~\cite[(2.6a,b) and Theorem~5.1]{deh}
 iterates the same empirical process at random arguments.
 For the first two iterates his uniform almost sure limsup gives
 a difference of order $n^{-1/4}$ up to logarithmic factors, or
-$n^{-3/4}$ after division by $\sqrt n$. In our reduction to
-fresh draws each read point is determined by the past.
+$n^{-3/4}$ after division by $\sqrt n$.
+In the fresh-draw scheme used in our proofs, the past
+determines each input before the next draw.
 
 \emph{Changing the coupling.}
 Lott~\cite[Theorem~1.1]{lott} describes the tangential and normal
@@ -183,8 +208,9 @@ For $C^3$ tests they bound the weak error uniformly in time by a
 constant times the step size. For long-time averages of $C^5$
 tests they obtain a first-order correction.
 Their assumptions (A1) to (A4) include four derivatives of the
-dynamics, transition kernel and moment functions. Here the code
-probabilities have corners, as does the loss.
+dynamics, transition kernel and moment functions.
+Here both the rounding probabilities and the loss after final
+rounding have corners.
 
 In nested simulation, Gordy and Juneja~\cite[Propositions~1 and~3]{gj}
 relate threshold bias to conditional variance at the boundary.
@@ -192,5 +218,5 @@ Giorgi et al.~\cite[Proposition~5.1]{glp} derive expansions for
 densities and distribution functions under moment and density
 regularity conditions. Section~\ref{sec:family} identifies the
 Gordy and Juneja coefficient for a continuous pair. For the
-atomic terminal laws, Lemma~\ref{lem:signed} recovers the
-conditioning directly from the change in predictable variance.
+atomic terminal laws, Lemma~\ref{lem:signed} derives the same
+conditioning from the change in predictable variance.

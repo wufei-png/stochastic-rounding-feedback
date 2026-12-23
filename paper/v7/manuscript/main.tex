@@ -36,20 +36,21 @@
 \emailtwo{\href{mailto:wufeii.sjtu@gmail.com}{wufeii.sjtu@gmail.com}}
 
 \begin{abstract}
-In quadratic gradient descent with stochastic rounding, evaluating
-the rounding residual along a deterministic path preserves the
-leading fluctuation. We derive error coefficients at the next
-scale, the three-quarter power of the time between draws.
-The least dimensions admitting a nonzero coefficient are one
-under shared draws, three for Wasserstein distance and four
-for expected loss after independent final rounding. We quantify
-how a weak input masks feedback at a kink and obtain a finer
-expansion at regular kinks by conditioning on the terminal state.
-On six regression objectives a covariance calculation predicted
-the root mean square error under shared draws to within five per
-cent. In an exact four-step example, rounding the terminal
-state reverses the sign of the error in the predicted cost of
-reusing thresholds.
+In gradient descent on a quadratic, we evaluate each gradient at
+a stochastically rounded copy of the iterate. Computing the
+rounding residual along the deterministic path removes state
+feedback but preserves the leading fluctuation. We derive exact
+error coefficients at the next scale, the three-quarter power of
+the interval between independent draws. With shared draws, one
+dimension suffices for a terminal error of this order. The
+minimum dimension rises to three for Wasserstein distance and to
+four for expected loss after independent final rounding. For a
+four-dimensional family we obtain an asymptotic equivalent for
+the loss gap as the interval and the coefficient of a cross term
+vanish at arbitrary relative rates.
+With fresh thresholds at each of 65\,536 steps, this term more
+than halved the simulated gap but raised its ratio to the leading
+prediction from 1.69 to 13.6.
 \end{abstract}
 
 \keywords{Stochastic rounding; stochastic approximation; coupling; Wasserstein distance; weak error}
@@ -73,13 +74,13 @@ reusing thresholds.
 \input{appendices/simulation}
 
 \section*{Data and code availability}
-The simulation code, forecasts and numerical results are available in the public repository
+The simulation code, forecasts and numerical results are available at
 \url{https://github.com/wufei-png/stochastic-rounding-feedback}.
 The \href{https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/reproduce/README.md}{reproduction guide for version~1.0.0}
 explains how to obtain the data and check the values in
 Tables~\ref{tab:exact}--\ref{tab:second}. The
 \href{https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/examples/four_steps.py}{four-step example}
-computes both terminal readings in the introduction.
+computes the losses with and without final rounding.
 The accompanying script \path{figures/make_figures.py} draws
 Figures~\ref{fig:geometry}--\ref{fig:transfer} from the version~1.0.0
 tables. Instructions for reproducing the figures are in

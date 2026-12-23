@@ -1,13 +1,15 @@
-\section{What remains at order \texorpdfstring{$h$}{h}}\label{sec:regular}
+\section{Regular kinks and the order-\texorpdfstring{$h$}{h} correction}\label{sec:regular}
 
-In the opening example the kinks in coordinates 2 and 3 make
-no contribution to $c_1$, yet their contribution at finite step
-sizes can be substantial (Section~\ref{sec:finite}). Two effects
-enter at order $h$. Even with fresh draws, feedback changes the
-variance of the noise propagated to a kink. Reusing a threshold
-can also change the mean velocity within a block.
+The kinks in coordinates 2 and 3 of the opening example contribute
+nothing to $c_1$, yet together they account for much of the error
+in the leading prediction at finite step sizes
+(Section~\ref{sec:finite}). At order $h$ we have to distinguish
+the two terms of~\eqref{eq:split}. Even with fresh draws,
+feedback changes the variance of the noise propagated to a kink.
+Reusing a threshold can also change the mean velocity within a
+block.
 
-\subsection{Two coefficients}
+\subsection{Conditional variance and drift}
 
 Fix the model parameters and strengthen~\eqref{eq:regime} to
 $Nh=\tau$. The Euler reference then misses a terminal grid point
@@ -16,12 +18,27 @@ the non-sources. Assume
 \begin{equation}\label{eq:regular}
   \sum_j M_{ij}^2 v_j(m(\tau))>0,\qquad i\in\mathcal I .
 \end{equation}
-Every coordinate ending on the grid must receive noise at a
-positive instantaneous rate at $\tau$. Accumulated variance
-$S_{ii}(\tau)$ can be positive even if this rate vanishes.
+We call such terminal kinks \emph{regular}. The condition concerns
+the instantaneous variance rate at $\tau$ for each coordinate
+ending on the grid. Each such coordinate has depth one, since
+at least one source $j$ must have $M_{ij}\ne0$. The converse
+need not hold. Accumulated variance $S_{ii}(\tau)$ can be positive
+even when the instantaneous rate vanishes. We need the rate
+bound to control the density as the time left for smoothing
+tends to zero (Lemma~\ref{lem:signed}).
 
-Put $\sigma_i^2=S_{ii}(\tau)$ and $c_{ji}(s)={[S(s)P(\tau-s)]}_{ji}$.
-Define
+To understand the first coefficient, consider a small change
+in the variance of an increment at time $s$. Its effect on an
+absolute moment depends on how likely the endpoint is to be near
+the kink. In the Gaussian limit the weight is the conditional
+density at the kink given the path up to $s$. Equivalently, we
+can condition the earlier fluctuation on the terminal coordinate
+being at the kink and multiply the resulting expectation by the
+marginal density of that coordinate there.
+
+Put $\sigma_i^2=S_{ii}(\tau)$ and
+$c_{ji}(s)={[S(s)P(\tau-s)]}_{ji}$, the covariance of $G_{0,j}(s)$
+and $G_{0,i}(\tau)$. Define
 \begin{align}
  \beta_i&=\frac{1}{\pi}\int_0^\tau\sum_{j\in\mathcal Z}
      g_j K_{ij}{(\tau-s)}^2
@@ -34,11 +51,14 @@ $G_{0,j}(s)$ conditional on $G_{0,i}(\tau)=0$. Only coordinates
 that stay on the grid along the whole reference enter the sum
 over $j$.
 
-To define the second coefficient, fix $s$ and a cell $[l,l+g_j]$
+The drift coefficient comes from changes of code within a block.
+Fix $s$ and a cell $[l,l+g_j]$
 containing $m_j(s)$. Round the other coordinates of $m(s)$ independently.
-With those codes held fixed, let $v_-,v_+$ be the two values of
+Holding those codes fixed, write $v_-,v_+$ for the two values of
 ${[M(Q-a)]}_j$ when code $j$ is $l,l+g_j$, respectively.
-Thus $v_+-v_-=M_{jj}g_j>0$. Define
+Thus $v_+-v_-=M_{jj}g_j>0$. From above the threshold a step
+can cross downwards at speed ${(v_+)}_+$, and from below it can
+cross upwards at speed ${(-v_-)}_+$. Define
 \begin{equation}\label{eq:velocity}
  \omega_j(s,l)=\E_{\!-j}\big[{(v_+)}_+-{(-v_-)}_+\big],
  \qquad x_+=\max(x,0),
@@ -57,7 +77,8 @@ Write $\omega(s)$ for the vector of the resulting values and define
                          \right].\label{eq:drift}
 \end{align}
 Here $q$ is the smooth part of~\eqref{eq:kink}.
-The subtracted velocity accounts for the change of Euler reference.
+The term subtracted in the integral accounts for the change of
+Euler reference.
 
 \begin{thm}[Regular terminal kinks]\label{thm:regular}
 For fixed parameters with $Nh=\tau$, suppose~\eqref{eq:regular}
@@ -72,17 +93,18 @@ For any sequence of block lengths $R$ in~\eqref{eq:regime},
 \end{align}
 \end{thm}
 
-For $C_{ii}>0$ for all $i$, $\mathcal B>0$ exactly when
-$\mathcal Z$ is nonempty under~\eqref{eq:regular}. Indeed, for
-$i=j\in\mathcal Z$ the diagonal kernel is positive, and independent
-noise still to come gives strict positivity of the conditional
-variance for $0<s<\tau$. If all coordinates are sources,
+Under~\eqref{eq:regular}, if all $C_{ii}>0$, then $\mathcal B>0$
+exactly when $\mathcal Z$ is nonempty. For $i=j\in\mathcal Z$
+the diagonal kernel is positive, and the independent noise
+after time $s$ makes the conditional variance strictly positive
+for $0<s<\tau$. If all coordinates are sources,
 $\mathcal B=0$ and a drift alone can give a nonzero coefficient
-in~\eqref{eq:regularGamma}. In particular, if $\mathcal I$ is empty
-the fresh-step error is $O(h^{3/2})$. The two means agree and the
-covariance difference is a sum of $O(1/h)$ propagated innovations
-with covariance differences $O(h^2\sqrt h)$ by Lipschitz continuity
-of the variances. Localisation as in Section~\ref{sec:observations}
+in~\eqref{eq:regularGamma}.
+
+If $\mathcal I$ is empty the fresh-step error is $O(h^{3/2})$.
+The means agree. By Lipschitz continuity of the variances, each
+of the $O(1/h)$ propagated innovations contributes $O(h^2\sqrt h)$
+to the covariance difference. Localisation as in Section~\ref{sec:observations}
 then gives the bound.
 
 For numerical evaluation write the two values of~\eqref{eq:velocity}
@@ -97,22 +119,29 @@ probability $\arccos(\rho)/\pi$.
 
 \subsection{A signed comparison for atomic terminal laws}\label{sec:signed}
 
-A kink tests the difference of two absolute moments. Bounding it
-by the absolute moment of the synchronous difference would lose
-the cancellation we need. We compare both recursions with the
-same Gaussian sum, one increment at a time, using fresh steps
-of length $h$.
+Bounding a difference of absolute moments by the mean absolute
+displacement would leave an error of order $h^{3/4}$. To retain
+the cancellation at order $h$, we compare both chains with the
+same Gaussian sum, replacing one increment at a time. Each
+replacement supplies a smooth test for the preceding increment.
+Its second derivative will select the change in variance, with
+a weight determined by the remaining noise.
+
+Take fresh steps of length $h$.
 The matrix may now converge to a positive definite limit and
-$\tau_h$ may vary as in~\eqref{eq:regime}. For a terminal coordinate
-$i$ let $w_k$ be row $i$ of $A_h^{N-1-k}M$. We measure its
-fluctuations in units of $r_*\sqrt h$, taking $r_*=1$ here and
-$r_*=u$ for the weak input in Section~\ref{sec:outer}.
+$\tau_h$ may vary as in~\eqref{eq:regime}.
+For a terminal coordinate $i$ let $w_k$ be row $i$ of
+$A_h^{N-1-k}M$. We measure the terminal fluctuation in units of
+$r_*\sqrt h$. The choice $r_*=1$ gives the regular case. We
+will also need $r_*=u$ for the weak input in Section~\ref{sec:outer}.
 For $0<r_*\le1$ put
 \begin{equation}\label{eq:scales}
  \rho=h^{1/4}/r_*\to0,\qquad v=\rho^2,\qquad
  d_*=\sqrt h/r_*=r_*v,\qquad s_*=\rho^{3/2}.
 \end{equation}
-At a grid point $b$ write $z_h=(m_{N,i}-b)/(r_*\sqrt h)$ and
+Propagate the displacement at step $k$ to the terminal time by
+the deterministic dynamics.
+For a grid point $b$ write $z_h=(m_{N,i}-b)/(r_*\sqrt h)$ and
 \begin{align}
  y_k^D&=z_h+\frac{\mathbf e_i^\top A_h^{N-k}(D_k-m_k)}
                              {r_*\sqrt h},\qquad D=X,Y,\notag\\
@@ -122,9 +151,11 @@ At a grid point $b$ write $z_h=(m_{N,i}-b)/(r_*\sqrt h)$ and
  F_{h,k}=\sum_j w_{kj}^2\frac{v_j(X_k)-v_j(m_k)}{\sqrt h}.
  \label{eq:localF}
 \end{align}
-Let $\phi_v$ denote the centred normal density of variance $v>0$.
+Thus $y_k^D$ includes exactly the noise through step $k-1$,
+and $r_*\sqrt h\,y_N^D=D_{N,i}-b$. Let $\phi_v$ denote the
+centred normal density of variance $v>0$.
 
-\begin{lem}\label{lem:signed}
+\begin{lem}[Signed difference of absolute moments]\label{lem:signed}
 Suppose $|t_k^Y|\lesssim\sqrt h$ almost surely for all $k<N$.
 For some fixed $0<b_0<\tau/2$ suppose $q_k$ is bounded away
 from zero uniformly for $\tau_h-b_0\le kh<\tau_h$. Put $s_k^2=s_*^2+\sum_{k<l<N}h q_l$. Then
@@ -150,14 +181,21 @@ Consequently
  \E\big|\E_k[{(t_k^X)}^3-{(t_k^Y)}^3]\big|
         \lesssim d_*^3\sqrt h .
 \end{equation}
-Individual third moments need not vanish.
+The individual third moments need not vanish. We will need
+this estimate on their difference when we subtract the two
+Taylor expansions.
 
-For $kh\ge\tau_h-b_0/2$, uniformly in $x$ and $a_*\ge0$,
+First we control the cost of smoothing the absolute value at
+the endpoint. Since the laws are atomic, we use an interval
+probability bound. For $kh\ge\tau_h-b_0/2$, uniformly in $x$
+and $a_*\ge0$,
 \begin{equation}\label{eq:interval}
  \kP(|y_k^D-x|\le a_*)\lesssim a_*+\rho^{2/3}.
 \end{equation}
-Indeed, $y_k^Y-z_h$ is a sum of independent terms of total variance
-bounded below. For $|t|\le c/\sqrt h$ and small fixed $c$, the
+Indeed, $y_k^Y-z_h$ is a sum of independent terms. By this
+time at least half of the interval with $q_k$ bounded below
+has elapsed, so the total variance is bounded away from zero.
+For $|t|\le c/\sqrt h$ and small fixed $c$, the
 squared modulus of the characteristic function of each term
 is the expected cosine of $t$ times the difference of two independent
 copies. The bound $1-\cos z\gtrsim z^2$ for $|z|\le1$ gives a
@@ -181,6 +219,7 @@ increment $z$ is at most $2|z|\mathbf1_{\{|y|\le |z|\}}$.
 Using~\eqref{eq:interval} with $Z$ independent gives a smoothing
 cost at either endpoint of order at most
 $s_*(s_*+\rho^{2/3})=o(v)$ in the normalised coordinates.
+
 Take mutually independent $n_k\sim N(0,hq_k)$, independent of
 the chains. Replacing increments in reverse order leaves the
 original prefix unchanged and gives
@@ -210,7 +249,9 @@ The fourth-order remainders after division are bounded by
 using $\|f_s^{(4)}\|_\infty\lesssim s^{-3}$,
 $|t_k^X|\lesssim d_*$ and $\E n_k^4\lesssim h^2$.
 
-For the cubic terms put $\mu_k^D=\E_k[{(t_k^D)}^3]$ and
+For the cubic terms, bounding the two chains separately by
+the supremum of the third derivative would leave a logarithmic
+factor at $r_*=1$. Put $\mu_k^D=\E_k[{(t_k^D)}^3]$ and
 $a_k^D=f_{s_k}^{(3)}(y_k^D)$ for $D=X,Y$. Apart from the factor
 $1/6$, the signed difference at step $k$ is
 \[
@@ -282,11 +323,12 @@ whose conditional mean at this endpoint is zero. For
 $j\in\mathcal Z$, the conditional mean of $|G_{0,j}(s)|$ is
 $\sqrt{2/\pi}$ times the conditional standard deviation.
 Multiplying by $\phi_{\sigma_i^2}(0)$ gives~\eqref{eq:conditional}.
-The polynomial in~\eqref{eq:kink} contributes $o(h)$ by
+This proves the absolute moment assertion. The polynomial
+in~\eqref{eq:kink} contributes $o(h)$ by
 Section~\ref{sec:observations}, proving~\eqref{eq:freshB}.
 
-The absolute moment calculation uses~\eqref{eq:regular} only
-for the row being tested. In~\eqref{eq:matrix}, $z_h=0$ for
+For an individual absolute moment we used~\eqref{eq:regular}
+only for the row being tested. In~\eqref{eq:matrix}, $z_h=0$ for
 rows 2 to 4 even for varying $\tau_h$. The calculation therefore
 applies to each row satisfying~\eqref{eq:regular} at the limiting
 matrix as $\varepsilon$ converges. At $\varepsilon=0$ this covers
@@ -294,7 +336,12 @@ rows 2 and 3, leaving row 4 for Section~\ref{sec:family}.
 
 \subsection{A threshold used throughout a block}\label{sec:crossing}
 
-We prove~\eqref{eq:reuseD}. At a block start $x$ define
+For~\eqref{eq:reuseD} we need the expected change in code after
+each microstep. A trajectory may cross the same threshold more
+than once. We count the net change by following all starting
+points with a given first crossing time.
+
+At a block start $x$ define
 $\omega_j(x)$ by~\eqref{eq:velocity} with $x$ in place of $m(s)$,
 using the cell of $x_j$. Denote the successive codes of $X$ in
 that block by $Q_0,\ldots,Q_{R-1}$. For $x_j$ more than $C_*h$
@@ -309,10 +356,10 @@ initial values. An error in the change of code $j$ requires
 both its threshold and another threshold to lie in their respective
 $O(h)$ windows, an event of conditional probability $O(h^2)$.
 
-For fixed other codes, measure the distance above the threshold
-in units of $\eta$, writing $z=(x_j-l_0-g_j U_j)/\eta$ for lower
-grid point $l_0$. The map subtracts $v_+$ on $z>0$ and $v_-$
-on $z<0$. If $v_-\ge0$, an interval of length $l v_+$ switches
+With the other codes fixed and $l_0$ the lower grid point,
+write $z=(x_j-l_0-g_j U_j)/\eta$ for the signed distance to the
+threshold in units of $\eta$. Each update subtracts $v_+$ on
+$z>0$ and $v_-$ on $z<0$. If $v_-\ge0$, an interval of length $l v_+$ switches
 from upper to lower by update $l$. If $v_+\le0$, a length
 $-l v_-$ switches in the opposite direction.
 If $v_-<0<v_+$, the intervals first crossing at update $k$ are
@@ -320,20 +367,23 @@ If $v_-<0<v_+$, the intervals first crossing at update $k$ are
  (k v_-,(k-1)v_-),\qquad ((k-1)v_+,k v_+) .
 \]
 Together they map once onto $(-v_+,-v_-)$ up to endpoints.
-Further updates act there by translation modulo $v_+-v_-$.
-Each such pair initially has upper-code length $v_+$ and thereafter
-upper-code length $-v_-$. All these intervals lie in the support
+Further updates act there by translation modulo $v_+-v_-$
+and preserve length. In each pair the set giving the upper code
+has length $v_+$ initially and $-v_-$ at every step from $k$
+onwards. All these intervals lie in the support
 of $z$ by the distance condition. Multiplication by the density
 $\eta/g_j$ and the code gap $g_j$ proves~\eqref{eq:crossing}.
 Within $C_*h$ of the grid the left side is still $O(h)$ by the
 threshold window bound.
 
-Subtract the same-draw large step from each block update, propagating
-the previous discrepancy by $A_h$. For $X$ the new term from the
-successive codes is $-\eta M\sum_{l<R}(Q_l-Q_0)$.
+Compare each block with the large step using the same draw.
+For $X$, after propagating the previous discrepancy by $A_h$,
+two terms remain. The changes of code give
+$-\eta M\sum_{l<R}(Q_l-Q_0)$.
 The other new term is a centred difference of residuals at the two
 starting points, multiplied by $-hM$.
-By~\eqref{eq:crossing} the conditional mean of the first term is
+Since $\eta^2\sum_{l<R}l=h(h-\eta)/2$, equation~\eqref{eq:crossing}
+gives the conditional mean of the first term as
 \[
  \tfrac12 h(h-\eta)M\omega(X_{bR})+O(h^3)
 \]
@@ -355,8 +405,10 @@ at $m(s)$, including at grid points. Thus $\omega(X_{bR})$ has
 joint limit $\omega(s)$ with those signs. The bounds above justify
 taking expectations and integrating in $s$.
 
-For clarity we verify that the centred terms have no effect on
-the expected loss at order $h$. For either chain let $L_b$ be
+The centred terms pose a further difficulty. At a kink they
+are multiplied by a terminal sign that depends on the same draws,
+so centring alone cannot eliminate them. For either chain let
+$L_b$ be
 its new centred term at block $b$, propagated by $A_h^{N-1-b}$.
 Then $\E|L_b|\lesssim h^2$ by the absolute increment bounds in the
 proof of Lemma~\ref{lem:block}. Also
@@ -368,8 +420,9 @@ zero, and the block displacement is $O_{L^2}(h)$. Thus the
 probability of changing sign tends to zero and the expected
 linearisation error is $o(h)$ by Cauchy\textendash{}Schwarz.
 
-For a bounded Lipschitz approximation $f$ to the sign, replace
-only draw $b$ in the large-step path by an independent copy.
+To separate $L_b$ from the terminal sign, approximate the sign
+by a bounded Lipschitz function $f$ and replace just draw $b$
+in the large-step path by an independent copy.
 The new $f(Z_h^{(b)})$ has zero expected product with $L_b$ by
 conditional independence and centring given the past. Given the
 past and both draws the next states are at most $C_*h$ apart.
@@ -386,8 +439,8 @@ For $q$ the gradient can be evaluated at $m(\tau)$ with $o(h)$
 cost by the moment bounds.
 
 It remains to sum the conditional means. For both chains the
-terminal signs have the same joint limit with the block cell
-choices. Propagating by $A_h^{N-1-b}$, subtracting and integrating
+terminal signs have the same joint limit with the choices of
+cells at the block starts. Propagating by $A_h^{N-1-b}$, subtracting and integrating
 gives~\eqref{eq:drift} and~\eqref{eq:reuseD}, since
 $A_h^{N-1-b}M\to K(\tau-s)$. The errors after summation are $o(h)$
 even when $R$ varies. The fresh microsteps have their own
@@ -412,10 +465,14 @@ gives $\omega_1=0$. For $j>1$ the other codes contribute
 $\pm M_{j1}/2$ with equal probability. Thus~\eqref{eq:velocity}
 gives $(1-|M_{j1}|/4)$ times the sign choosing the cell.
 For fixed $\varepsilon\ne0$,~\eqref{eq:regular} holds.
-At $\varepsilon=0$, only the same-interval formula~\eqref{eq:reuseD}
-extends to the full loss by the following modification. Use
-$G_{1,4}$ in place of $G_{0,4}$ for both cell and terminal signs
-in~\eqref{eq:drift}. Indeed, $Y_4$ is identically zero, and $X_4$
+At $\varepsilon=0$, row 4 fails~\eqref{eq:regular}. Of the
+three expansions in Theorem~\ref{thm:regular}, only the
+same-interval comparison~\eqref{eq:reuseD} extends to the full
+loss by the following argument.
+
+Use $G_{1,4}$ in place of $G_{0,4}$ for both the cell choice
+and the terminal sign in~\eqref{eq:drift}.
+Indeed, $Y_4$ is identically zero, and $X_4$
 has scale $\alpha=h^{3/4}$ with a conditionally centred Gaussian
 limit of almost surely positive conditional variance at each
 positive time. This follows from~\eqref{eq:pair}, $K_{42}(0)\ne0$

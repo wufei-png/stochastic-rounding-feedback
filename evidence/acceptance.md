@@ -1,10 +1,12 @@
 # How to check the reproduction
 
-[CPU runbook](../reproduce/README.md) · [Claims](index.md) · [Release and run receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0)
+[CPU runbook](../reproduce/README.md) · [Claims](index.md) · [Release and run receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1)
 
 ## What the receipts cover
 
-The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) separates the 45-page manuscript checks from the numerical replay. The signed v1.0.0 tables are the inputs to the three new paper plots. Their [checksums](../paper/v7/SHA256SUMS) identify the supplied PDFs. The independent build comparison uses extracted text and page images because compilation dates can change PDF bytes.
+The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the 48-page author manuscript. A clean clone checks the [original PDF and 25 author files](../paper/v7/SHA256SUMS), rebuilds the paper, redraws Figures 1–3 from the signed v1.0.0 tables and checks Tables 1–4. A second calculation reads the printed rows using the original exact enumeration and saved scores. The abstract compares fresh large-step gaps in Figure 2(a). The build checks the text and page images because PDF timestamps can vary.
+
+The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) records the 45-page edition and the replay of 117 jobs across four batches using the original v1.0.0 streams. This revision retains those inputs, forecasts and outcomes. The simulations were not rerun for v1.1.1.
 
 The [v1.0.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.0.0/reproduction.json) records the earlier full run with the 42-page paper and the nine original plots. These computational checks were performed by OpenAI Codex on the author's machine. Repeating random streams adds no observations on new objectives. External peer review is separate.
 
@@ -20,7 +22,7 @@ On Linux x86-64-v3 with six physical cores, allow roughly half an hour for the C
 | `initial`, `finite`, `validation` | Run 46 + 10 + 34 + 27 scheduled jobs and 11 exploratory interventions. Read the four `runs/*/latest.json` records for completion. No original endpoint arrays are needed. |
 | `compare` | Match 72 CSV/JSON files byte for byte, [67 retrospective endpoint digests](earlier-replay.sha256) and the original [34](../validation/results/raw.csv) and [27](../validation/v2/results/raw.csv) validation hashes. Check 578 + 459 reconstructed mean and interval triples, [table calculations](numbers.txt), [historical scores](legacy.txt), eight PNGs and [v1.0.0 Figure 1](validation-v1.0.0.pdf). |
 | `paper-figures` | Read 15 geometry and 24 weak-input rows (five shared) plus the 27 second-round cases from v1.0.0. Compare [Figures 1–3](index.md#figures-and-tables) byte for byte. |
-| `papers` | Compare 25 author files and two separately fetched APT files with the assembled manifest. Check 25 bibliography entries, layout text and all 45 page renders at 1,152 pixels on the long edge. Check the frozen PDF itself by [SHA-256](../paper/v7/SHA256SUMS). |
+| `papers` | Compare 25 author files and two separately fetched APT files with the assembled manifest. Check 25 bibliography entries, layout text and all 48 page renders at 1,152 pixels on the long edge. Check the frozen PDF itself by [SHA-256](../paper/v7/SHA256SUMS). |
 
 ## Failure boundaries
 

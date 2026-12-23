@@ -2,18 +2,20 @@
 
 \subsection{Design and uncertainty}
 
-Can the covariance calculation predict the synchronous error
-on new systems? How much does a local calculation tell us about
-the error in the cost of reuse? In each round we fixed the
-problems, methods, comparators and scoring rules and saved the
-numerical forecasts before simulating the validation endpoints.
+We tested the covariance forecasts of synchronous error on new
+systems. For loss we asked whether retaining the dependence
+between a block update and its starting point improves the
+prediction of $\Gamma$.
 
 The first round comprised 16 controlled configurations and 18
-configurations on three regression objectives. We then used the
-18 regression results to develop a further loss forecast. Its
-test comprised 27 configurations on three new objectives.
-We treated the earlier four-dimensional experiments and earlier
-results on Airfoil, Yacht and diabetes as development data.
+configurations on three regression objectives. Results from the
+18 regression configurations then suggested a further loss
+forecast, which we tested on 27 configurations on three new
+objectives. In each round we fixed the problems, methods,
+comparators and scoring rules and saved the numerical forecasts
+before simulating the validation endpoints. We treated the
+earlier four-dimensional experiments and earlier results on
+Airfoil, Yacht and diabetes as development data.
 
 In each configuration we measured $\|X_N-Y_N\|_2$ under shared
 draws in the fresh large-step scheme. We call this quantity RMS
@@ -23,44 +25,51 @@ three schemes in~\eqref{eq:split},
  \Gamma=(\xi_B-\xi_L)+(\xi_L-\xi_F).
 \end{equation}
 The first difference holds the refresh interval fixed and the
-second changes it using fresh draws. Each stream supplies $NR$
-independent threshold vectors.
-The first in each group drives both the block and the large step.
-The microstep scheme uses all of them. Within every scheme we use
-common draws for $X,Y$, and integrate the independent final read
-by~\eqref{eq:loss}.
+second changes it using fresh draws.
+
+To pair the three schemes, we divided the $NR$ independent
+threshold vectors in each stream into $N$ groups of $R$. The
+first vector in each group drove both the block and the large
+step. The microstep scheme used all $R$. Within every scheme
+we used common draws for $X,Y$ and integrated out the independent
+final rounding by~\eqref{eq:loss}.
 
 We used 32\,768 independent streams per controlled configuration
-and 65\,536 per regression configuration. For precision we subtracted
-mean-zero controls from the paired loss differences. In each
-fresh scheme these are sums of propagated innovations multiplied
-by a smoothed terminal slope computed before the draw, separately
-for $X$ and $Y$. The block contrast borrows the large-step control
-so it cancels in $\xi_B-\xi_L$. We kept both raw and adjusted
-estimates. For each target within each set of 16, 18 or 27
-configurations we used large-sample two-sided $t$ intervals with
-a Bonferroni correction to 95 per cent. We transformed the mean
-square intervals by the square root. These intervals describe
-rounding variability for fixed objectives. The simultaneous
-coverage is per target and set.
+and 65\,536 per regression configuration.
+To reduce variance we subtracted mean-zero controls from
+the paired loss differences. In each fresh scheme we weighted
+each propagated innovation by a smoothed terminal slope computed
+before the draw, separately for $X$ and $Y$. Using the large-step
+control also for the block scheme makes it cancel in
+$\xi_B-\xi_L$. We kept both raw and adjusted estimates.
 
-For RMS we score the forecast divided by the measured RMS minus
-one, with a tolerance of five per cent. For loss we score signed
-quantities in the original units or in units of $h$ as indicated.
-A tolerance is met if the whole interval lies inside the band,
-missed if disjoint and unresolved otherwise.
+For each target we formed two-sided large-sample $t$ intervals,
+using a Bonferroni correction for 95 per cent simultaneous
+coverage within each set of 16, 18 or 27 configurations.
+For RMS we took square roots of the mean square interval
+endpoints. The intervals quantify Monte Carlo uncertainty
+from rounding on fixed objectives.
 
-Mean absolute errors (MAE) weight configurations equally.
-To claim an improvement we required a reduction of at least
-10 per cent by point estimate and a positive lower bound on
-the saving. For each configuration we minimise the comparator's
-absolute error minus the proposed method's absolute error over
-the same observation interval, then average the minima.
-We hold the saved forecasts fixed and separately assess
-sensitivity to shifts of up to three integration standard errors.
+We assessed RMS forecasts at a five per cent tolerance. The
+relative error is the forecast divided by the measured RMS,
+minus one.
+For loss we scored signed quantities in the original units or
+in units of $h$ as indicated. We counted a forecast as meeting
+a tolerance if the whole interval lay inside the band, as missing
+it if the two were disjoint, and as unresolved otherwise.
+
+In the mean absolute error (MAE) each configuration received
+equal weight. To count as an improvement, a reduction in MAE had
+to reach 10 per cent by point estimate and have a positive lower
+bound on the saving.
+To obtain the bound we minimised the difference in absolute errors
+(comparator minus proposed method) over the same observation
+interval for both forecasts, then averaged the minima. We held the
+saved forecasts fixed and separately assessed sensitivity to shifts
+of up to three integration standard errors.
 Implementation details are in Appendix~\ref{app:simulation}.
 
-\subsection{Controlled tests of the jump size}
+\subsection{Does a large jump warn of a poor loss forecast?}
 
 Use~\eqref{eq:three} with $b=1/2,1/8,1/128$. In a fourth,
 five-dimensional system retain the first two coordinates and their
@@ -77,25 +86,28 @@ $R=2$ at $N=64,1024,4096$, and also $R=4$ at $N=1024$.
 All four systems have two moving sources. Every remaining coordinate
 stays on the grid along the reference and satisfies~\eqref{eq:regular}.
 
-We assessed $h\mathcal B$ for $\xi_L$ with a band of
-$\pm20$ per cent of the forecast. We flagged
-$\max_{i\in\mathcal Z}\chi_i>1/2$ in advance.
-This flagged all five misses and six of the eleven successes.
-Flagging $N<1024$ instead caught three misses and flagged one
-success. The jump rule thus reduced missed warnings at the cost of
-more false alarms. At $b=1/128$ we predicted $0.05224$ for $\xi_L/h$
+We assessed the prediction $h\mathcal B$ for $\xi_L$ using
+a band of $\pm20$ per cent of the forecast. Before simulation
+we flagged configurations with $\max_{i\in\mathcal Z}\chi_i>1/2$.
+The rule caught all five misses but also flagged six of the
+eleven successes. The simpler rule $N<1024$ caught three misses
+and flagged one success.
+
+At $b=1/128$ we predicted $0.05224$ for $\xi_L/h$
 and observed $0.00796$ $[0.00682,0.00910]$ for $N=64$ and
 $0.04940$ $[0.04696,0.05184]$ for $N=4096$ at $R=2$.
-Even at the latter mesh $\chi_3=6.51$, illustrating a false alarm.
-All 16 leading RMS forecasts were within five per cent, including
-every case of a missed loss forecast.
+Even on the finer mesh $\chi_3=6.51$, so the rule warned
+against a forecast that met the tolerance. All 16 leading RMS
+forecasts were within five per cent, including the five cases
+where the loss forecast missed.
 
-\begin{table}[!tb]
+\begin{table}[!b]
 \caption{Mean absolute errors in units of $h$ over 16 controlled
 configurations. The unconditioned forecast drops $c_{ji}^2/\sigma_i^2$
 in~\eqref{eq:conditional}. Calibration multiplies its variance
 contribution by $0.770$, the ratio of conditional to unconditioned
-coefficients in the time-one example. Both retain the same drift.}\label{tab:controlled}
+coefficients in the time-one example.
+Both use the drift of Theorem~\ref{thm:regular}.}\label{tab:controlled}
 \centering\small
 \setlength{\tabcolsep}{10pt}
 \begin{tabular}{@{}lccc@{}}
@@ -112,18 +124,20 @@ Local replacement & 0.003\,98 & 0.004\,31 & 0.004\,28\\
 \end{tabular}
 \end{table}
 
-On the eleven flagged configurations the local forecast reduced
+Local replacement gave the smallest MAE in all three columns
+of Table~\ref{tab:controlled}. On the eleven flagged configurations
+it reduced
 MAE for $\xi_L/h$ from $0.01626$ to $0.00520$ relative to
 Theorem~\ref{thm:regular}. The lower improvement bound was
 $0.00806$, or $0.00351$ after allowing for integration error.
 On the other five the lower bound was $-0.00016$.
 
-Local replacement gave the smallest MAE in all three columns
-of Table~\ref{tab:controlled}. It could still give the wrong sign
-for $\Gamma$. At $b=1/8$, $N=64$, the measured same-interval difference
-divided by $h$ was $-0.02685$ $[-0.02848,-0.02521]$.
+The local forecast could still give the wrong sign for $\Gamma$
+even when it predicted the first term of~\eqref{eq:decompose}
+accurately. At $b=1/8$, $N=64$,
+the estimated value of $(\xi_B-\xi_L)/h$ was $-0.02685$ $[-0.02848,-0.02521]$.
 The drift gave $+0.01968$ and the local forecast $-0.02564$.
-Yet the latter predicted $\Gamma/h=-0.00147$ (integration standard
+For the sum, however, the local forecast was $\Gamma/h=-0.00147$ (integration standard
 error $0.00070$), against $+0.00604$ $[0.00386,0.00822]$.
 The two terms in~\eqref{eq:decompose} nearly cancelled.
 
@@ -138,8 +152,9 @@ set
  M=Z^\top Z/n+0.05I,\qquad a=M^{-1}Z^\top y/n,\qquad
  x_0=0,\quad C=M,\quad r=0.
 \]
-We used the full table for training and evaluation. We held out
-entire objectives to test predictions of rounding error. All
+We used every retained row for both training and evaluation.
+The units held out for testing the rounding forecasts were
+entire objectives. All
 initial velocities were coordinatewise nonzero and every
 $m_i(\tau)$ lay off the grid. Hence every coordinate is a source,
 $\V=\mathbb R^d$ and $\mathcal I$ is empty. The transport and
@@ -148,7 +163,8 @@ order-$h$ forecast for $\Gamma$ reduces to the drift
 $(h-\eta)\mathcal D$ in~\eqref{eq:regularGamma}.
 
 \begin{table}[!tb]
-\caption{The six regression objectives, with $n$ rows used and $d$
+\caption{Regression objectives in the first (top) and second
+(bottom) validation rounds. We used $n$ rows and kept the $d$
 predictors in their original order.}\label{tab:data}
 \centering\small
 \setlength{\tabcolsep}{8pt}
@@ -177,37 +193,40 @@ $R=2$ for each dataset.
 
 \subsection{Synchronous error on the six objectives}
 
-The 45 regression configurations cover 33 distinct settings for
-fresh large-step RMS (18 in the first round and 15 in the second).
+The 45 regression configurations give 33 distinct settings for
+fresh large-step RMS, 18 in the first round and 15 in the second.
 For a given objective, $g$ and $N$ fix this scheme since $h=2/N$.
 Varying $R$ changes both schemes in $\Gamma$ through the number
 of updates per block and the microstep $\eta=h/R$. Each
 configuration kept its own streams and equal weight in scoring.
 
-We compared the leading prediction $h^{3/4}\|G_1(\tau)\|_2$
-with the two covariance calculations in Section~\ref{sec:forecasts}.
-For the leading, discrete $Y$ and closure forecasts, mean absolute
-relative errors were $1.061$, $0.206$ and $0.165$ per cent in
-the first round and $2.607$, $0.286$ and $0.304$ per cent in the second.
-Both discrete forecasts met the five per cent tolerance in all
-45 regression configurations.
+Both discrete covariance forecasts of Section~\ref{sec:forecasts}
+met the five per cent tolerance in all 45 configurations.
+In the first round, mean absolute relative errors were $1.061$
+per cent for the leading prediction $h^{3/4}\|G_1(\tau)\|_2$,
+$0.206$ per cent for discrete $Y$ and $0.165$ per cent for the
+closure. The corresponding errors in the second round were
+$2.607$, $0.286$ and $0.304$ per cent.
 
 For discrete $Y$ the largest absolute relative error by point
-estimate was $0.751$ per cent. Neither round established an
-improvement of the closure over discrete $Y$ by our criterion.
-After both rounds we computed~\eqref{eq:bounds} from inputs alone.
-In all 61 cases, including the controlled tests, the bounds
-were too wide to certify five per cent accuracy.
+estimate was $0.751$ per cent.
+The closure did not meet our criterion for an improvement over
+discrete $Y$ in either round. After both rounds we evaluated
+the deterministic bounds~\eqref{eq:bounds} from inputs alone.
+They were too wide to certify five per cent accuracy in any
+of the 61 cases, including the controlled tests.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/validation.pdf}
-\caption{Second validation round. Each row specifies grid width
-$g$, blocks $N$ and reuse count $R$. In (a) the error is the
-forecast divided by measured RMS minus one. Bars give simultaneous
-95 per cent simulation intervals within each target. Shading marks
-the five per cent band in (a) and $|\Gamma|\le10^{-4}$ in (b).
-We assess integration uncertainty separately.}\label{fig:transfer}
+\caption{Second validation round. Each row gives the grid width
+$g$, number of blocks $N$ and updates per block $R$.
+Panel (a) plots the forecast divided by measured RMS minus one,
+as a percentage. Panel (b) compares estimates and forecasts of
+$\Gamma$ in millionths of standardised loss. Shading marks the
+five per cent band in (a) and $|\Gamma|\le10^{-4}$ in (b).
+Bars give simultaneous 95 per cent simulation intervals within
+each target. We assess integration uncertainty separately.}\label{fig:transfer}
 \end{figure}
 
 Before simulation we flagged a leading forecast if it differed
@@ -219,25 +238,25 @@ Of the other 23 second-round forecasts, 22 were within tolerance
 and one was unresolved. All 18 first-round forecasts were within
 tolerance.
 
-\subsection{Predicting the cost of reuse}
+\subsection{Cancellation in forecasts of the cost of reuse}
 
-For loss the ranking depends on which difference we score.
-In the following comparisons we report $\Gamma$ and its components
-in millionths of standardised loss.
+We now report $\Gamma$ and its components in millionths of
+standardised loss. In the first 18 regression configurations
+the local forecast reduced MAE for $\Gamma$ from $314.4$ for the
+drift to $56.7$, with a lower bound of $221.2$ on the saving.
+Predicting zero gave an MAE of $468.0$.
 
-For the first 18 configurations, the local calculation reduced
-MAE for $\Gamma$ from $314.4$ for the drift to $56.7$, against
-$468.0$ for a zero forecast. The lower bound on the saving over
-the drift was $221.2$. The independent background gave $46.8$.
-The bounds on the saving over this comparator were $[-25.6,7.0]$.
-By point estimate the local forecast had smaller
-MAE on both terms in~\eqref{eq:decompose}, $56.3$ against $112.3$
-for $\xi_B-\xi_L$ and $7.3$ against $92.6$ for $\xi_L-\xi_F$.
-The independent forecast benefited from cancellation.
+The independent forecast illustrates how errors can cancel
+in~\eqref{eq:decompose}. Its MAE exceeded the local MAE for both
+$\xi_B-\xi_L$ ($112.3$ against $56.3$) and $\xi_L-\xi_F$
+($92.6$ against $7.3$). For their sum it had the smaller MAE,
+$46.8$, with bounds $[-25.6,7.0]$ on the saving from switching
+to the local forecast.
 
-To investigate this reversal, we fitted a Gaussian to each endpoint
-sample using its mean and covariance, then integrated the loss
-against that Gaussian.
+To investigate the cancellation we used the first round
+retrospectively. We fitted a Gaussian to each endpoint sample
+using its mean and covariance, then integrated the loss against
+that Gaussian.
 For the red wine objective at $g=0.5$, $N=32$, the raw estimated
 gaps minus these fitted gaps were $-1199,-1194,-424$ in the same
 units, for $\xi_B,\xi_L,\xi_F$, respectively.
@@ -258,13 +277,14 @@ forecast for $\Gamma$ was
 where hats denote local forecasts. We fixed this rule and its
 numerical values before simulating the last three objectives.
 
-\subsection{The second test and decisions at a tolerance}
+\subsection{Testing the hybrid forecast on three new objectives}
 
-\begin{table}[!tb]
+\begin{table}[!htb]
 \caption{Forecasts of $\Gamma$ in the second validation round.
-Mean absolute errors are in millionths of loss. At each tolerance
-$t$ we report the number of correct decisions out of those resolved
-by simultaneous intervals.}\label{tab:second}
+Mean absolute errors are in millionths of standardised loss.
+For each tolerance $t$, the last two columns count correct
+classifications of $\Gamma$ as below $-t$, in $[-t,t]$ or above
+$t$, out of all cases resolved by the simultaneous intervals.}\label{tab:second}
 \centering\small
 \setlength{\tabcolsep}{6.6pt}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -284,12 +304,11 @@ Hybrid & 71 & 55 & 180 & 102.0 & 22/23 & 26/27\\
 \end{tabular}
 \end{table}
 
-On the new objectives the hybrid had MAE $102.0$, compared with
-$77.8$ for the local forecast and $211.9$ for the independent
-one (Table~\ref{tab:second} and Figure~\ref{fig:transfer}\,(b)).
-It failed the prespecified requirement
-to improve on both. Its saving relative to the local forecast
-was $-24.2$ with
+The hybrid fell short of the prespecified requirement to
+improve on both comparators. Its MAE was $102.0$, compared with $77.8$ for
+the local forecast and $211.9$ for the independent one
+(Table~\ref{tab:second} and Figure~\ref{fig:transfer}\,(b)).
+Relative to the local forecast the saving was $-24.2$ with
 bounds $[-82.0,14.4]$. The saving against the independent forecast
 was $109.9$ $[34.8,155.3]$, though the lower bound fell to
 $-136.8$ under the integration sensitivity check.
@@ -300,30 +319,39 @@ The hybrid and local MAEs were respectively 88 and 65 for $R=2$,
 and 120 and 94 for $R=4$.
 
 On Energy Efficiency at $g=0.5$, $N=32$, $R=2$, the hybrid
-predicted $-210$ against $496$ $[370,623]$. The two fitted
-residuals that motivated~\eqref{eq:hybrid} now differed by about
-435. The cancellation did not transfer.
+predicted $-210$ against $496$ $[370,623]$.
+Fitting Gaussians to the endpoint samples as in the first
+round gave residuals for $\xi_B$ and $\xi_L$ that differed by
+about 435. The near cancellation that motivated~\eqref{eq:hybrid}
+did not recur here.
+
+\subsection{Decisions at two tolerances}
 
 We classified $Y$ as overstating the cost ($\Gamma<-t$), within
 tolerance ($|\Gamma|\le t$) or understating it ($\Gamma>t$).
 At $t=10^{-4}$ the drift, independent and local forecasts each
 classified all 18 first-round cases correctly, with 13 underestimates
-by $Y$ and five within tolerance. At $t=10^{-3}$ the counts were
-17, 18 and 17. On Power Plant at $g=0.5$, $N=32$ the local forecast
-was $960$, against $1153$ $[1094,1211]$.
+by $Y$ and five within tolerance.
 
-In the second set, four intervals straddled a decision boundary
-at the smaller tolerance. Of the other 23, five had material negative gaps, seven
-were within tolerance and eleven had material positive gaps.
-Both local and moment forecasts classified all 23 by point value.
+At $t=10^{-3}$ the corresponding counts were 17, 18 and 17.
+On Power Plant at $g=0.5$, $N=32$ the local forecast was $960$,
+just inside the tolerance of $1000$ in millionths of loss.
+The estimate was $1153$ $[1094,1211]$.
+
+In the second round four intervals straddled a decision boundary
+at the smaller tolerance. Of the 23 resolved cases, $Y$ overstated
+the cost in five, was within tolerance in seven and understated
+it in eleven. The local and moment forecasts each classified
+all 23 correctly by point value.
 Moving the local forecasts by up to three integration standard
 errors could change five of the 27 decisions, including two of
 the 23 resolved ones. At the larger tolerance none of the local
 decisions changed under this check. Only three configurations
 then lay outside tolerance.
 
-The intervals were less conclusive about magnitude. Only six
-of the 27 intervals for $\Gamma$ lay wholly in the band
+Predicting the magnitude of $\Gamma$ to a relative tolerance
+was harder to assess. Only six of the 27 intervals lay wholly
+in the band
 $|\Gamma-\widehat\Gamma|\le0.2|\widehat\Gamma|$ around the
 local forecast. One was disjoint and 20 overlapped a boundary.
 For example, on Abalone at $g=0.25$, $N=32$, $R=2$ the drift gave
@@ -333,39 +361,50 @@ term $-170$. Both contributed to the overestimate by $Y$.
 
 At $N=32$ the local forecast uses 32\,768 random block evaluations
 per index in each same-interval scheme, compared with 65\,536
-paired paths for validation. These tests establish no computational
-advantage for loss.
+paired paths for validation.
+The accuracy comparisons therefore leave open whether the loss
+forecasts save computation.
 
-\section{What the observation retains}\label{sec:discussion}
+\section{Interpreting the error in the cost of reuse}\label{sec:discussion}
 
 On the red wine objective at $g=0.5$, $N=128$ and $R=2$, the
 discrete $Y$ forecast of large-step RMS was $0.022565$ against
-$0.022627$ observed, an error of $-0.27$ per cent. Could we
-also use $Y$ to decide whether reuse at $\eta=1/128$ costs
-at most $0.001$ in extra loss? The raw paired means were
-$0.000644$ $[0.000566,0.000721]$ for $\Delta_Y$ and
+$0.022627$ observed, an error of $-0.27$ per cent.
+Suppose we allow an increase of at most
+$0.001$ in expected loss for reuse at $\eta=1/128$. The raw paired
+means were $0.000644$ $[0.000566,0.000721]$ for $\Delta_Y$ and
 $0.001852$ $[0.001768,0.001936]$ for $\Delta_X$.
 The 95 per cent large-sample $t$ intervals use a Bonferroni
-correction over both chains in all 45 configurations. This post hoc budget would allow reuse
-under $Y$ and rule it out under $X$. The prespecified tolerance
-of $0.001$ concerned the error $|\Gamma|$ in the cost. The
-control-adjusted estimate of $\Gamma$ was $0.001200$
-$[0.001179,0.001221]$.
+correction over both chains in all 45 configurations. This post hoc
+budget would allow reuse under $Y$ and rule it out under $X$.
 
-In the opening example the final read alone reversed the sign
-of this error. The RMS calculation uses the variance of a
-difference under common draws. The fresh-step correction at a regular
-kink uses a signed change in variance, weighted by the conditional
-density at the kink.
+The prespecified tolerance of $0.001$ applied to $|\Gamma|$,
+the error in the predicted cost. For this comparison we used
+the control-adjusted estimate of $\Gamma$, $0.001200$
+$[0.001179,0.001221]$. Subtracting the raw means omits the
+control adjustment.
 
-At order $h^{3/4}$, shared draws reveal the whole feedback
-displacement. Optimising
-the coupling retains only the component normal to the observed
-source space. Even that component can escape the loss.
-In our three-dimensional example, feedback separates two
-coordinates that fluctuate together in $Y$. The joint law records the separation.
-For the loss to detect it at this scale, feedback must move a
-coordinate off a grid plane on which $Y$ remains fixed.
+In the four-step example we can change the sign of the error
+in the predicted cost without changing a single training path.
+Rounding the stored iterate adds the variance term
+in~\eqref{eq:loss}, and it is this term that reverses the sign.
+
+At a fresh step the inputs $X_k$ and $m_k$ share a draw independent
+of the past. For synchronous RMS we need the conditional variance
+of the residual difference, $v_j(X_k-m_k)$. For the correction at
+a regular kink we need the signed difference of the two conditional
+variances, $v_j(X_k)-v_j(m_k)$, weighted after propagation by the
+conditional density at the kink.
+
+At order $h^{3/4}$ the three-dimensional example separates the
+questions about paths, laws and loss. Shared draws reveal the
+whole displacement. After optimising the coupling, only the
+component normal to the observed source space remains.
+Here that component measures the separation of two coordinates
+that agree in $Y$. The joint law detects the separation, but
+neither coordinate stays fixed at a kink in $Y$. For the loss
+to register feedback at this scale, a coordinate must move off
+a grid plane on which $Y$ remains fixed.
 
 For a nonlinear gradient $F$, even a fresh draw can give
 $\bar F(x)=\E F(Q(x,U))\ne F(x)$. One could keep $\bar F$ in

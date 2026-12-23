@@ -6,21 +6,23 @@ Thus~\eqref{eq:excite} with $A=I$ gives the positivity criterion.
 In the absence of sources $x_0=a$ is on the grid and all three
 recursions are constant.
 
-\subsection{A lower bound and the need for smoothing}
+\subsection{A lower bound and a lattice obstruction}
 
 Write $E=L\V$ and let $\mathcal P_L=I-\mathcal N_L$ project onto $E$.
 Centre the observations at $Lm_T$, writing $U=L(X_T-m_T)$ and
-$V=L(Y_T-m_T)$. By Lemma~\ref{lem:span}, $V\in E$. Distance to $E$
-gives a lower bound for every coupling. Projecting $U$ onto $E$
-and applying the triangle inequality gives the upper bound
+$V=L(Y_T-m_T)$. By Lemma~\ref{lem:span}, $V\in E$.
+Any coupling must move $U$ at least as far as $E$.
+For an upper bound we can first project $U$ onto $E$ and then
+transport within $E$. The triangle inequality gives
 \begin{equation}\label{eq:sandwich}
  \|\mathcal N_L U\|_p
  \le W_p(U,V)
  \le \|\mathcal N_L U\|_p+W_p(\mathcal P_L U,V).
 \end{equation}
 Under the synchronous coupling $\mathcal N_L U=\mathcal N_L L(X_T-Y_T)$.
-The joint limit thus identifies the normal term. We need to show
-that the remaining distance is $o(h^{3/4})$.
+The joint limit therefore identifies the normal term in both
+bounds. It remains to show that transport within $E$ costs
+$o(h^{3/4})$.
 
 Conditional centring of the limiting displacement alone does
 not suffice. For example, let $B_*,Z_*$ be
@@ -30,13 +32,12 @@ to $(B_*,Z_*)$ as $t\downarrow0$. Yet
 \[
  W_p(U_t,V_t)\ge t\|\operatorname{dist}(Z_*,\mathbb Z)\|_p .
 \]
-Here the lattice spacing equals the displacement scale.
-To rule out this obstruction in~\eqref{eq:sandwich}, we remove
-feedback on a short final interval. We can then replace
-the independent sum on this interval by a Gaussian that smooths
-both preceding sums.
+The lattice spacing here is exactly the scale of the
+displacement. In our problem a short final interval provides
+enough independent noise to smooth the earlier sums, provided
+we first remove feedback on that interval.
 
-\subsection{Transport within the image of the source space}\label{sec:transport}
+\subsection{Smoothing on a short final interval}\label{sec:transport}
 
 By Lemma~\ref{lem:block}, replacing the blocks by steps of length
 $h$ with independent draws costs $O(h)$ per centred endpoint,
@@ -66,14 +67,15 @@ By~\eqref{eq:moment}, for $p\ge2$,
 \end{equation}
 For $p<2$ use the bound with $p=2$. After division by $h^{1/4}$,
 the upper limit as $h\downarrow0$ is at most $C_p\sqrt b$.
-Both sums now have the same suffix. Its evaluation points are
-deterministic and its draws are fresh, so it is independent of
-both prefixes.
+Both sums now end with the same independent sum. We call this
+sum the suffix and the preceding sums the prefixes. The suffix
+is independent of both prefixes since it uses fresh draws at
+deterministic inputs.
 
-We first replace the common suffix by a Gaussian with the same
-covariance. This Gaussian will smooth both prefixes.
-Some increments may have singular covariance, so we
-group them before making the replacement.
+We replace the suffix by a Gaussian of the same covariance.
+Individual increments may have singular covariance on $E$.
+To start the smoothing we group increments from different
+times so that each group supplies noise in every direction of $E$.
 Write $Q_k=\E\zeta_k\zeta_k^\top$ on $E$ and $s_k=kh\,\tau/\tau_h$.
 Uniformly on the suffix, the Euler approximation gives
 \[
@@ -100,14 +102,14 @@ Once all groups are replaced, the lower bound on the covariance
 is independent of $h$. Each remaining increment costs
 $O_{b,p}(h^{3/2})$, giving a total $O_{b,p}(\sqrt h(1+|\log h|))$.
 
-Keep the Gaussian suffix and replace each prefix in
-\emph{reverse} order by independent $N(0,Q_k)$ increments.
+We now replace the increments in each prefix by independent
+$N(0,Q_k)$ variables, working backwards. This order keeps the
+past unchanged while the Gaussian suffix smooths every replacement.
 At step $k$ condition on the finite history of pairs
 $(Q(X_j,U_j),Q(m_j,U_j))$, $j<k$. This fixes $X_k$ and both
 preceding sums. The current draw and all later Gaussian
 replacements are mutually independent and independent of the
-history. The latter replacements supply covariance at least
-$c''_b I_E$.
+history. The suffix alone supplies covariance at least $c''_b I_E$.
 The two possible original increments $\xi_k,\zeta_k$ are
 conditionally centred and bounded by $C_*\sqrt h$. Their conditional
 moments agree with those given $\mathcal F_k$. In particular,
@@ -121,8 +123,9 @@ costs $O_{b,p}(h^{3/2})$ per step after integrating over the past.
 Both comparisons end at the same Gaussian law and the prefix
 cost is $O_{b,p}(\sqrt h)$.
 
-For fixed $b$ the two Gaussian comparisons together cost $o(h^{1/4})$ in the
-scaled units. Returning to the original units,~\eqref{eq:cut} gives
+The constants in these Gaussian comparisons can deteriorate as
+$b$ decreases. For each fixed $b$ the total cost is $o(h^{1/4})$
+in the scaled units. Returning to the original units,~\eqref{eq:cut} gives
 $\limsup_{h\downarrow0}h^{-3/4}W_p(\mathcal P_L U,V)\le C_p\sqrt b$,
 where $C_p$ is independent of $b$. Now let $b\downarrow0$.
 Equation~\eqref{eq:sandwich} proves~\eqref{eq:wp}.
@@ -131,10 +134,11 @@ $A=\mathcal N_L L$. For $p=2$, taking this $A$ and $t=\tau$ in the
 second-moment formula in the proof of Lemma~\ref{lem:span}
 gives the squared coefficient.
 
-\subsection{The independent final rounding}
+\subsection{Which kinks contribute to the risk?}
 
-Again use steps of length $h$ with fresh draws, so both endpoints
-have mean $m_N$. Since $m_N\to m(\tau)$, the moment bounds in
+We can compute the risk directly under the shared draws. Take
+fresh steps of length $h$, so both endpoints have mean $m_N$.
+Since $m_N\to m(\tau)$, the moment bounds in
 Lemma~\ref{lem:joint} make the probability of leaving the
 neighbourhood in~\eqref{eq:kink} at the endpoint smaller than any
 fixed power of $h$. The states are bounded, so the same holds
@@ -147,14 +151,15 @@ has expected absolute value at most
        \big(\|X_N-m_N\|_2+\|Y_N-m_N\|_2\big)=O(h^{5/4}).
 \]
 
-This argument also applies to $L_{\rm ev}$ itself. For the
-stored-state reading in the introduction it leaves an $O(h)$
-bound on the difference of the two reuse costs, after the block
-comparison. Any $h^{3/4}$ term must therefore come from the
-independent final read.
+The argument applies to $L_{\rm ev}$ itself. After the block
+comparison it bounds the difference of the two reuse costs for
+the stored state by $O(h)$. Only the absolute values introduced
+by independent final rounding can contribute at order $h^{3/4}$.
 
-First take $i\in\mathcal I$ of depth one. The offset of $m_{N,i}$ from $b_i$ need not be
-small on the $\sqrt h$ scale. From any subsequence we can extract
+At depth one, $Y$ already fluctuates on the $\sqrt h$ scale.
+For $i\in\mathcal I$ at this depth the offset of $m_{N,i}$ from
+$b_i$ need not be small on that scale, since we assume only
+$\tau_h\to\tau$. From any subsequence we can extract
 one on which $z_h=(m_{N,i}-b_i)/\sqrt h\to z$ in the extended
 real line. Put $U_h=(Y_{N,i}-m_{N,i})/\sqrt h$,
 $V_h=(X_{N,i}-Y_{N,i})/h^{3/4}$. The scaled absolute-value difference is
@@ -166,13 +171,15 @@ quotient converges in law to
 $\operatorname{sgn}(z+G_{0,i}(\tau))G_{1,i}(\tau)$.
 For $z=\pm\infty$ the sign tends in probability to $\pm1$.
 The quotient is bounded in absolute value by $|V_h|$, which
-gives uniform integrability. Given $W_0$, the limiting sign is fixed and the feedback
+gives uniform integrability.
+Conditional on $W_0$, the limiting sign is fixed and the feedback
 fluctuation is centred. The expectation therefore tends to
 zero, regardless of the rate at which $\tau_h$ approaches $\tau$.
 
 For $d_i>1$, Lemma~\ref{lem:span} gives $Y_{N,i}=m_{N,i}=b_i$
-exactly. The absolute value now acts on the feedback displacement
-alone. The scaled expectation tends to $\E|G_{1,i}(\tau)|$,
+exactly. Now the absolute value acts on the feedback displacement
+itself, so conditional centring no longer removes it.
+The scaled expectation tends to $\E|G_{1,i}(\tau)|$,
 which is positive precisely at depth two among these coordinates.
 We obtain~\eqref{eq:risk} and the assertion for positive diagonal
 weights by returning to the block schemes via Lemma~\ref{lem:block}.
@@ -181,8 +188,9 @@ This completes the proof of Theorem~\ref{thm:fixed}.
 \begin{proof}[Proof of Corollary~\ref{cor:arms}]
 For $Lx=x_i$ the image $L\V$ is the whole line at depth one
 and zero otherwise. Formulae~\eqref{eq:wp} and~\eqref{eq:risk}
-therefore give~\eqref{eq:coords}. For the fresh-draw comparison
-apply~\eqref{eq:risk} separately with step $\eta$ and $T$ draws.
+therefore give~\eqref{eq:coords}.
+Apply~\eqref{eq:risk} a second time to the $T$ fresh microsteps
+of size $\eta$ with their own discrete reference.
 Its remainder $o(\eta^{3/4})$ is $o(h^{3/4})$. Subtraction
 gives~\eqref{eq:gammafixed}. The relative assertion follows since
 $1-{(\eta/h)}^{3/4}\ge1-2^{-3/4}$ when $R\ge2$.

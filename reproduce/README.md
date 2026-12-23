@@ -8,16 +8,17 @@ Choose the shortest route that answers your question. Use a complete clone or th
 
 | Goal | Command from the clone root | Requirements |
 |---|---|---|
-| Rebuild the 45-page [paper](../paper/README.md) | `bash reproduce/run papers` | Python 3, TeX Live, Poppler and the official APT ZIP. Also works in the GitHub source archive. |
+| Rebuild the 48-page [paper](../paper/README.md) | `bash reproduce/run papers` | Python 3, TeX Live, Poppler and the official APT ZIP. Also works in the GitHub source archive. |
 | Check [Tables 1–4](../evidence/index.md#figures-and-tables) | `bash reproduce/run tables` | Python 3.10+ only. Also works in the GitHub source archive. |
 | Redraw the three paper figures | `bash reproduce/run paper-figures` | Git clone with the signed v1.0.0 tag, SSH signature verification and the pinned Python environment below |
 | Check the signed experiments and both sets of figures | `bash reproduce/run check` | Full history, pinned environment and C++ tools |
 | Recompute all four batches and rebuild the paper | `bash reproduce/run full` | All of the above plus the public inputs |
 
 ~~~bash
-git clone --branch v1.1.0 https://github.com/wufei-png/stochastic-rounding-feedback.git
+git clone --branch v1.1.1 https://github.com/wufei-png/stochastic-rounding-feedback.git
 cd stochastic-rounding-feedback
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
 git status --short
 git rev-parse HEAD
 git rev-parse 'v1.0.0^{commit}'
@@ -27,7 +28,9 @@ python3 examples/four_steps.py
 bash reproduce/run tables | cmp - evidence/numbers.txt
 ~~~
 
-Expect a clean status, v1.0.0 at `8ba615219d46842abb7672ee1b0ace22985fcb04` and `false` for the shallow check. The last two commands use only Python 3.10+ and standard utilities. They enumerate the exact short paths and check the four numerical tables in the seventh manuscript from versioned inputs. See [the options and expected signs](../examples/README.md).
+Verify that `git rev-parse HEAD` matches `git rev-parse v1.1.1^{commit}`. Expect a clean status, v1.0.0 at `8ba615219d46842abb7672ee1b0ace22985fcb04` and `false` for the shallow check. The last two commands use only Python 3.10+ and standard utilities. They enumerate the exact short paths and check the four numerical tables and the abstract’s Figure 2(a) ratios from versioned inputs. See [the options and expected signs](../examples/README.md).
+
+The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the 48-page edition. The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) records the earlier 117-job replay. The signed inputs are unchanged. Run `full` to generate the streams again.
 
 ### Three paper figures
 
@@ -38,7 +41,7 @@ uv sync --frozen --python 3.11.14
 bash reproduce/run paper-figures
 ~~~
 
-A source ZIP or tarball has no tag objects. To redraw from an unpacked copy, obtain a full clone containing v1.0.0 and follow the [standalone figure instructions](../paper/v7/manuscript/figures/README.md). Page 44 of the PDF points to [the original simulation guide](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/reproduce/README.md). That version builds the earlier 42-page manuscript. Its [Figure 1](../evidence/validation-v1.0.0.pdf) and the [current Figure 3](../paper/v7/manuscript/figures/validation.pdf) have different layouts.
+A source ZIP or tarball has no tag objects. To redraw from an unpacked copy, obtain a full clone containing v1.0.0 and follow the [standalone figure instructions](../paper/v7/manuscript/figures/README.md). Page 47 of the PDF points to [the original simulation guide](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/reproduce/README.md). That version builds the earlier 42-page manuscript. Its [Figure 1](../evidence/validation-v1.0.0.pdf) and the [current Figure 3](../paper/v7/manuscript/figures/validation.pdf) have different layouts.
 
 ### Environment for the complete calculation
 
@@ -78,7 +81,7 @@ Use `bash reproduce/run MODE` for one row of this table. The [front end](run) an
 | `demo` | No installation or data, rational probabilities | B−L, L−F and B−F for both reads |
 | `tables` | Exact example plus saved objectives, predictions and outcomes | [Numerical rows of Tables 1–4 and additional claims](../evidence/numbers.txt) checked against TeX by [tables.py](tables.py) |
 | `check` | Full history and installed dependencies, no input downloads | Verify signatures, receipts, locks, paper and predictor sources. Run kernel tests and exact checks. Recalculate the policy arithmetic and historical scores, research table rows, enclosure, examples and figures. No new full endpoint batch. |
-| `paper-figures` | Tagged v1.0.0 tables | Redraw and compare the paper PDFs in page order, pp. 15, 29 and 37. |
+| `paper-figures` | Tagged v1.0.0 tables | Redraw and compare the paper PDFs in page order, pp. 16, 31 and 39. |
 | `figures` | Saved and tagged tables | Run the paper redraw and compare the original three root and five finite PNGs plus v1.0.0 Figure 1 with the original plotters. |
 | `airfoil` | One public archive and the initial kernel | Run the original 65,536 streams and check all 16 rows. Temporary arrays are discarded. |
 | `inputs` | Eight UCI archives plus two installed diabetes files | Check raw data, generate and compare both external schedules and problem matrices. |
@@ -88,7 +91,7 @@ Use `bash reproduce/run MODE` for one row of this table. The [front end](run) an
 | `finite` | Run `initial` first for old endpoints | Forecast, simulate and score ten jobs. Rebuild calibration, mechanism checks, follow-ups and 24 + 10 reconstructions. Write `runs/finite/`, `runs/finite-dev/` and `runs/finite-extra/`. |
 | `validation` | Two sets of frozen objectives | Forecast both rounds, run 34 + 27 jobs, score, check end states and reconstruct 1,037 mean and interval triples. Rebuild diagnostics and the moment pilot under `runs/validation/` and `runs/validation2/`. |
 | `compare` | After `inputs`, `legacy`, `initial`, `finite` and `validation` | Inspect receipts and SHA-256 digests, compare regenerated files byte for byte, then repeat table, historical score, budget and original plot checks with regenerated values. Paper plots always read the signed tables, which the replay checks against regenerated data. |
-| `papers` | Python 3, TeX, Poppler and the APT ZIP | Check all 27 assembled source files in a fresh directory, build and compare 45 rendered pages and extracted text with the frozen PDF. |
+| `papers` | Python 3, TeX, Poppler and the APT ZIP | Check all 27 assembled source files in a fresh directory, build and compare 48 rendered pages, caption locations and extracted text with the frozen PDF. |
 
 The complete run checks all three layers of the historical comparison. The old predictor code computes values, the numerical simulator recreates the selected legacy endpoints, and [the separate scorer](../history/score.py) compares the two. Use `.venv/bin/python history/score.py` to inspect the scores before simulation and add `--replay` after `legacy` and `initial`. The signed Airfoil and Yacht point tables are also the comparators used by the original analysis. The scheduled prediction methods are defined by their own locks. The later validation kernels intentionally start from the frozen objectives. `inputs` independently regenerates those exact bytes first.
 
@@ -107,13 +110,14 @@ For the ten confirmation cells alone, use `make -f finite/Makefile confirm` and 
 
 ## Replaying offline
 
-After downloading and verifying the [release assets](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0), clone the bundle instead of the URL. Keep the Git bundle intact. The large arrays are regenerated locally.
+After downloading and verifying the [release assets](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1), clone the bundle instead of the URL. Keep the Git bundle intact. The large arrays are regenerated locally.
 
 ~~~bash
 sha256sum -c SHA256SUMS
-git clone --branch v1.1.0 stochastic-rounding-feedback-v1.1.0.bundle replay
+git clone --branch v1.1.1 stochastic-rounding-feedback-v1.1.1.bundle replay
 cd replay
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
 ~~~
 
 For a fully offline run also prepare the pinned interpreter, package cache, build tools, [eight public ZIP files](../evidence/data.md) in `data/raw/` and the [APT ZIP](../paper/README.md) via `APT_ZIP`. Use `uv sync --offline --frozen --python 3.11.14` and run the same stages.

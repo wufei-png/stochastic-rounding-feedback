@@ -1,11 +1,12 @@
-\section{The signed difference on the discrete chain}\label{sec:outer}
+\section{The discrete error when the direct input dominates}\label{sec:outer}
 
-The kink in coordinate 4 determines the risk error in
-Theorem~\ref{thm:family}. We also need bounds for coordinates 2
-and 3 that are negligible compared with $h/u$ even if $u$ tends
-to zero slowly.
+The factor $u$ in the direct input determines the units in
+which we apply Lemma~\ref{lem:signed} to coordinate~4. The
+other two kinks remain regular. Their contributions must be
+negligible compared with $h/u$ even if $u$ tends to zero
+arbitrarily slowly.
 
-\begin{lem}\label{lem:weak}
+\begin{lem}[The three absolute moments]\label{lem:weak}
 In the setting of Theorem~\ref{thm:family}, take steps of length
 $h$ with independent draws and let $A_i(h)=\E|X_{N,i}|-\E|Y_{N,i}|$. For $i=2,3$ we have
 $A_i(h)=O(h)$ uniformly as $\varepsilon\to0$. For $i=4$, if
@@ -25,7 +26,9 @@ $C_*\sum h/s_k+o(1)=O(1)$.
 For $i=4$ take $r_*=u$. Equation~\eqref{eq:factor} gives
 $|t_k^Y|\lesssim\sqrt h$ and
 $q_k=\ell_{h,k}^2/4$, bounded below on a common final interval
-since $\ell(0)=1$. Here $\rho=1/c\to0$ in~\eqref{eq:scales}.
+since $\ell(0)=1$. Thus the small parameter $\rho$ in~\eqref{eq:scales} is
+$1/c\to0$, and $h/r_*=h/u$ is precisely the scale required
+in~\eqref{eq:weak}.
 Take a subsequence on which $\varepsilon/u$ has fixed sign
 $\sigma$. If $kh\to s<\tau$ then $y_k^Y=\sigma\Lambda_{h,k}$
 and $\|y_k^X-y_k^Y\|_2\lesssim\rho\to0$. Moreover
@@ -33,7 +36,8 @@ and $\|y_k^X-y_k^Y\|_2\lesssim\rho\to0$. Moreover
  (y_k^X,F_{h,k})\Longrightarrow(\sigma\Lambda_s,F_s),
  \qquad s_k^2\longrightarrow V_s .
 \end{equation}
-In~\eqref{eq:localF} the source term vanishes in the limit since
+To see which variance terms survive in~\eqref{eq:localF}, first
+consider the source. Its contribution vanishes since
 $w_{k1}^2=O(u^2)$ and the rescaled variance difference is bounded
 in $L^p$. Coordinate 4 drops out by $G_{0,4}=0$ and Lipschitz
 continuity. For $j=2,3$, $v_j(X_k)=|X_{k,j}|-X_{k,j}^2$ on
@@ -41,9 +45,11 @@ $|X_{k,j}|\le1$, an event of probability tending to one. The joint
 limit with the auxiliary coordinate now gives $F_s$. A Riemann
 sum using~\eqref{eq:factor} gives the variance limit.
 
-With $b_0$ as in Lemma~\ref{lem:signed}, fix $0<b<b_0/2$.
-For $kh<\tau_h-b$ the variances in~\eqref{eq:sumlimit}
-are bounded away from zero. Uniform integrability, evenness of
+Near the terminal time the density in~\eqref{eq:main-sum}
+can be large. With $b_0$ as in Lemma~\ref{lem:signed}, fix
+$0<b<b_0/2$ and first consider $kh<\tau_h-b$. Here the
+variances in~\eqref{eq:sumlimit} are bounded away from zero.
+Uniform integrability, evenness of
 $\phi_v$ and dominated convergence of the step-function integrals
 give the limit $\int_0^{\tau-b}\E[F_s\phi_{V_s}(\Lambda_s)]\sd s$
 for this part of the sum. For $kh\ge\tau_h-b$ write $l=N-1-k$.
@@ -61,7 +67,7 @@ original units in~\eqref{eq:main-sum} proves~\eqref{eq:weak}
 for either sign.
 \end{proof}
 
-\subsection{Subtracting the fresh-draw comparison}
+\subsection{Subtracting the error for fresh microsteps}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:family}]
 In the outer regime the polynomial and the kinks in coordinates
@@ -85,10 +91,10 @@ The bracket in~\eqref{eq:relative} is therefore
 $(1-\lambda)K_{\rm out}/c+o(1/c)$ in this regime.
 
 For bounded $c$,~\eqref{eq:bounded} transfers to blocks at
-cost $O(h)$. The same link in the fresh microstep scheme now
-has ratio $u/\eta^{1/4}=c/\lambda^{1/4}$, which can diverge
-even for bounded $c$. If $\lambda$
-tends to a positive limit, $c/\lambda^{1/4}$ stays bounded
+cost $O(h)$. We must take more care with the fresh microsteps.
+At the same link strength their ratio
+$u/\eta^{1/4}=c/\lambda^{1/4}$ can diverge. If $\lambda$
+tends to a positive limit, this ratio stays bounded
 and~\eqref{eq:bounded} yields
 $\Xi_{1,\eta}=\eta^{3/4}\Psi(c/\lambda^{1/4})/2+o(\eta^{3/4})$.
 If $\lambda\to0$, both the proposed leading term and $\Xi_{1,\eta}$
@@ -102,8 +108,9 @@ Since $\lambda\le1/2$, monotonicity gives
  (1-2^{-3/4})\Psi(c)
  \le \Psi(c)-\lambda^{3/4}\Psi(c/\lambda^{1/4})\le \Psi(c).
 \]
-The absolute remainders for bounded $c$ are therefore small
-relative to the difference. In the outer regime $1-\lambda\ge1/2$
+For bounded $c$, $\Psi(c)$ is bounded away from zero, so the
+absolute remainders are small relative to the difference.
+In the outer regime $1-\lambda\ge1/2$
 gives the same conclusion. From any subsequence we may extract
 one on which $c$ has a finite limit or $c\to\infty$, and on
 which $\lambda$ converges. This proves~\eqref{eq:single}
@@ -111,9 +118,8 @@ and~\eqref{eq:relative} along arbitrary joint sequences under
 their respective hypotheses, since $\Psi(c)\asymp{(1+c)}^{-1}$.
 \end{proof}
 
-\subsection{Dependence on the perturbation}
+\subsection{Changing the perturbation or the reference}
 
-The critical scale depends on how the direct link varies.
 Replacing $\varepsilon$ in~\eqref{eq:matrix} by $\varepsilon^2$
 gives $u=\varepsilon^2$ in Theorem~\ref{thm:family}, so the
 transition occurs at $|\varepsilon|\asymp h^{1/8}$.
@@ -123,8 +129,9 @@ spaces persist and $Y_{k,4}=0$. As the entries tend to $1/4$,
 Lemma~\ref{lem:joint} and the fixed-kink argument recover the
 unperturbed coefficient.
 
-The transition can disappear if the reference varies with $h$
-but stays constant in time. Take
+Moving the reference off the kink can remove the transition
+altogether, even if the reference is constant in time for each
+$h$. Take
 $\varepsilon=h^{1/4}$ in~\eqref{eq:matrix} and set
 $a_4=x_{0,4}=h^{1/4}$. Coordinate 4 is now a source at
 distance $h^{1/4}\gg\sqrt h$ from the nearest kink. With fresh
@@ -133,15 +140,15 @@ bounded initial states and targets. Hence the probability that
 coordinate 4 ends outside its cell is smaller than any power
 of $h$, and the local polynomial contributes $O(h)$.
 
-For coordinates 2 and 3 apply Lemma~\ref{lem:signed}
-with $r_*=1$, including the extra term $w_{k,i4}^2v_4(a)$ in
+For coordinates 2 and 3 we can still apply Lemma~\ref{lem:signed}
+with $r_*=1$ if we include the extra term $w_{k,i4}^2v_4(a)$ in
 $q_k$ (here $w_{k,i4}=w_{k,i4}^\varepsilon$).
 The final variance lower bound still follows from coordinate 1.
 The moment estimates used in the lemma are uniform in these
 bounded stationary references. The two contributions are $O(h)$,
 so $\Xi_{R,\eta}=O(h)$ by the block comparison.
 
-\subsection{How much of the change in risk is missed?}
+\subsection{Relative error in the cost of reuse}
 
 Return to the reference and training loss of Theorem~\ref{thm:family}.
 Let $S^0$ denote $S$ at $\varepsilon=0$. The kinks in coordinates 2 and 3
@@ -166,10 +173,11 @@ $(1+\sqrt\lambda)K_{\rm out}\sqrt h/(2A_\tau u)$.
 \end{cor}
 
 \begin{proof}
-Apply~\eqref{eq:kink} at $a$ with time $s=h$ or $\eta$ between
-draws. For either chain, centring for steps with fresh draws, the second
-moment bounds and Lemma~\ref{lem:block} give an $O(s)$ change in
-the polynomial part. Coordinate 1 lies inside a cell. At each of
+Write $s=h$ or $\eta$ for the time between draws and
+apply~\eqref{eq:kink} at $a$. For fresh draws, centring removes
+the linear term and the second moment bound gives an $O(s)$ change
+in the polynomial part for either chain. Lemma~\ref{lem:block}
+preserves this bound for blocks. Coordinate 1 lies inside a cell. At each of
 the other three coordinates the slope jump is one. By the
 varying-matrix part of Lemma~\ref{lem:joint}, the kink contribution
 divided by $\sqrt s$ tends to $\sqrt{S^0_{jj}(\tau)/(2\pi)}$,

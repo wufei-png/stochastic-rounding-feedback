@@ -61,6 +61,24 @@ def exact():
     table("exact", rows)
 
 
+def abstract_example(rows):
+    # Figure 2(a) uses fresh large steps. Figure 2(b) has a different target.
+    selected = [r for r in rows if int(r["N"]) == 65536 and float(r["c"]) in (0, 1)]
+    selected.sort(key=lambda r: float(r["c"]))
+    assert [float(r["c"]) for r in selected] == [0, 1]
+    assert all(int(r["n"]) == 16384 for r in selected)
+    gaps = [float(r["adj_large"]) for r in selected]
+    ratios = [gap / float(r["xi_target"]) for gap, r in zip(gaps, selected, strict=True)]
+    assert 0 < gaps[1] < gaps[0] / 2
+    tex = (SECTIONS.parent / "main.tex").read_text()
+    abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+    line = " ".join(abstract.replace(r"\,", ",").split())
+    assert "fresh thresholds at each of 65,536 steps" in line
+    assert line.endswith(f"prediction from {ratios[0]:.3g} to {ratios[1]:.3g}.")
+    print("Figure 2(a), N=65536, c=0 to 1. Gap decrease and ratios",
+          f"{1 - gaps[1] / gaps[0]:.2%}", *(f"{x:.5f}" for x in ratios))
+
+
 def earlier(replay):
     base = ROOT / ("runs/formal/tables" if replay else "results")
     finite = ROOT / ("runs/finite/tables" if replay else "finite/results")
@@ -79,6 +97,7 @@ def earlier(replay):
     print("Diabetes finest RMS biases", *(format(float(r["bias"]), ".3%") for r in fine))
     fam = read(base / "family.csv")
     assert len(fam) == 24
+    abstract_example(fam)
     for arm in ("large", "block", "gamma"):
         target = "gamma_target" if arm == "gamma" else "xi_target"
         failures = sum(float(r[f"adj_{arm}_lo"]) > 1.2 * float(r[target]) for r in fam)

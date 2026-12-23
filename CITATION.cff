@@ -4,16 +4,16 @@ title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
 type: software
 authors:
   - name: "wufei"
-version: "1.1.0"
+version: "1.1.1"
 date-released: 2026-12-23
 repository-code: "https://github.com/wufei-png/stochastic-rounding-feedback"
-url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0"
+url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1"
 preferred-citation:
   type: unpublished
   title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
   authors:
     - name: "wufei"
   year: 2026
-  version: "7 (45 pages)"
-  notes: "Author manuscript. Reproduction package v1.1.0."
-  url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0"
+  version: "7 (48 pages)"
+  notes: "Author manuscript. Reproduction package v1.1.1."
+  url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1"

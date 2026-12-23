@@ -1,8 +1,10 @@
 \section{Gaussian smoothing for the transport comparison}\label{app:smooth}
 
-In Section~\ref{sec:transport} we use the following bound
-conditionally when replacing the prefix increments, whose
-conditional covariances may differ from the Gaussian targets.
+In Section~\ref{sec:transport} we replace one increment at a time
+in the presence of an independent Gaussian sum. For the suffix
+we can match covariances exactly. For the prefix we need a bound
+that also allows the conditional covariance to differ from the
+Gaussian target.
 
 \begin{lem}\label{lem:smooth}
 Let $G\sim N(0,\Sigma)$ be independent of a centred vector $U$ in
@@ -21,9 +23,10 @@ mixtures with the same cell probabilities.
 \end{lem}
 
 \begin{proof}
-First take $Q_0=Q$. We interpolate between the two laws while
-keeping the covariance fixed. Couple the common $N(0,\Sigma-a_* I)$
-summand identically and rescale to $a_*=1$, $\Sigma=I$. Let
+First take $Q_0=Q$. Coupling the common $N(0,\Sigma-a_* I)$
+summand identically and rescaling reduces the problem to
+$a_*=1$, $\Sigma=I$. We interpolate at constant covariance
+so that the second-order terms cancel. Let
 $C_t=I+(1-t^2)Q$, $0\le t\le1$, and let $\varphi_t$ be the density
 of $N(0,C_t)$. The density $f_t(x)=\E\varphi_t(x-tU)$ interpolates
 from the Gaussian with matching covariance to the law of the sum.
@@ -33,8 +36,8 @@ $\partial_t f_t=-\operatorname{div}(f_t b_t)$, with
  f_t b_t=\E[U\varphi_t(x-tU)]+tQ\nabla f_t .
 \]
 Expand the density in the expectation about the unshifted point.
-The constant term vanishes by centring and the linear term cancels
-$tQ\nabla\varphi_t(x)$ from the second term. Since
+Centring removes the constant term. The linear term cancels
+$tQ\nabla\varphi_t(x)$ in the expansion of $tQ\nabla f_t$. Since
 $\|Q\|_{\rm F}\E|U|\le\E|U|^3$, the remaining flux has norm bounded by
 \[
  C_* \E|U|^3\sup_{|y-x|\le K_*}\|\nabla^2\varphi_t(y)\|_{\rm F}.
@@ -45,9 +48,10 @@ The Gaussian density gives the two bounds
  &\le C_{K_*}(1+|x|^2)\exp(K_*|x|)\varphi_t(x),\\
  f_t(x)&\ge\exp(-K_*|x|-K_*^2/2)\varphi_t(x).
 \end{align*}
-Each $f_t$ is the density of a Gaussian with a bounded random
-shift. The Gaussian covariances are uniformly bounded, so the two
-estimates give
+Under $f_t$ the random shift is bounded and the Gaussian
+covariances are uniformly bounded. The polynomial and exponential
+factors in the ratio of these estimates therefore have bounded
+moments of every fixed order. This gives
 $\|b_t\|_{L^p(f_t)}\lesssim_{K_*,p}\E|U|^3$ uniformly in $t$.
 
 The field is smooth in space and grows at most linearly, since
@@ -63,8 +67,9 @@ To account for a difference in covariance, put $B=\Sigma+Q$,
 $D=\Sigma+Q_0$ and couple $B^{1/2}Z$ and $D^{1/2}Z$
 using the same standard normal $Z$. The difference of square roots
 $F=B^{1/2}-D^{1/2}$ satisfies $B^{1/2}F+FD^{1/2}=Q-Q_0$.
-Using an eigenbasis of the first matrix on the left and one
-of the second on the right gives
+Express $F$ in an eigenbasis of $B$ on the left and of $D$
+on the right. Each entry is multiplied by a sum of two eigenvalues
+of the square roots, each at least $\sqrt{a_*}$. Hence
 $2\sqrt{a_*}\|F\|_{\rm F}\le\|Q-Q_0\|_{\rm F}$. Now use
 $\|FZ\|_p\le\|F\|_{\rm F}\|Z\|_p$ and the triangle inequality.
 For the conditional assertion, draw the cell first, couple within
@@ -72,8 +77,9 @@ that cell and average the $p$th powers of the costs. A common
 translation depending on the cell leaves these costs unchanged.
 \end{proof}
 
-For $Q_0=Q$, take deterministic smoothing covariance $\Sigma$ with
-lower bound $a_*I$ in Bonis~\cite[Section~2 and Lemma~2]{bonis}.
+For comparison, take $Q_0=Q$ and apply the estimate of
+Bonis~\cite[Section~2 and Lemma~2]{bonis} with deterministic
+smoothing covariance $\Sigma\ge a_*I$.
 The covariance fluctuation then vanishes. Setting
 $M=\max(1,K_*^2)$ in his notation, we obtain from his first bound
 \[
@@ -81,8 +87,8 @@ $M=\max(1,K_*^2)$ in his notation, we obtain from his first bound
  \ \lesssim_{K_*,p}\ \frac{\E|U|^3+\E|U|^2\,\|U\|_p}{a_*}.
 \]
 For $1\le p\le3$, H\"older's inequality bounds the product in
-the numerator by $\E|U|^3$. For $p>3$ this comparison of the
-two upper bounds fails even for $a_*=\Sigma=K_*=1$.
+the numerator by $\E|U|^3$. For $p>3$ the product can be of strictly larger order,
+even for $a_*=\Sigma=K_*=1$.
 Let $U$ have a symmetric sign independent of its magnitude, which
 takes the values $t$ and $1$ with probabilities $1-t^3$ and $t^3$.
 As $t\downarrow0$,
@@ -97,9 +103,10 @@ total covariance $\Sigma+Q$, their bound for $p\ge1$ is
  C_*p\,\|U\|_{3p}\,\|{(\Sigma+Q)}^{-1/2}U\|_{3p}^2
  \ \le\ C_*p\,\|U\|_{3p}^3/a_* .
 \]
-Both comparisons give the $O_{K_*,p}(\|U\|_\infty^3/a_*)$ bound
-needed in Section~\ref{sec:observations}, including after
-conditioning. Here $\|U\|_\infty$ is the essential supremum of
+For the bounded increments in Section~\ref{sec:observations},
+either comparison gives the required
+$O_{K_*,p}(\|U\|_\infty^3/a_*)$ bound, including after conditioning.
+Here $\|U\|_\infty$ is the essential supremum of
 $|U|$. The comparison of square roots above allows us to use
 a different $Q_0$.
 

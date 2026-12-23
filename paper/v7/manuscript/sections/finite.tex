@@ -1,77 +1,85 @@
-\section{When is the mesh fine enough?}\label{sec:finite}
+\section{Accuracy at finite step sizes}\label{sec:finite}
 
-\subsection{Underestimation across the tested meshes}
+\subsection{What the leading prediction misses}
 
-In the four-dimensional example of Figure~\ref{fig:geometry}\,(c),
-only coordinate 4 contributes to the leading term. How much of the
-observed loss gap does it explain as the direct input varies?
+On the finest mesh in Figure~\ref{fig:geometry}\,(c) the estimated
+four-dimensional loss gap is still well above its leading
+prediction. Only coordinate~4 enters that prediction. We vary
+the direct input to this coordinate to see how much of the gap
+the leading term explains.
 
 For a common duration and $h=R\eta$, write
 \[
  \xi_L=\Xi_{1,h},\qquad \xi_B=\Xi_{R,\eta},\qquad \xi_F=\Xi_{1,\eta}
 \]
-for the gaps with fresh large steps, reused blocks and fresh
-microsteps. The first two schemes have the same interval $h$
-between draws and hence the same leading prediction
-$h^{3/4}\Psi(c)/2$. The cost of reuse compares blocks with fresh
-microsteps at fixed $\eta$. The error in this cost is
-$\Gamma=\Delta_X-\Delta_Y=\xi_B-\xi_F$, with prediction
-given by~\eqref{eq:relative}.
+for the gaps with fresh large steps, blocks of reused thresholds
+and fresh microsteps, respectively. The first two schemes have
+the same interval $h$ between draws. Their common leading
+prediction is $h^{3/4}\Psi(c)/2$. To predict the error in the
+cost of reuse we must hold $\eta$ fixed, comparing blocks with
+fresh microsteps. This gives
+$\Gamma=\Delta_X-\Delta_Y=\xi_B-\xi_F$, with leading prediction
+from~\eqref{eq:relative}.
 
 \begin{figure}[!b]
 \centering
 \includegraphics[width=\linewidth]{figures/weak-link.pdf}
 \caption{Weak input $\varepsilon=c h^{1/4}$, $R=2$, $\tau=1$.
-Ratios to the numerical leading predictions (log scale).
-Lines join tested meshes at fixed $c$. Columns give $c$ and
-the ratio at $N=2^{16}$. The pointwise 95 per cent simulation
+Estimates of (a)~$\xi_L$ and (b)~$\Gamma$ divided by their
+numerical leading predictions, on a logarithmic scale. Lines
+join meshes at fixed $c$. The two columns beside each panel
+give $c$ and the ratio at $N=2^{16}$. The pointwise 95 per cent simulation
 intervals fit inside the symbols. Their half-widths are at most
 $1.3$ per cent of the estimate in (a) and $4.8$ per cent in (b).
 At $c=0$, (a) uses the five $d=4$ estimates in
 Figure~\ref{fig:geometry}\,(c).}\label{fig:weak}
 \end{figure}
 
-Figure~\ref{fig:weak} shows that the leading term underestimated
-both $\xi_L$ and $\Gamma$ on every mesh tested. In~\eqref{eq:matrix}
-we set $\tau=1$, $R=2$, $h=1/N$ and $\varepsilon=c h^{1/4}$.
-
+For Figure~\ref{fig:weak} we set $\tau=1$, $R=2$, $h=1/N$
+and $\varepsilon=c h^{1/4}$ in~\eqref{eq:matrix}.
 At $c=0,1/8,1/2,1$ we simulated the chains at all five meshes
 $N=2^8,2^{10},2^{12},2^{14},2^{16}$. The bound $\varepsilon\le1/4$
 allows only the finest three at $c=2$ and the finest at $c=4$.
-Only the integration of $\Psi$ extended to $c=64$. The discrete
-experiments do not test the joint outer limit.
+Only the numerical integration of $\Psi$ extended to $c=64$.
+The discrete experiments do not test the joint
+outer limit.
 
 Figures~\ref{fig:geometry} and~\ref{fig:weak} use 32\,768 independent
 streams per configuration, or 16\,384 at $N=65536$. We integrated
 the final read and used the predictable controls of Appendix~\ref{app:simulation}
 for the four-dimensional gaps. We formed pointwise large-sample
 $t$ intervals for paired differences and mean squares, taking
-square roots for RMS errors. We integrated $\Psi$ separately over
-65\,536 Gaussian paths with conditional averaging over $H$ and
-1024 time panels. We widened each loss interval at both ends by 1.96
-integration standard errors plus the absolute change in forecast
-on using 256 panels. Even then the lower endpoints for $\xi_L$,
-$\xi_B$ and $\Gamma$ exceeded $1.2$ times their respective forecasts
-in all 24 configurations.
+square roots for RMS errors.
 
-Both estimated ratios fell with refinement at each $c$ tested
-on more than one mesh. At $N=65536$, increasing $c$ from zero to one
+The leading prediction underestimated both quantities in
+Figure~\ref{fig:weak} on every mesh tested. To assess the effect
+of numerical integration, we computed $\Psi$ separately using
+65\,536 Gaussian paths, conditional averaging over $H$ and
+1024 time panels. We widened each loss interval at both ends by
+1.96 integration standard errors plus the absolute change in the
+forecast on using 256 panels. Even after this adjustment the
+lower endpoints for $\xi_L$, $\xi_B$ and $\Gamma$ exceeded $1.2$
+times their respective forecasts in all 24 configurations.
+
+At each $c$ tested on more than one mesh, both ratios fell
+with refinement. At a fixed mesh a smaller gap could be harder
+to predict. For $N=65536$, increasing $c$ from zero to one
 reduced the estimate of $\xi_L/h^{3/4}$ from $0.02325$ to
-$0.00984$, yet raised its ratio to the forecast from $1.69$ to
-$13.6$.
+$0.00984$, yet raised its ratio to the forecast from $1.69$
+to $13.6$.
 
-Where does the shortfall arise? At $N=65536$ and $c=0$ we
-predicted $0.22056$ for $\xi_L/h$ and
+To locate the shortfall, take $N=65536$ and $c=0$ and measure
+the gaps in units of $h$. We predicted $0.22056$ for $\xi_L/h$ and
 observed $0.37202$ $[0.36836,0.37568]$. The kinks in coordinates 2
 and 3 contributed $0.09535$ $[0.09474,0.09596]$, about 63 per
 cent of the shortfall. Both have zero $h^{3/4}$ coefficient.
 This observation prompted the order-$h$ calculation in
 Section~\ref{sec:regular}. Weighting~\eqref{eq:conditional} by
 $J_i/2$ for these two coordinates gives $0.09449$.
-Dividing this correction by $h^{3/4}$ gives $0.09449h^{1/4}$,
-which halves only when $N$ increases sixteenfold.
+In the units of Figure~\ref{fig:geometry}\,(c) the correction
+is $0.09449h^{1/4}$. Halving it takes a sixteenfold increase in $N$.
 
-Holding the microstep fixed gave $\Gamma/h=0.18989$
+When we held the microstep fixed, we estimated $\Gamma/h=0.18989$
 $[0.18486,0.19492]$, against a prediction of $0.08941$.
 The same two kinks contributed $0.08512$ $[0.08176,0.08849]$
 to $\Gamma/h$.
@@ -80,10 +88,11 @@ gave $(\xi_B-\xi_L)/h=0.02402$ $[0.02026,0.02778]$.
 
 \subsection{Testing the conditioning at two new durations}
 
-We fixed the predictions before simulating fresh steps at
-$\tau=1/4$ and $2$ with $\varepsilon=0$. The target was the
-contribution of coordinates 2 and 3 to $\xi_L/h$. For a comparator
-we omitted $c_{ji}{(s)}^2/\sigma_i^2$ in~\eqref{eq:conditional}
+The conditional variance in~\eqref{eq:conditional} predicts
+how the contribution of coordinates 2 and 3 to $\xi_L/h$ changes
+with duration. To test this dependence we fixed the predictions
+before simulating fresh steps at $\tau=1/4$ and $2$ with
+$\varepsilon=0$. For comparison we omitted $c_{ji}{(s)}^2/\sigma_i^2$ in~\eqref{eq:conditional}
 and rescaled the result to match the time-one estimate at the
 same mesh. We used 65\,536 independent streams per
 configuration at $\tau=1/4$ and 32\,768 at $\tau=2$. We formed
@@ -91,30 +100,33 @@ large-sample $t$ intervals from paired differences, with a
 Bonferroni correction to 95 per cent over both durations and
 the three reciprocal step sizes $4096,16384,65536$.
 
-At $h=1/65536$ the conditional predictions were $0.030106$ and
-$0.114654$, the calibrated alternatives $0.036291$ and $0.111394$.
-The estimates were $0.030610$ $[0.030359,0.030861]$ and
-$0.116056$ $[0.115423,0.116688]$. Both intervals lay above the
+At $h=1/65536$ and $\tau=1/4$ we estimated $0.030610$
+$[0.030359,0.030861]$, compared with the conditional prediction
+$0.030106$ and the calibrated alternative $0.036291$. At $\tau=2$
+the estimate was $0.116056$ $[0.115423,0.116688]$, compared with
+$0.114654$ and $0.111394$, respectively. Both intervals lay above the
 conditional predictions but within the prespecified five per cent
 bands around them. Each half-width was below $0.0012$ and
 less than half the distance between forecasts. The conditional
 calculation reduced absolute error at both durations, with mean
 absolute error $0.000953$ against $0.005171$. For fixed forecasts
 the lower bound on the mean saving was $0.003967$, above the
-prespecified $0.0015$. At $h=1/4096$ and $\tau=1/4$ the
-estimate was $0.033007$ $[0.032500,0.033514]$,
-outside the band. This experiment included no fresh microsteps
+prespecified $0.0015$.
+
+At $h=1/4096$ and $\tau=1/4$ we estimated $0.033007$
+$[0.032500,0.033514]$, outside the band. This experiment included no fresh microsteps
 and hence did not measure $\Gamma$.
 
-Even the sign can change. With two fresh steps at
-$\varepsilon=0$, $0<h\le1/2$, the sum of the two regular
-contributions is $-h^2(1-h)/32$. To see this, condition by symmetry
+With two fresh steps the same two kinks give a negative
+contribution despite their positive asymptotic coefficient.
+At $\varepsilon=0$, $0<h\le1/2$, their contributions to $\xi_L$
+sum to $-h^2(1-h)/32$. To see this, condition by symmetry
 on the first code in coordinate 1 being one. At the next draw
 coordinate 2 is $-h/8$ and reads $-1$ with probability $h/8$.
-The independent first coordinate reads one with probability
-$(1-h)/2$. According as the second code in coordinate 2 is zero
-or $-1$, the conditional expected terminal absolute values are
-$h(1-h)/8$ and $h-h(1-h)/8$. For $Y$ the two symmetric increments
+Independently, the first coordinate rounds to one with
+probability $(1-h)/2$. The conditional expected absolute value of the terminal second
+coordinate is $h(1-h)/8$ if its second code is zero and
+$h-h(1-h)/8$ if the code is $-1$. For $Y$ the two symmetric increments
 have weights $h(1-2h)/8$ and $h/8$, giving mean absolute value
 $h/8$. Subtraction and symmetry of coordinates 2 and 3 give the
 claim. With $h=1/8$ the contribution divided by $h$ is
@@ -122,17 +134,18 @@ $-0.003418$ at the same time $1/4$.
 
 \subsection{The effect of a single jump}\label{sec:narrow}
 
-Return to the larger relative error at $c=1$ in
-Figure~\ref{fig:weak}\,(a). How much comes from rounding coordinate 4
-again during training? At $N=65536$ the fourth kink contributed $0.003818$
-$[0.003776,0.003859]$ to $\xi_L/h^{3/4}$.
+At $c=1$ in Figure~\ref{fig:weak}\,(a), the fourth kink itself
+contributed much more than predicted. For $N=65536$ we estimated its
+contribution to $\xi_L/h^{3/4}$ at $0.003818$
+$[0.003776,0.003859]$.
 Setting just the fourth \emph{training residual} to zero, retaining
 the drift and the final read, reduced it to $0.000733$
 $[0.000728,0.000739]$. The leading forecast was $0.000722$
 with integration standard error about $0.000004$.
-This paired intervention changes the training dynamics. It
-isolates the effect of reading coordinate 4 again on this mesh,
-leaving the order-$h$ remainder for the original fourth kink open.
+This paired intervention isolates the effect of rounding
+coordinate~4 during training on this mesh. Since it changes the
+dynamics, the order-$h$ remainder for the original fourth kink
+remains open.
 
 A single change of code in coordinate $i$ alters its own update
 by $hM_{ii}g_i$ before propagation. For $S_{ii}(\tau)>0$ the
@@ -140,9 +153,10 @@ ratio of this jump to the leading terminal standard deviation is
 \begin{equation}\label{eq:chi}
  \chi_i=\sqrt h\,M_{ii}g_i/\sqrt{S_{ii}(\tau)} .
 \end{equation}
-A weak input can keep this ratio large even at a fine mesh.
-To see why this matters for the order-$h$ calculation, consider
-a moving reference on the unit grid with
+A weak input can leave a single jump comparable to the entire
+terminal fluctuation. We can isolate this effect in a system
+where the order-$h$ calculation applies for every fixed input
+strength. Consider a moving reference on the unit grid with
 \begin{equation}\label{eq:three}
  M_b=\begin{pmatrix}9/8&1/8&b\\1/8&9/8&b\\b&b&1\end{pmatrix},
  \quad
@@ -160,7 +174,7 @@ and receives noise directly from both sources.
 Take $\tau=1$, $C=\mathbf e_3\mathbf e_3^\top$, $r=0$, so that
 near zero the final read gives loss $|x_3|/2$ up to a constant.
 
-\begin{prop}\label{prop:narrow}
+\begin{prop}[A nonuniform limit]\label{prop:narrow}
 In~\eqref{eq:three}, $\lim_{b\downarrow0}\lim_{h\downarrow0}
 \Xi_{1,h}/h$ exists and is strictly positive.
 Uniformly in $R$ and $b$ for sufficiently small $h$,
@@ -171,8 +185,9 @@ In particular all three quantities are $o(h)$ if $b/\sqrt h\to0$.
 \end{prop}
 
 \begin{proof}
-For fixed $b$ only the term $i=j=3$ remains
-in~\eqref{eq:conditional}. By analyticity $K_{3j}/b$ converges
+First take the mesh limit at fixed $b$. In the risk coefficient
+from~\eqref{eq:conditional} only the term $i=j=3$ remains.
+By analyticity $K_{3j}/b$ converges
 uniformly for $j=1,2$ as $b\downarrow0$ to a kernel with value
 one at zero. The source paths are independent of $b$. Hence
 $G_{0,3}/b$ has convergent covariances and positive limiting
@@ -184,10 +199,11 @@ Divide both variances under the square root by $b^2$ and use
 dominated convergence, with $K_{33}(t)\to\exp(-t)$.
 This proves the iterated limit and gives $\chi_3\asymp\sqrt h/b$.
 
-For the uniform bound, write the third update of $X$ as the sum
-of an upstream input with multiplier $-b\eta$ and its own code
-with multiplier $-\eta$. Freeze the first two codes at block
-starts. The total expected absolute cost of this replacement in
+For the uniform bound we track the third coordinate of $X$ within
+each block. The first two coordinates enter with multiplier $-b\eta$,
+and the third code enters with multiplier $-\eta$. First freeze
+the two input codes at their block-start values.
+The total expected absolute cost of this replacement in
 the summed input is $O(bh)$ by the window argument of
 Lemma~\ref{lem:block}. The frozen residuals are bounded martingale
 differences, giving cumulative $L^2$ norm $O(b\sqrt h)$ including
@@ -197,8 +213,10 @@ by their deterministic values in the drift costs $O(b\sqrt h)$
 in $L^1$ over the whole interval by Lemma~\ref{lem:joint}.
 These estimates apply to every prefix of complete blocks.
 
-Until the first nonzero third code in a block, coordinate 3 can
-move by at most $C_*bh$. Given its starting value $x_3$, the
+The third code has no small multiplier $b$, so we bound the
+probability that it is ever nonzero in a block. Until the first
+such code, coordinate~3 can move by at most $C_*bh$.
+Given its starting value $x_3$, the
 probability of any nonzero third code is at most
 $C_*(|x_3|+bh)$. Indeed a code must then be nonzero somewhere
 in the interval $[x_3-C_*bh,x_3+C_*bh]$ with that same threshold.
@@ -207,7 +225,9 @@ Since the codes are bounded, $z_k=\E|X_{kR,3}|$ satisfies
 \[
  z_k\lesssim b\sqrt h+h\sum_{l<k}z_l .
 \]
-Iteration gives $z_N\lesssim b\sqrt h$. For $Y$, only the first
+Iteration gives $z_N\lesssim b\sqrt h$.
+
+For $Y$, only the first
 two residuals occur. Each block contributes an independent centred
 term of size $O(bh)$ to the terminal third coordinate, since
 the third row of $A_\eta^l M_b$ in columns 1 and 2 is $O(b)$
@@ -227,19 +247,18 @@ regime $b\asymp\sqrt h$ open.
 
 \subsection{Predicting synchronous error at a finite step}\label{sec:forecasts}
 
-For synchronous root mean square error (RMS) with fresh steps
-we can avoid the terminal kink calculation altogether.
-Equation~\eqref{eq:bracket} adds the variances of the differences
-under shared thresholds. To approximate it, we retain the
-discrete propagation weights and estimate the scalar expectations
-from covariances. Let $V_k$ be the exact covariance of $Y_k$.
+For synchronous RMS error with fresh draws,~\eqref{eq:bracket} reduces the problem to estimating
+$\E v_j(X_k-m_k)$. We keep the discrete propagation weights and
+approximate these scalar expectations using covariances.
+Let $V_k$ be the exact covariance of $Y_k$.
 For $A=A_h$ it satisfies
 \begin{equation}\label{eq:covupdate}
  V_0=0,\qquad V_{k+1}=A V_k A^\top+
                h^2 M\diag_j(v_j(m_k))M .
 \end{equation}
-The \emph{discrete $Y$} prediction substitutes
-$\E v_j(Z_k)$ in~\eqref{eq:bracket}, $Z_k\sim N(0,V_k)$.
+For the \emph{discrete $Y$} forecast we replace $X_k-m_k$
+in~\eqref{eq:bracket} by $Z_k\sim N(0,V_k)$, giving the input
+$\E v_j(Z_k)$.
 An alternative \emph{closure} uses
 $\E v_j(m_k+Z_k)$ in~\eqref{eq:covupdate} at every step and
 uses the resulting covariance in the same substitution.
@@ -248,11 +267,12 @@ quadratic. Both predictions keep the negative square and possible
 cell crossings in~\eqref{eq:twopoint}. Neither recursion requires
 a simulated training path.
 
-\subsection{What can be guaranteed before simulation?}
+\subsection{Deterministic bounds for the covariance forecast}
 
-The discrete $Y$ prediction admits deterministic bounds at any
-mesh. The key is to keep separate the cost of replacing $X_k$ by
-$Y_k$ and the cost of making $Y_k$ Gaussian.
+There are two errors to bound at each step. Replacing $X_k$
+by $Y_k$ costs the synchronous error accumulated so far.
+Replacing $Y_k-m_k$ by a Gaussian costs a normal approximation
+error for a sum of independent variables.
 Define
 \[
  \begin{aligned}
@@ -270,7 +290,7 @@ Let $U_0^-=U_0^+=0$ and compute
 \end{equation}
 where brackets denote clipping to the indicated interval.
 
-\begin{prop}\label{prop:enclosure}
+\begin{prop}[Bounds on the mean square error]\label{prop:enclosure}
 For fresh steps the true mean square error and the squared
 discrete $Y$ forecast both lie in
 $[\operatorname{tr}U_N^-,\operatorname{tr}U_N^+]$.
@@ -290,16 +310,20 @@ bounds the distance by twice the variance-weighted average
 of the distances of the standardised summands from their
 zero-biased laws. For a centred two-point variable $B$ this law
 is uniform between its values, by integrating the derivative in
-$\E[B f(B)]=\E[B^2]\E[f'(B^*)]$. The quantile coupling at mass
-$p$ on the upper point costs a fraction
+$\E[B f(B)]=\E[B^2]\E[f'(B^*)]$.
+If the upper point has probability $p$, the quantile coupling
+costs a fraction
 $[p^2+{(1-p)}^2]/2$ of the support length. Restoring the scale
 proves the bound.
 
 The covariance $U_k$ of $X_k-Y_k$ starts at zero and follows
 $\mathcal T$ with input $\E v_j(X_k-m_k)$ by~\eqref{eq:innov}.
-When $U_k\preceq U_k^+$, the difference of this input from
-$\nu_{kj}$ is bounded by $r_{kj}$ by the shared coupling,
-Cauchy\textendash{}Schwarz and the Lipschitz bound on $v_j$.
+Suppose $U_k\preceq U_k^+$. Under shared draws the mean absolute
+difference in coordinate $j$ is at most
+$\sqrt{{(U_k^+)}_{jj}}$ by Cauchy\textendash{}Schwarz.
+Adding the $W_1$ bound above and using the Lipschitz constant
+$g_j$ bounds the discrepancy between the input and $\nu_{kj}$
+by $r_{kj}$.
 Induction in the positive semidefinite order proves the enclosure
 for $U_k$ and also for the recursion with input $\nu_{kj}$.
 The latter has terminal trace equal to the squared forecast
@@ -320,11 +344,12 @@ The forecast is $7.696$ in the same units, within five per cent
 throughout that interval. At $N=32$ the lower bound is zero.
 These are numerical evaluations of the bounds.
 
-\subsection{Keeping one entire block in a loss forecast}
+\subsection{A local approximation for the loss}
 
-For loss, the effect of a jump depends on where it leaves the
-endpoint relative to the grid. We therefore retain the whole
-random update in one block at a time. For any of the three
+For the loss it matters where a jump leaves the endpoint relative
+to the grid. We retain the entire random update in one block
+at a time and approximate the state before it and the noise
+after it. For any of the three
 schemes, number the blocks by $k=0,\ldots,n-1$. Write $m_k^*$ for the block-start
 reference, $D$ for the drift matrix over a block and $T_k^X,T_k^Y$
 for the two random block maps. For example, in the reused scheme
@@ -346,9 +371,10 @@ identity
  \bar L(z_k+H_k\delta_k^X(x_k))-
  \bar L(z_k+H_k\delta_k^Y)\big].
 \end{equation}
-Indeed, telescope the expectations of chains taking first $k$
-blocks from $X$ and the rest from $Y$. Only the next block changes,
-and subsequent exogenous updates propagate its change linearly.
+To see this, compare two chains that switch from $X$ to $Y$
+after $k$ and $k+1$ blocks, respectively. They agree up to $x_k$.
+Only the map in block $k$ changes, and the subsequent $Y$ updates
+propagate its effect linearly. Summing over $k$ telescopes.
 
 The \emph{local} forecast replaces $x_k$ by a Gaussian with the
 mean and covariance of the corresponding $Y$ block start.
@@ -362,7 +388,7 @@ For both calculations we obtain the covariances of $Y$ exactly.
 Within a block the covariance of residuals in one coordinate at
 deterministic phases $p,p'$ is $g_j^2(\min(p,p')-pp')$ by
 intersection of threshold intervals. Different blocks are independent.
-The identity~\eqref{eq:local} is exact. We have no general
-error bound for the Gaussian replacements. The next tests ask
-whether retaining the dependence on the starting point improves
-prediction of the signed loss difference.
+Although~\eqref{eq:local} is exact, we have no general bound on
+the error of the Gaussian replacements. Comparing the two forecasts
+tests the value of retaining the dependence between the block
+update and its starting point in $z_k$.

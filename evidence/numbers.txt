@@ -6,6 +6,7 @@ Development and duration checks
 Airfoil fixed vs refreshed, native/export sign reversals 4
 Yacht P errors above .001 even at lower limit 2
 Diabetes finest RMS biases 0.597% 0.137%
+Figure 2(a), N=65536, c=0 to 1. Gap decrease and ratios 57.67% 1.68674 13.63112
 large lower endpoint above 120% of prediction 24
 block lower endpoint above 120% of prediction 24
 gamma lower endpoint above 120% of prediction 24

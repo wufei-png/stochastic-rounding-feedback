@@ -1,6 +1,6 @@
-\section{The approximation and the observations}\label{sec:model}
+\section{The recursions and the error criteria}\label{sec:model}
 
-\subsection{Reading the state on a grid}
+\subsection{Rounding the input to the gradient}
 
 Fix a real symmetric positive definite $d\times d$ matrix $M$ and
 $x_0,a\in\mathbb R^d$. We store the state exactly and evaluate
@@ -28,22 +28,20 @@ For $bR\le k<(b+1)R$, we have
  Y_{k+1}&=a+A_\eta(Y_k-a)-\eta M e(m_k,U_b).
  \end{aligned}
 \end{equation}
-The quadratic objective lets us isolate the choice of where to
-evaluate $e$. Its gradient is affine, so
+The affine gradient admits the decomposition
 \[
  M(Q(x,U)-a)=M(x-a)+M e(x,U).
 \]
-At any point fixed before the draw, averaging the rounded
-gradient therefore gives the exact gradient. Both recursions
-retain the same affine drift, and $Y$ changes only the argument
-of the residual. For a nonlinear gradient $F$, even a fresh draw
-can give $\E F(Q(x,U))\ne F(x)$.
+Both recursions thus use their own state in the affine drift.
+Only the input to $e$ changes. For an input fixed before the draw,
+the rounded gradient has the correct mean. For a nonlinear
+gradient $F$, even a fresh draw can give $\E F(Q(x,U))\ne F(x)$.
 
-Within a block, $X_k$ may already depend on $U_b$, so centring at
-a fixed input no longer justifies conditional centring at $X_k$.
-The inputs $m_k$ in $Y$ are deterministic. Their residuals remain
-centred, though they share a draw within the block and their laws
-may change from step to step.
+Within a block the first update can make $X_k$ depend on $U_b$.
+Centring at a fixed input then no longer implies conditional
+centring at $X_k$. The residuals in $Y$ remain centred because
+their inputs $m_k$ are deterministic. They share a draw within
+each block, and their laws can vary from step to step.
 
 Bounded residuals and the linear dynamics keep all states bounded
 on finite time intervals. Only finitely many rounded values can
@@ -67,7 +65,7 @@ depend on the fixed model, $p$ and the time horizon, uniformly
 in $R$. Write $\lesssim$ for a bound up to such a constant and
 $\asymp$ for bounds in both directions.
 
-\subsection{Three ways to assess the error}
+\subsection{Terminal errors and the cost of reuse}
 
 The synchronous error $\|X_T-Y_T\|_p$ uses the shared draws
 in~\eqref{eq:chains}. For any fixed linear map $L$ into a
@@ -75,10 +73,10 @@ finite-dimensional Euclidean space, $W_p(LX_T,LY_T)$ is the
 infimum of the $L^p$ distance over all couplings of the observed
 terminal laws.
 
-The introduction compares two readings of the terminal state.
-For the rest of the paper, risk refers to the second. We round once more
-with an independent draw $U'$. Let $r\in\mathbb R^d$ and let $C$
-be a symmetric $d\times d$ matrix. Define
+We use \emph{risk} for expected loss after one further rounding
+with an independent draw $U'$. This is the second evaluation in
+the introduction. For $r\in\mathbb R^d$ and a symmetric $d\times d$
+matrix $C$, define
 \begin{align}
  L_{\rm ev}(x)&=L_{\rm ev}(a)+r^\top(x-a)
                       +\tfrac12{(x-a)}^\top C(x-a),\notag\\
@@ -87,7 +85,7 @@ be a symmetric $d\times d$ matrix. Define
        \label{eq:loss}
 \end{align}
 The last equality follows from centring and coordinate independence.
-Evaluating the stored state gives $L_{\rm ev}$ alone.
+The loss on the stored state is $L_{\rm ev}$ itself.
 The training objective corresponds to $C=M$, $r=0$. Write $J_i=C_{ii}g_i$.
 At a grid point $b_i$ the slope of the averaged loss in coordinate
 $i$ jumps by $J_i$. Indeed, for
@@ -105,8 +103,10 @@ We use superscripts $(R,\eta)$ to distinguish schemes. For $D=X,Y$ let
  \mathcal R_D(R',s)=\E\bar L\big(D^{R',s}_{\tau_h/s}\big),
  \qquad (R',s)\in\{(R,\eta),(1,\eta),(1,h)\}.
 \]
-The terminal indices are $T$, $T$ and $N$. The last two schemes
-use fresh draws. Put
+The three choices give, in order, $T$ updates in blocks, $T$ fresh
+microsteps and $N$ fresh steps of length $h$. The last scheme
+shares the time between draws with the first and uses its own
+Euler reference. Put
 \begin{equation}\label{eq:contrasts}
  \begin{aligned}
  \Xi_{R,\eta}&=\mathcal R_X(R,\eta)-\mathcal R_Y(R,\eta),\\
@@ -114,10 +114,11 @@ use fresh draws. Put
  \Gamma&=\Delta_X-\Delta_Y=\Xi_{R,\eta}-\Xi_{1,\eta}.
  \end{aligned}
 \end{equation}
-Thus $\Xi$ compares recursions under one scheme, $\Delta_D$
-measures the effect of reuse at fixed step size, and $\Gamma$
-is the part of that effect missed by the approximation. Define
-$\Xi_{1,h}$ analogously. For $R=1$, $\Gamma$ vanishes identically
+Thus $\Xi$ measures the effect of feedback within one scheme,
+$\Delta_D$ is the cost of reuse at fixed microstep in recursion
+$D$, and $\Gamma$ is the error in using $\Delta_Y$ to predict
+$\Delta_X$. We define $\Xi_{1,h}$ analogously.
+For $R=1$, $\Gamma$ vanishes identically
 even if $\Xi_{1,\eta}$ is nonzero.
 
 \subsection{An exact comparison in four updates}\label{sec:short}
@@ -138,11 +139,11 @@ $\varepsilon=0$, set $\tau=1/4$, $R=2$, $\eta=1/(8N)$.
 For $N=2$ we recover the four updates of the introduction.
 
 \begin{table}[ht]
-\caption{Expected loss changes after independent rounding.
-The baseline for $\Delta_X,\Delta_Y$ and $\Gamma$ is $2N$ fresh
-updates of size $\eta$. The final column uses $N$ fresh steps
-of size $2\eta$ as its baseline. Values are rounded to seven
-decimal places.}\label{tab:exact}
+\caption{Exact enumeration with $R=2$ and independent final
+rounding. The baseline for $\Delta_X,\Delta_Y$ and $\Gamma$
+is $2N$ fresh steps of size $\eta$. For the last column it is
+$N$ fresh steps of size $2\eta$. We round each entry separately
+to seven decimal places.}\label{tab:exact}
 \centering\small
 \setlength{\tabcolsep}{9pt}
 \begin{tabular}{@{}ccccc@{}}
@@ -156,13 +157,14 @@ $N$ & $\Delta_X$ & $\Delta_Y$ & $\Gamma$ &
 \end{tabular}
 \end{table}
 
-To enumerate the paths, for code $q\in\mathbb Z^4$ at $x$ take
-the box of draws in
-${(0,1)}^4$ satisfying
+For $X$, each rounded value (or \emph{code}) $q\in\mathbb Z^4$
+at $x$ corresponds to the box of draws in ${(0,1)}^4$ given by
 $x_j-q_j\le U_j<x_j-q_j+1$ for every $j$.
-Move to $x'=x-\eta M(q-a)$ and intersect that box with the
-box for each possible next code $q'$ at $x'$. Send mass equal to
-the current mass times the intersection volume to
+At $x'=x-\eta M(q-a)$, intersect this box with the box for each
+possible next code $q'$. Since both steps use the same draw, the
+volume of the intersection is the probability of the code pair
+given $x$. Multiply the mass at $x$ by this probability and
+assign the result to
 $x'-\eta M(q'-a)$. For $Y$ the reference stays at $a$,
 so both residuals use the same code. With fresh draws take
 one box per update.
@@ -176,9 +178,9 @@ to this contrast. The resulting difference is exactly
  \Gamma=-296192754240685811/295147905179352825856 .
 \]
 
-Table~\ref{tab:exact} also separates two ways of comparing
-training schemes. The last column holds the time between draws
-fixed. At $N=2$ its entry is positive. To recover $\Gamma$ one
+Changing the comparison scheme also changes the sign. The last
+column of Table~\ref{tab:exact} holds the time between draws
+fixed and is positive at $N=2$. To recover $\Gamma$ one
 must add the effect of changing the fresh step from $\eta$ to
 $2\eta$, namely $\Xi_{1,2\eta}-\Xi_{1,\eta}=-0.001215$ to six
 decimal places.

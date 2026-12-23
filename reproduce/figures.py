@@ -1,4 +1,4 @@
-"""Compare the original research plots and the three v1.1.0 paper figures."""
+"""Compare the original research plots and the three figures in the author manuscript."""
 import argparse
 import os
 from pathlib import Path

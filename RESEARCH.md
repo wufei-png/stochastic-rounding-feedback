@@ -1,6 +1,6 @@
 # What can an observation tell us about rounding feedback?
 
-[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [45-page author manuscript](paper/v7/Rounding-Visibility-v7.pdf) · [Figures and tables by page](evidence/index.md#figures-and-tables)
+[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [48-page author manuscript](paper/v7/Rounding-Visibility-v7.pdf) · [Figures and tables by page](evidence/index.md#figures-and-tables)
 
 A model of rounding noise can get the scale of a parameter discrepancy right and still send us to the wrong side of a loss budget. To see why, begin with two ways of reading the **same** trained models. Then change the noise model, and keep track of which observation each approximation is supposed to predict.
 
@@ -108,7 +108,7 @@ The [fixed-model theorem](paper/v7/manuscript/sections/fixed.tex) gives this sam
 
 **A way to see the distinction.** At the minimizer $(1/2,0,\ldots)$ with unit grids, use the nested submatrices of [the four-dimensional example](paper/v7/manuscript/sections/model.tex) at zero direct link. The minimum dimensions for a nonzero coefficient in synchronous error, joint transport and independently rounded training risk are 1, 3 and 4. In one dimension both terminal codes yield loss $1/8$ on the indicated meshes. In three dimensions $Y_2=Y_3$ identically. Thus any joint coupling costs at least the RMS of $(X_2-X_3)/\sqrt2$. In four dimensions $Y_4=0$ and a new term $|X_4|/2$ survives.
 
-[Figure 1 on p. 15](paper/v7/manuscript/figures/geometry.pdf) compares the three observations across five meshes and illustrates two missing directions. The original research plot below adds the marginal comparisons.
+[Figure 1 on p. 16](paper/v7/manuscript/figures/geometry.pdf) compares the three observations across five meshes and illustrates two missing directions. The original research plot below adds the marginal comparisons.
 
 ![Original research plot of joint and marginal observations](figures/geometry.png)
 
@@ -132,7 +132,7 @@ with $R\ge2$ eventually for the second equivalence. At cancellation the second a
 
 The continuous constant $K_{\rm out}=f_\Lambda(0)\mathbb E[\operatorname{Var}(H\mid W_0)\mid\Lambda=0]$ was about 0.00141910. Dropping the conditioning gives 0.00214630, 51% too high. The continuous absolute-value constant is $2\Theta(0)$ in [Gordy and Juneja's notation](paper/v7/manuscript/sections/family.tex), with the risk factor one half. This attribution concerns the continuous nested calculation. The discrete terminal laws have atoms.
 
-All **24** admissible cells, up to $N=65,536$ and $c=4$, exceeded 120% of the respective predictions for $\xi_L,\xi_B$ and $\Gamma$ even at the lower pointwise 95% interval endpoints. The continuous [tail calculation](frozen/curve.csv) extends to 64. These discrete meshes never reached that regime. An asymptotic equivalent gave poor finite-step advice. [Full failures](results/family.csv) · [Figure 2, p. 29](paper/v7/manuscript/figures/weak-link.pdf) · [Original transition plot](figures/transition.png)
+All **24** admissible cells, up to $N=65,536$ and $c=4$, exceeded 120% of the respective predictions for $\xi_L,\xi_B$ and $\Gamma$ even at the lower pointwise 95% interval endpoints. The continuous [tail calculation](frozen/curve.csv) extends to 64. These discrete meshes never reached that regime. An asymptotic equivalent gave poor finite-step advice. [Full failures](results/family.csv) · [Figure 2, p. 31](paper/v7/manuscript/figures/weak-link.pdf) · [Original transition plot](figures/transition.png)
 
 ## Where the missing loss went
 
@@ -215,7 +215,7 @@ On 18 regression configurations from Power Plant, Real Estate and red Wine Quali
 | Moment | 83.1 | 23 | 27 |
 | Hybrid | 102.0 | 22 | 26 |
 
-The hybrid failed its primary requirement to beat **both** independent and local by at least 10% with positive improvement lower bounds. Saving versus local was −24.2 [−82.0, 14.4] millionths. On Energy cell 22 the hybrid predicted −210 against +496 [370, 623]. The motivating shape cancellation failed. Nine configurations required clipping covariance eigenvalues below $-10^{-12}$. Local's gain over independent was 134.1 [113.9, 143.8], but its lower bound became −35.4 under the integration sensitivity check. [Comparisons](validation/v2/results/summary.csv) · [Figure 3, p. 37](paper/v7/manuscript/figures/validation.pdf) · [v1.0.0 Figure 1](evidence/validation-v1.0.0.pdf)
+The hybrid failed its primary requirement to beat **both** independent and local by at least 10% with positive improvement lower bounds. Saving versus local was −24.2 [−82.0, 14.4] millionths. On Energy cell 22 the hybrid predicted −210 against +496 [370, 623]. The motivating shape cancellation failed. Nine configurations required clipping covariance eigenvalues below $-10^{-12}$. Local's gain over independent was 134.1 [113.9, 143.8], but its lower bound became −35.4 under the integration sensitivity check. [Comparisons](validation/v2/results/summary.csv) · [Figure 3, p. 39](paper/v7/manuscript/figures/validation.pdf) · [v1.0.0 Figure 1](evidence/validation-v1.0.0.pdf)
 
 The smaller tolerance left four cases unresolved. Perturbing the local forecasts by three integration standard errors could change five decisions including two resolved cases. Only six of 27 local intervals fell entirely within ±20% of forecast magnitude, one missed and 20 overlapped a boundary. Classification and magnitude answer different questions.
 
@@ -230,7 +230,7 @@ The holdouts test forecasts on **new fixed objectives**, with training loss eval
 .venv/bin/python examples/budget.py
 ~~~
 
-**Post hoc illustration, §12, p. 39.** On red wine, $g=0.5,N=128,R=2$, discrete Y predicted fresh RMS 0.022565 against 0.022627 observed, an error of −0.27%. Suppose reuse costs at most 0.001 extra loss to be acceptable. At the same $\eta=1/128$, [the paired changes](validation/results/outcomes.csv) yield
+**Post hoc illustration, §12, p. 41.** On red wine, $g=0.5,N=128,R=2$, discrete Y predicted fresh RMS 0.022565 against 0.022627 observed, an error of −0.27%. Suppose reuse costs at most 0.001 extra loss to be acceptable. At the same $\eta=1/128$, [the paired changes](validation/results/outcomes.csv) yield
 
 | Model used to decide | Extra loss | 95% simultaneous interval | Decision |
 |---|---:|---:|---|

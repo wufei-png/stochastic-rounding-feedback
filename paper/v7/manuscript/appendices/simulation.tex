@@ -1,16 +1,19 @@
 \section{Numerical methods}\label{app:simulation}
 
-\subsection{Paired observations}
+\subsection{Controls for paired loss differences}
 
-Consider $n$ fresh steps of size $t$, $A=A_t$, $W_k=A^{n-1-k}M$
-and $P_k=A^{n-k}$. For the experiments of
+For the control at step $k$ we smooth the terminal slope using
+the variance still to come under $Y$. Consider $n$ fresh steps
+of size $t$ and write $A=A_t$, $W_k=A^{n-1-k}M$ and $P_k=A^{n-k}$.
+For the experiments of
 Section~\ref{sec:validation} let $b_j$ be a nearest grid point
 to $m_{n,j}$, with ties rounded away from zero, and put
 \[
  u_{kj}=t^2\sum_{l=k}^{n-1}\sum_i {(W_l)}_{ji}^2v_i(m_l).
 \]
-This is the remaining noise variance of $Y$ including draw $k$.
-It depends only on the reference and the step size.
+Thus $u_{kj}$ includes the contribution of draw $k$ to the
+variance of the terminal coordinate $j$. We can compute it
+before simulation.
 
 For $D=X,Y$ we used the predictable slopes
 \[
@@ -26,32 +29,37 @@ With $z_k^X=X_k$ and $z_k^Y=m_k$ the control for chain $D$ was
 \[
  -t\sum_{k<n}{(s_k^D)}^\top W_k e(z_k^D,U_k).
 \]
-Subtracting it from the loss preserves the expectation by conditional
-centring. For the earlier time-one study in
+Since $s_k^D$ is known before draw $k$, conditional centring
+makes each summand mean zero. Subtracting the control thus
+preserves the expected loss. For the earlier time-one study in
 Section~\ref{sec:finite} only the smoothed signs of the last three
 coordinates entered the control, with the corresponding loss weights.
-We used the mean of squared synchronous errors to estimate the
-left side of~\eqref{eq:bracket}. For each configuration in
-Section~\ref{sec:validation} the interval for its difference from
-the sample mean of the predictable sum contained zero.
+
+As a check on the simulation we estimated both sides
+of~\eqref{eq:bracket} from the same paths. We averaged squared
+synchronous errors on the left and predictable variance sums
+on the right. In every configuration of Section~\ref{sec:validation}
+the interval for the paired difference contained zero.
 
 \subsection{Numerical integration}
 
 For the continuous RMS coefficient we integrated the covariance
 equations by an adaptive Runge\textendash{}Kutta method and checked them
 by spectral integration. For $\mathcal B,\mathcal D$ we enumerated
-the codes of the sources. We located cell changes from a scan of
-2048 equal time panels and split the quadrature there. On each
+the codes of the sources.
+We scanned 2048 equal time panels for cell crossings and split
+the quadrature at the crossings we found. On each
 piece we mapped $[0,\pi/2]$ to the unit interval by $u\mapsto\sin^2 u$
 and used 64-point Gauss\textendash{}Legendre quadrature. Changing to 32 points
 altered the coefficients by less than $5\times10^{-12}$ on these
-examples. Agreement of two quadratures cannot exclude a missed
-crossing.
+examples. Both quadratures use the same crossings, so their agreement
+cannot rule out a missed crossing.
 
-For~\eqref{eq:local} we integrated out the Gaussian suffix. In the
-independent calculation we also integrated out the separate prefix
-in $z_k$. The off-diagonal covariance cancels from the loss
-difference. The diagonal terms are continuous piecewise linear,
+For~\eqref{eq:local} we integrated out the Gaussian suffix.
+In the independent calculation we also integrated out the
+separate Gaussian prefix in $z_k$. The off-diagonal covariance
+of the integrated background cancels from the loss difference.
+The diagonal terms are continuous piecewise linear,
 so a slope change at distance $d$ in the direction of a displacement
 $w$ uses the integral
 \[
@@ -72,23 +80,26 @@ threshold pairs per block, with $n$ the number of blocks in that
 scheme. The local and independent-background calculations shared
 pairs within a scheme and used independent streams across schemes.
 For each method we formed contrasts by subtracting scheme
-estimates with the same group index. We divided the sample
-standard deviation of the 16 group differences by four to obtain
-the standard error. For a single scheme we applied the same rule
-to its 16 group estimates. For the hybrid forecast~\eqref{eq:hybrid}
+estimates with the same group index.
+We estimated the standard error by dividing the sample standard
+deviation of the 16 group differences by four. For one scheme
+we used its 16 group estimates in the same calculation.
+For the hybrid forecast~\eqref{eq:hybrid}
 we added the estimated variances of the three independent components
 $G_B-G_L$, $\widehat\xi_L$ and $\widehat\xi_F$ and took the
 square root.
-The sensitivity calculation lets each saved forecast vary by
-three such standard errors in either direction. It measures
-numerical variability and gives no bound on approximation bias.
+We let each saved forecast vary by up to three such standard
+errors in either direction. This checks sensitivity to numerical
+integration error and gives no bound on approximation bias.
 
 \subsection{Moment forecast}
 
-We integrated the final loss against normals with the propagated
-means and covariances. For $Y$ we used the exact moments and for
-fresh $X$ the covariance closure in Section~\ref{sec:forecasts}.
-In a reused block take $x=\mu+Z$, $Z\sim N(0,V)$, and put
+The moment forecast integrates the final loss against a Gaussian
+law for each endpoint. We used exact moments for $Y$ and the
+covariance closure in Section~\ref{sec:forecasts} for $X$ with
+fresh draws. For $X$ with reuse we separated the first rounding
+residual from the rest of the random block increment.
+Take $x=\mu+Z$, $Z\sim N(0,V)$, and put
 $e_0=-hM e(x,U)$, $\delta=\delta_k^X(x)-e_0$ and $w=DZ+e_0$.
 By conditional centring of $e_0$ the output moments for this input
 are
@@ -100,18 +111,19 @@ are
      -(\E\delta){(\E\delta)}^\top .
  \end{aligned}
 \]
-The second moment of $e_0$ uses only marginal normal integrals.
+Only marginal normal integrals enter the second moment of $e_0$.
 We estimated the terms involving $\delta$ with 1024 new pairs
 per block in each of 16 independent recursions and projected
 the updated covariance onto the positive semidefinite cone.
-Nine of the 27 configurations required removal of an eigenvalue
-below $-10^{-12}$. Both projection and substitution of sample
+In nine of the 27 configurations the projection removed an
+eigenvalue below $-10^{-12}$. Both projection and substitution of sample
 means in the last term can introduce bias.
 
 \subsection{Random streams}
 
-We numbered configurations from zero in the order of systems
-in Section~\ref{sec:validation}, restarting at zero for Abalone.
+In each validation round we numbered configurations from zero
+in the order of systems in Section~\ref{sec:validation}. Thus
+numbering restarted at zero for Abalone.
 Within a controlled system we used the three increasing $N$ at
 $R=2$, then $R=4$. Within each regression objective we used
 lexicographic order of $(g,N,R)$, placing the extra $N=512$

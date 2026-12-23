@@ -1,13 +1,14 @@
-\section{Which errors survive?}\label{sec:fixed}
+\section{Error coefficients for a fixed system}\label{sec:fixed}
 
 \subsection{Noise sources and the propagation graph}
 
-In~\eqref{eq:matrix} at $\varepsilon=0$, the first coordinate
-drives the second and third equally. Their effects on the fourth
-cancel in $Y$. In $X$ the second and third coordinates are rounded
-separately, so their codes can differ. To describe this mechanism
-in general, we count the successive noise inputs needed to reach
-a coordinate.
+In~\eqref{eq:matrix} at $\varepsilon=0$, coordinate~1 drives
+coordinates 2 and 3 equally. Their effects on coordinate~4 cancel
+in $Y$. In $X$, separate thresholds for coordinates 2 and 3 can
+give different codes even when the two inputs agree. The resulting
+difference feeds into coordinate~4. To count how many successive
+noise inputs it takes to reach a coordinate, we first identify
+the directions in which a single error can propagate.
 
 Call $j$ a \emph{source} if $m_j(\cdot)$ is not identically equal to
 a grid point. A constant strictly between grid points is a source.
@@ -17,18 +18,20 @@ projection of $M$ at $\mu$, put
  \V_j=\operatorname{span}\{\Pi_\mu\mathbf e_j:\mu\in\operatorname{spec}M\},
  \qquad \V=\sum_{j\ {\rm source}}\V_j .
 \end{equation}
-The space $\V_j$ contains the response at all subsequent times
-to a noise input at $j$. To record which coordinates this input
-can reach, join $j$ to $i$ if $K_{ij}$ is not identically zero.
+A noise input at $j$ has response $K(t)\mathbf e_j$ after time
+$t$, up to sign and amplitude. These responses lie in $\V_j$.
+In the \emph{propagation graph} join $j$ to $i$ if $K_{ij}$
+is not identically zero.
 Equivalently, ${(M^l)}_{ij}\ne0$ for some $1\le l\le d$
 (Lemma~\ref{lem:span}). The graph is undirected and has a loop at
 each vertex. Let $d_i$ be the least \emph{positive} length of a path
 from any source to $i$, with $d_i=\infty$ if no such path exists.
-The loop gives each source depth one. A single edge accounts
-for all linear propagation between successive noise inputs,
-however many updates intervene. A non-source can also have
-depth one if it responds linearly to a source while its own
-deterministic value stays on the grid.
+We call $d_i$ the \emph{depth} of $i$.
+One edge accounts for all linear propagation between successive
+noise inputs, however many updates intervene. Every source has
+depth one by its loop. A non-source can also have depth one if
+it responds linearly to a source while its deterministic value
+stays on the grid.
 
 The processes $G_0$ and $G_1$ describe $X-m$ on the $\sqrt h$
 scale and $X-Y$ on the $h^{3/4}$ scale, respectively.
@@ -70,15 +73,16 @@ exactly when some $d_i=2$. For general $C$ the signed sum
 in~\eqref{eq:risk} determines the coefficient.
 \end{thm}
 
-The synchronous comparison retains the whole displacement.
-Optimising the coupling removes its component in $L\V$ at this
-scale. The order of the operations matters. We first observe
-through $L$ and then project onto ${(L\V)}^\perp$.
-For the loss, only individual coordinates held at grid points
-by $Y$ and excited at depth two can contribute. Thus a change
-in the joint law can escape every term in the loss formula.
-A zero coefficient gives a little-$o$ bound, even for terminal
-laws with disjoint supports (Section~\ref{sec:minima}).
+Under shared draws we see the full displacement $G_1(\tau)$.
+For transport we first apply $L$, then project onto
+${(L\V)}^\perp$ in the observation space. Optimising the coupling
+removes the component in $L\V$ at this scale. The loss depends
+on a more restrictive condition. A coordinate must stay at a
+grid point in $Y$ and be reached at depth two in $X$ for its
+kink to contribute. Thus a change in the joint law can escape
+every term in~\eqref{eq:risk}. A zero coefficient gives a
+little-$o$ bound even when the terminal laws have disjoint
+supports (Section~\ref{sec:minima}).
 
 \begin{cor}\label{cor:arms}
 In the setting of Theorem~\ref{thm:fixed},
@@ -108,12 +112,13 @@ Both $\Delta_X$ and $\Delta_Y$ are of order $\sqrt h$, and
 $\Gamma/\Delta_X\asymp h^{1/4}$.
 \end{prop}
 
-As we refine the mesh in the opening example, coordinates 2
-and 3 give the common $\sqrt h$ term. Coordinate 4 alone
-determines $c_1$. The relative error in predicting the total
-increase in loss tends to zero even though $c_1>0$.
-Sections~\ref{sec:process} and~\ref{sec:observations} prove
-Theorem~\ref{thm:fixed}. Sections~\ref{sec:minima} and~\ref{sec:mask}
+In the opening example, coordinates 2 and 3 account for the common
+$\sqrt h$ term in the cost of reuse. Coordinate 4 alone determines
+$c_1$. Although $c_1>0$, the relative error in using $Y$ to
+predict the total increase in loss tends to zero.
+
+The proof of Theorem~\ref{thm:fixed} starts with a joint limit
+under shared draws (Section~\ref{sec:process}). Section~\ref{sec:observations}
+uses it to identify an unavoidable transport cost and to average
+the displacement at a kink. Sections~\ref{sec:minima} and~\ref{sec:mask}
 prove the two parts of Proposition~\ref{prop:min}.
-In Section~\ref{sec:family} we perturb the four-dimensional
-example by adding a direct input to the coordinate of depth two.
