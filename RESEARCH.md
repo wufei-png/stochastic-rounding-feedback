@@ -1,6 +1,6 @@
 # What can an observation tell us about rounding feedback?
 
-[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [48-page author manuscript](paper/v7/Rounding-Visibility-v7.pdf) · [Figures and tables by page](evidence/index.md#figures-and-tables)
+[Start here](README.md) · [Evidence by claim](evidence/index.md) · [Runnable examples](examples/README.md) · [48-page author manuscript](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [Figures and tables by page](evidence/index.md#figures-and-tables)
 
 A model of rounding noise can get the scale of a parameter discrepancy right and still send us to the wrong side of a loss budget. To see why, begin with two ways of reading the **same** trained models. Then change the noise model, and keep track of which observation each approximation is supposed to predict.
 

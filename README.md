@@ -1,10 +1,10 @@
 # Which Errors Reveal State Feedback in Stochastic Rounding?
 
-[**Download the paper · 48 pages**](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/Rounding-Visibility-v7.pdf) · [Read on GitHub](paper/v7/Rounding-Visibility-v7.pdf) · [LaTeX](paper/README.md) · [Figures and tables](evidence/index.md#figures-and-tables) · [Reproduce](reproduce/README.md) · [Cite](CITATION.bib) · [中文](README.zh-CN.md)
+[**Download the paper · 48 pages**](https://raw.githubusercontent.com/wufei-png/stochastic-rounding-feedback/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [Read on GitHub](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [LaTeX](paper/README.md) · [Figures and tables](evidence/index.md#figures-and-tables) · [Reproduce](reproduce/README.md) · [Cite](CITATION.bib) · [中文](README.zh-CN.md)
 
 **wufei · Author manuscript · [v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) · 23 December 2026.** At release, the sixth manuscript was under review. The journal had yet to receive this revision. No acceptance or journal publication is implied. [Rights and data sources](evidence/data.md#scope-of-the-release)
 
-This revision sharpens the English and updates the abstract and pagination. The [45-page edition](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) shares the filename. The **48-page** PDF is 608,906 bytes and has SHA-256 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`.
+This revision sharpens the English and updates the abstract and pagination. The [45-page edition](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) shares the original release filename with v1.1.1. The **48-page** PDF is 608,906 bytes and has SHA-256 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`.
 
 ## Four updates, two answers
 

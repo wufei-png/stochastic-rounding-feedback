@@ -5,9 +5,9 @@ cd "$(dirname "$0")/.."
 if [[ $# -gt 1 || ${1:-v7} != v7 ]]; then echo 'usage: bash reproduce/papers [v7]' >&2; exit 2; fi
 mkdir -p runs/paper
 out=$(mktemp -d "$PWD/runs/paper/v7.XXXXXXXX")
-ref="$PWD/paper/v7/Rounding-Visibility-v7.pdf"
+ref="$PWD/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf"
 (cd paper/v7 && sha256sum --strict --quiet -c SHA256SUMS)
-# The preceding release used the same filename for its 45-page PDF.
+# Check the 48-page release independently of the reading copy filename.
 echo "b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7  $ref" | sha256sum --quiet -c -
 python3 reproduce/apt.py "$out"
 cd "$out/manuscript"

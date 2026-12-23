@@ -1,10 +1,10 @@
 # 哪些误差能揭示随机舍入中的状态反馈？
 
-[**下载 48 页英文作者稿**](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/Rounding-Visibility-v7.pdf) · [在线阅读](paper/v7/Rounding-Visibility-v7.pdf) · [稿源与排版](paper/README.md) · [图表和证据](evidence/index.md#figures-and-tables) · [复现指南](reproduce/README.md) · [English](README.md)
+[**下载 48 页英文作者稿**](https://raw.githubusercontent.com/wufei-png/stochastic-rounding-feedback/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [在线阅读](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [稿源与排版](paper/README.md) · [图表和证据](evidence/index.md#figures-and-tables) · [复现指南](reproduce/README.md) · [English](README.md)
 
 **wufei · 2026 年 12 月 23 日 · [v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1)**。本次发布的是作者稿。发布时第六稿仍在审，期刊尚未收到这份替换稿。未获接收或正式刊发。沿用[原有权利与数据说明](evidence/data.md#scope-of-the-release)，没有新增统一许可。
 
-本次精修英文并更新摘要和页码，沿用原实验和结论。[v1.1.0 的 45 页稿](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) 与本版 PDF 同名。请按 **48 页、608,906 字节** 和下方散列区分。
+本次精修英文并更新摘要和页码，沿用原实验和结论。[v1.1.0 的 45 页稿](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) 与 v1.1.1 冻结附件同名。请按 **48 页、608,906 字节** 和下方散列区分。
 
 ## 先看四步
 
@@ -49,6 +49,6 @@ bash reproduce/run papers
 - `bash reproduce/run figures` 同时核对原研究的八张 PNG 和旧版图 1。旧图 1 与新版图 3 共用第二轮数据，版式不同。第 47 页指向产生这些数据的 v1.0.0，原 42 页稿和历史结果仍保留在那里。
 - `bash reproduce/run check` 核对保存的证据，`bash reproduce/run full` 从数据入口重放四批计算。见[依赖与步骤](reproduce/README.md)和[核验范围](evidence/acceptance.md)。[本次收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json)记录定稿复验。四批数值实验沿用[前次重放收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json)，本次没有重跑模拟或增加样本。
 
-原件 `Rounding-Visibility-v7.pdf` 的 SHA-256 为 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`。
+原件 `Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf` 的 SHA-256 为 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`。
 
 引用请注明英文题名、作者稿和 v1.1.1。[BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [作者的 AI 使用说明](paper/v7/manuscript/sections/ai-note.tex)

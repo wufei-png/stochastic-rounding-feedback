@@ -8,7 +8,7 @@ To run an entry such as `initial`, use `bash reproduce/run initial` at the clone
 
 ## Figures and tables
 
-Page numbers refer to the [48-page author manuscript](../paper/v7/Rounding-Visibility-v7.pdf). The three figure links open the exact vector files used in LaTeX. Run `bash reproduce/run paper-figures` for the figures and `bash reproduce/run tables` for the [numerical table rows](numbers.txt). Neither command samples new paths.
+Page numbers refer to the [48-page author manuscript](../paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf). The three figure links open the exact vector files used in LaTeX. Run `bash reproduce/run paper-figures` for the figures and `bash reproduce/run tables` for the [numerical table rows](numbers.txt). Neither command samples new paths.
 
 | Item | What to compare | Inputs and calculation |
 |---|---|---|
