@@ -9,7 +9,9 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "a51ee47bc3df31e08857d58c22010829b45cd24a"
-KEY = "SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA"
+LAST_ORIGINAL = "be55d8bfe7905e030237aafea51472a62048b8d7"  # v1.1.1
+RELEASE_KEY = "SHA256:IqR8h4JxNGVHkyhI9fXVt9QIFNC9RKZt1i5IpyaGvpU"
+ORIGINAL_KEY = "SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA"
 EXPERIMENT_TAG = "9c8d0ec5d4d094ab28ffb12a12947c78e64a57dd"
 # Forecast, simulation code, sealed tables, location, run, number of jobs
 BATCHES = [
@@ -50,10 +52,13 @@ def history():
     git("diff", "--exit-code", "--quiet", BASE, "--", *originals)
     old = git("rev-list", "--count", BASE)
     assert old == "23"
+    git("merge-base", "--is-ancestor", LAST_ORIGINAL, "HEAD")
+    original_chain = set(git("rev-list", LAST_ORIGINAL).splitlines())
     commits = git("log", "--format=%H %G? %GF").splitlines()
     for row in commits:
         oid, *signature = row.split()
-        if signature != ["G", KEY]:
+        expected = ORIGINAL_KEY if oid in original_chain else RELEASE_KEY
+        if signature != ["G", expected]:
             raise SystemExit(f"Check signature on {oid}. Git with SSH support and ssh-keygen are required.")
     print(f"Checked {len(commits)} signatures including {old} through {BASE[:7]}.")
     print(f"All {len(originals)} pre-integration files other than README.md are unchanged.")

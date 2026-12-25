@@ -7,8 +7,8 @@ mkdir -p runs/paper
 out=$(mktemp -d "$PWD/runs/paper/v7.XXXXXXXX")
 ref="$PWD/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf"
 (cd paper/v7 && sha256sum --strict --quiet -c SHA256SUMS)
-# Check the 48-page corrected copy independently of the reading copy filename.
-echo "0c9175cd1b3817243cb5a2c9844fe67247a0a4cbe0fdd39fa39ac99c5b58b305  $ref" | sha256sum --quiet -c -
+# Check the 48-page v1.1.2 PDF independently of the reading copy filename.
+echo "faac6558b4e53caecb7843bf6ccdc56889651ec354f3aafd14c1dac089c35018  $ref" | sha256sum --quiet -c -
 python3 reproduce/apt.py "$out"
 cd "$out/manuscript"
 if ! latexmk -norc -pdf -no-shell-escape -interaction=nonstopmode -file-line-error \

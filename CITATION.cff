@@ -1,16 +1,17 @@
 cff-version: 1.2.0
 message: "Please cite the author manuscript and identify the release used for reproduction."
-title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
+title: 'Reproduction package for "Which Errors Reveal State Feedback in Stochastic Rounding?"'
 type: software
 authors:
   - family-names: "Wu"
     given-names: "Fei"
     orcid: "https://orcid.org/0009-0008-1508-7635"
-version: "1.1.1"
-doi: "10.5281/zenodo.25576119"
-date-released: 2026-12-23
+    affiliation: "Shanghai Jiao Tong University, China"
+version: "1.1.2"
+doi: "10.5281/zenodo.25635206"
+date-released: 2026-12-26
 repository-code: "https://github.com/wufei-png/stochastic-rounding-feedback"
-url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1"
+url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2"
 preferred-citation:
   type: unpublished
   title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
@@ -18,7 +19,8 @@ preferred-citation:
     - family-names: "Wu"
       given-names: "Fei"
       orcid: "https://orcid.org/0009-0008-1508-7635"
+      affiliation: "Shanghai Jiao Tong University, China"
   year: 2026
   version: "7 (48 pages)"
-  notes: "Author details corrected 25 December 2026. Reproduction package v1.1.1."
-  url: "https://github.com/wufei-png/stochastic-rounding-feedback/blob/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf"
+  notes: "Author manuscript, 26 December 2026. Reproduction package v1.1.2."
+  url: "https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.1.2/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf"

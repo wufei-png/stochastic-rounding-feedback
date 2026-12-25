@@ -1,10 +1,12 @@
 # How to check the reproduction
 
-[CPU runbook](../reproduce/README.md) · [Claims](index.md) · [Release and run receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1)
+[CPU runbook](../reproduce/README.md) · [Claims](index.md) · [Release and run receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2)
 
 ## What the receipts cover
 
-The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the 48-page author manuscript before the author correction. The [current checksums](../paper/v7/SHA256SUMS) cover the corrected paper. A clean v1.1.1 clone checks the [original PDF and 25 author files](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.1.1/paper/v7/SHA256SUMS), rebuilds the paper, redraws Figures 1–3 from the signed v1.0.0 tables and checks Tables 1–4. A second calculation reads the printed rows using the original exact enumeration and saved scores. The abstract compares fresh large-step gaps in Figure 2(a). The build checks the text and page images because PDF timestamps can vary.
+The [v1.1.2 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.2/reproduction.json) documents the updated affiliation and acknowledgements, the independent build and the numerical checks on saved evidence. The manuscript contains the same four tables and three figures. See [CPU settings](../reproduce/README.md#trust-failures-and-reruns) for the OpenBLAS setting used for the byte comparisons. This release reuses the four simulation batches.
+
+The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the 48-page author manuscript before the author correction. The [current checksums](../paper/v7/SHA256SUMS) cover v1.1.2. A clean v1.1.1 clone checks the [original PDF and 25 author files](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.1.1/paper/v7/SHA256SUMS), rebuilds the paper, redraws Figures 1–3 from the signed v1.0.0 tables and checks Tables 1–4. A second calculation reads the printed rows using the original exact enumeration and saved scores. The abstract compares fresh large-step gaps in Figure 2(a). The build checks the text and page images because PDF timestamps can vary.
 
 The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) records the 45-page edition and the replay of 117 jobs across four batches using the original v1.0.0 streams. This revision retains those inputs, forecasts and outcomes. The simulations were not rerun for v1.1.1.
 

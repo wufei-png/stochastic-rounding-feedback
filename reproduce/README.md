@@ -4,7 +4,7 @@
 
 ## Start in an empty directory
 
-For the corrected author information, use the main branch and run `bash reproduce/run papers`. The checkout below reproduces the frozen submission with its original byline.
+The v1.1.2 package contains the 48-page manuscript with updated affiliation and acknowledgements. Previous signed releases retain their own PDFs and checksums.
 
 Choose the shortest route that answers your question. Use a complete clone or the [release bundle](#replaying-offline) for the experiment history and figure redraw. Keep the original line endings on Linux.
 
@@ -17,9 +17,9 @@ Choose the shortest route that answers your question. Use a complete clone or th
 | Recompute all four batches and rebuild the paper | `bash reproduce/run full` | All of the above plus the public inputs |
 
 ~~~bash
-git clone --branch v1.1.1 https://github.com/wufei-png/stochastic-rounding-feedback.git
+git clone --branch v1.1.2 https://github.com/wufei-png/stochastic-rounding-feedback.git
 cd stochastic-rounding-feedback
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.2 v1.1.1 v1.1.0 v1.0.0
 git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
 git status --short
 git rev-parse HEAD
@@ -30,9 +30,9 @@ python3 examples/four_steps.py
 bash reproduce/run tables | cmp - evidence/numbers.txt
 ~~~
 
-Verify that `git rev-parse HEAD` matches `git rev-parse v1.1.1^{commit}`. Expect a clean status, v1.0.0 at `8ba615219d46842abb7672ee1b0ace22985fcb04` and `false` for the shallow check. The last two commands use only Python 3.10+ and standard utilities. They enumerate the exact short paths and check the four numerical tables and the abstract’s Figure 2(a) ratios from versioned inputs. See [the options and expected signs](../examples/README.md).
+Verify that `git rev-parse HEAD` matches `git rev-parse v1.1.2^{commit}`. Expect a clean status, v1.0.0 at `8ba615219d46842abb7672ee1b0ace22985fcb04` and `false` for the shallow check. The last two commands use only Python 3.10+ and standard utilities. They enumerate the exact short paths and check the four numerical tables and the abstract’s Figure 2(a) ratios from versioned inputs. See [the options and expected signs](../examples/README.md).
 
-The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the 48-page edition. The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) records the earlier 117-job replay. The signed inputs are unchanged. Run `full` to generate the streams again.
+The [v1.1.2 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.2/reproduction.json) covers the 48-page manuscript, the retained evidence and the figure redraw. The [v1.1.0 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) records the earlier 117-job replay. The signed inputs are unchanged. Run `full` to generate the streams again.
 
 ### Three paper figures
 
@@ -112,13 +112,13 @@ For the ten confirmation cells alone, use `make -f finite/Makefile confirm` and 
 
 ## Replaying offline
 
-After downloading and verifying the [release assets](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1), clone the bundle instead of the URL. Keep the Git bundle intact. The large arrays are regenerated locally.
+After downloading and verifying the [release assets](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2), clone the bundle instead of the URL. Keep the Git bundle intact. The large arrays are regenerated locally.
 
 ~~~bash
 sha256sum -c SHA256SUMS
-git clone --branch v1.1.1 stochastic-rounding-feedback-v1.1.1.bundle replay
+git clone --branch v1.1.2 stochastic-rounding-feedback-v1.1.2.bundle replay
 cd replay
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.2 v1.1.1 v1.1.0 v1.0.0
 git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
 ~~~
 
@@ -126,7 +126,7 @@ For a fully offline run also prepare the pinned interpreter, package cache, buil
 
 ## Trust, failures and reruns
 
-[record.py](record.py) uses the included [public key](allowed_signers) for this invocation only. It requires the complete signed chain, the original 23 commits through `a51ee47` and the unchanged original research files other than the entry README. A shallow clone needs `git fetch --unshallow --tags`. For a full clone missing v1.0.0 use `git fetch origin tag v1.0.0`. The verifier targets an unmodified release. Local commits with a different key fail that test. To inspect the provenance directly, use
+[record.py](record.py) uses the included [public keys](allowed_signers) for this invocation only. It requires the complete signed chain, the original 23 commits through `a51ee47` and the unchanged original research files other than the entry README. A shallow clone needs `git fetch --unshallow --tags`. For a full clone missing v1.0.0 use `git fetch origin tag v1.0.0`. The verifier targets an unmodified release. Local commits with a different key fail that test. To inspect the provenance directly, use
 
 ~~~bash
 git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" log --reverse --format='%H %G? %GF %s'
@@ -134,9 +134,11 @@ git show --stat ce9bf77
 git show c9f16dd:finite/results/receipt.json
 ~~~
 
-Match the ED25519 fingerprint `SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA` against an independently trusted copy if identity matters. A public key included in the clone supports consistency checks. The local Git order and receipts do not independently establish when the work happened.
+Commits through v1.1.1 (`be55d8b`) are pinned to ED25519 `SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA`. Subsequent commits use RSA `SHA256:IqR8h4JxNGVHkyhI9fXVt9QIFNC9RKZt1i5IpyaGvpU`. Check both fingerprints against an independently trusted source if identity matters. A public key included in the clone supports consistency checks. The local Git order and receipts do not independently establish when the work happened.
 
 Use one writer per checkout. The drivers write 20-second heartbeats to `runs/{formal,finite,validation,validation2}/latest.json`. Inspect the individual `attempt-*/` logs, failed stage and exit code. On interruption rerun the same mode. A completed job can be reused after its specification, binary and file hashes all match. Other jobs restart at their first stream. Do not pool partial runs, alter the locks or regenerate the seals. The original reduction step in `make all-results` writes its receipt under `runs/formal/`.
+
+For the v1.1.2 check on emulated Linux x86-64, OpenBLAS auto-detected Nehalem. The last digits in `validation/enclosure.csv` then differed from the reference (maximum absolute difference 1.39 × 10⁻¹⁷, no change to the classification column). On a compatible x86-64-v3 CPU, run `OPENBLAS_CORETYPE=Haswell bash reproduce/run check` to reproduce the byte comparison used for this release.
 
 Check errors at the earliest differing stage. The root numerical comparators allow small floating-point tolerances. The final replay check goes further and requires exact bytes for the research CSV and JSON pairs, endpoint digests and plots. Different compilers, architecture flags, libraries, fonts or renderers can affect that test. On an older x86-64 host, `ARCH=-march=x86-64 bash reproduce/run initial` allows a diagnostic build. Changing the instruction set can change a rounding decision. Preserve the mismatching files and compare distributions or entries before interpreting a difference.
 

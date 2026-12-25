@@ -1,10 +1,10 @@
 # 哪些误差能揭示随机舍入中的状态反馈？
 
-[**下载 48 页英文作者稿**](https://raw.githubusercontent.com/wufei-png/stochastic-rounding-feedback/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [在线阅读](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [稿源与排版](paper/README.md) · [图表和证据](evidence/index.md#figures-and-tables) · [复现指南](reproduce/README.md) · [English](README.md)
+[**下载 48 页英文作者稿**](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.2/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [在线阅读](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [稿源与排版](paper/README.md) · [图表和证据](evidence/index.md#figures-and-tables) · [复现指南](reproduce/README.md) · [English](README.md)
 
-**[Fei Wu](https://orcid.org/0009-0008-1508-7635) · 独立研究者，中国 · 第七版作者稿**。[复现包 v1.1.1](https://doi.org/10.5281/zenodo.25576119) · [权利与数据说明](evidence/data.md#scope-of-the-release)
+**[Fei Wu](https://orcid.org/0009-0008-1508-7635) · 上海交通大学，中国 · 第七版作者稿**。[复现包 v1.1.2](https://doi.org/10.5281/zenodo.25635206) · [权利与数据说明](evidence/data.md#scope-of-the-release)
 
-**2026 年 12 月 25 日更正作者信息。** 作者在离开上海交通大学后独立完成本研究。本页阅读版已更正姓名和单位，并以 ORCID 替换学校通讯地址。研究内容、AI 使用说明和页码不变。[v1.1.1 冻结版](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) 保留原样，供复核使用。[版本和校验值](paper/README.md#identify-the-version)。
+**2026 年 12 月 26 日发布 [v1.1.2](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2)。** 本版按实际科研支持更新署名，并在第 47 页感谢上海交通大学课题组的讨论和计算资源支持。12 月 25 日的署名说明已由本版取代。数学结论、实验、资助与利益冲突声明、AI 披露和页数均未改变。[版本与校验值](paper/README.md#identify-the-version)
 
 ## 先看四步
 
@@ -32,10 +32,10 @@
 ## 从空目录复核
 
 ```bash
-git clone --branch main https://github.com/wufei-png/stochastic-rounding-feedback.git
+git clone --branch v1.1.2 https://github.com/wufei-png/stochastic-rounding-feedback.git
 cd stochastic-rounding-feedback
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit v1.1.1^{commit}
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.2 v1.1.1 v1.1.0 v1.0.0
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
 (cd paper/v7 && sha256sum -c SHA256SUMS)
 python3 examples/four_steps.py
 bash reproduce/run tables | cmp - evidence/numbers.txt
@@ -44,11 +44,11 @@ bash reproduce/run paper-figures
 bash reproduce/run papers
 ```
 
-- 表格检查只需标准 Python 和常用命令行工具。三图重绘需要完整 Git 克隆，脚本从签名标签 [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) 读取原表。下载的源码压缩包不含 Git 对象，可另取 Release 中带三个签名标签的 Git 包。
+- 表格检查只需标准 Python 和常用命令行工具。三图重绘需要完整 Git 克隆，脚本从签名标签 [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) 读取原表。下载的源码压缩包不含 Git 对象，可另取 Release 中带四个签名标签的 Git 包。
 - 编译只用随附的三张矢量图。另需 TeX Live 和 Poppler。脚本单独从 APT 官方取得两件排版文件，也可指定 `APT_ZIP`。重建检查 48 页的文本及渲染。核对原件请使用下载文件的 SHA-256，编译时间会影响字节。
 - `bash reproduce/run figures` 同时核对原研究的八张 PNG 和旧版图 1。旧图 1 与新版图 3 共用第二轮数据，版式不同。第 47 页指向产生这些数据的 v1.0.0，原 42 页稿和历史结果仍保留在那里。
-- `bash reproduce/run check` 核对保存的证据，`bash reproduce/run full` 从数据入口重放四批计算。见[依赖与步骤](reproduce/README.md)和[核验范围](evidence/acceptance.md)。[v1.1.1 收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json)记录冻结稿复验。四批数值实验沿用[前次重放收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json)，本次没有重跑模拟或增加样本。
+- `bash reproduce/run check` 核对保存的证据，`bash reproduce/run full` 从数据入口重放四批计算。见[依赖与步骤](reproduce/README.md)和[核验范围](evidence/acceptance.md)。[v1.1.2 收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.2/reproduction.json)记录冻结稿复验。四批数值实验沿用[前次重放收据](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json)，本次没有重跑模拟或增加样本。
 
-更正后的 48 页阅读版（609,001 字节）`Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf` 的 SHA-256 为 `0c9175cd1b3817243cb5a2c9844fe67247a0a4cbe0fdd39fa39ac99c5b58b305`。
+v1.1.2 的 48 页作者稿（609,251 字节）`Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf` 的 SHA-256 为 `faac6558b4e53caecb7843bf6ccdc56889651ec354f3aafd14c1dac089c35018`。
 
-引用请注明 Fei Wu、英文题名和作者稿更正日期。复现软件请另引 v1.1.1。[BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [作者的 AI 使用说明](paper/v7/manuscript/sections/ai-note.tex)
+引用[论文](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.1.2/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf)请注明 Fei Wu、英文题名和第七稿 v1.1.2。[复现软件 v1.1.2](https://doi.org/10.5281/zenodo.25635206) 单独引用，该 DOI 仅标识软件归档。[BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [作者的 AI 使用说明](paper/v7/manuscript/sections/ai-note.tex)
