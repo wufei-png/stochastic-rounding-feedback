@@ -2,9 +2,11 @@
 
 [**Download the paper · 48 pages**](https://raw.githubusercontent.com/wufei-png/stochastic-rounding-feedback/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [Read on GitHub](paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [LaTeX](paper/README.md) · [Figures and tables](evidence/index.md#figures-and-tables) · [Reproduce](reproduce/README.md) · [Cite](CITATION.bib) · [中文](README.zh-CN.md)
 
-**wufei · Author manuscript · [v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) · 23 December 2026.** At release, the sixth manuscript was under review. The journal had yet to receive this revision. No acceptance or journal publication is implied. [Rights and data sources](evidence/data.md#scope-of-the-release)
+**[Fei Wu](https://orcid.org/0009-0008-1508-7635) · Independent Researcher, China · Author manuscript, version 7.** [Reproduction package v1.1.1](https://doi.org/10.5281/zenodo.25576119) · [Rights and data sources](evidence/data.md#scope-of-the-release)
 
-This revision sharpens the English and updates the abstract and pagination. The [45-page edition](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) shares the original release filename with v1.1.1. The **48-page** PDF is 608,906 bytes and has SHA-256 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`.
+**Author correction, 25 December 2026.** This work was conducted independently after the author left Shanghai Jiao Tong University. The reading copy corrects the name and affiliation and replaces the university mailing address with the author's ORCID. The research, AI disclosure and pagination are unchanged. The [original v1.1.1 release](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) is preserved for verification. [Version history and checksums](paper/README.md#identify-the-version).
+
+The corrected **48-page** PDF is 609,001 bytes and has SHA-256 `0c9175cd1b3817243cb5a2c9844fe67247a0a4cbe0fdd39fa39ac99c5b58b305`.
 
 ## Four updates, two answers
 
@@ -43,13 +45,13 @@ A vanishing coefficient leaves room for smaller errors. [Figure 3, p. 39](paper/
 
 ## Check the paper on CPU
 
-Use a full clone. The redraw reads the signed [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) experiment tables. That release retains the 42-page manuscript and the original plots. The inputs, predictions, scores and simulation results are unchanged. The [previous replay receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) covers the four simulation batches. The [current receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the revised paper and checks against the saved evidence.
+Use a full clone. The redraw reads the signed [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) experiment tables. That release retains the 42-page manuscript and the original plots. The inputs, predictions, scores and simulation results are unchanged. The [previous replay receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/reproduction.json) covers the four simulation batches. The [v1.1.1 receipt](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/reproduction.json) covers the frozen paper and checks against the saved evidence.
 
 ```bash
-git clone --branch v1.1.1 https://github.com/wufei-png/stochastic-rounding-feedback.git
+git clone --branch main https://github.com/wufei-png/stochastic-rounding-feedback.git
 cd stochastic-rounding-feedback
 git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.1.1 v1.1.0 v1.0.0
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit HEAD
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit v1.1.1^{commit}
 (cd paper/v7 && sha256sum -c SHA256SUMS)
 bash reproduce/run tables | cmp - evidence/numbers.txt
 uv sync --frozen --python 3.11.14
@@ -61,6 +63,6 @@ The table check uses standard Python 3.10+ and also tests the numbers in the abs
 
 ## Citation
 
-wufei (2026). *Which Errors Reveal State Feedback in Stochastic Rounding?* Author manuscript, version 7, 48 pages. [Release v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1). [BibTeX](CITATION.bib) · [CFF](CITATION.cff)
+Wu, Fei (2026). *Which Errors Reveal State Feedback in Stochastic Rounding?* Author manuscript, version 7, 48 pages, author details corrected 25 December 2026. [Software v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1). [BibTeX](CITATION.bib) · [CFF](CITATION.cff)
 
 See the [author's AI note](paper/v7/manuscript/sections/ai-note.tex). OpenAI Codex also assisted with the reading guides, software, release preparation and reproducibility checks.

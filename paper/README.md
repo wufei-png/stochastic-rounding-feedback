@@ -2,19 +2,20 @@
 
 [Download the 48-page PDF](https://raw.githubusercontent.com/wufei-png/stochastic-rounding-feedback/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [Read here](v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf) · [LaTeX](v7/manuscript/main.tex) · [Bibliography](v7/manuscript/references.bib) · [Figures](v7/manuscript/figures/README.md) · [Checksums](v7/SHA256SUMS)
 
-**wufei. *Which Errors Reveal State Feedback in Stochastic Rounding?* Author manuscript, version 7, 23 December 2026.** When v1.1.1 was released, the journal was reviewing the sixth manuscript and had yet to receive the 48-page revision. The typesetting and line numbers imply no editorial decision. See [data and rights](../evidence/data.md#scope-of-the-release) and the [AI note](v7/manuscript/sections/ai-note.tex).
+**Fei Wu (Independent Researcher, China). *Which Errors Reveal State Feedback in Stochastic Rounding?* Author manuscript, version 7, author details corrected 25 December 2026.** When v1.1.1 was released, the journal was reviewing the sixth manuscript and had yet to receive the 48-page revision. The typesetting and line numbers imply no editorial decision. See [data and rights](../evidence/data.md#scope-of-the-release) and the [AI note](v7/manuscript/sections/ai-note.tex).
 
 ## Identify the version
 
 | Release | Reading copy | How it relates to the experiments |
 |---|---|---|
-| [v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) | [48 pages](v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf), 608,906 bytes | Revised English, abstract and pagination. The three figures, four tables and scientific conclusions carry over. The abstract uses Figure 2(a) at 65,536 fresh steps. |
+| Current reading copy | [48 pages](v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf), 609,001 bytes | Corrected author name, affiliation and contact details. The work was done independently after leaving Shanghai Jiao Tong University. No scientific changes. |
+| [v1.1.1](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1) | [48 pages](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/Rounding-Visibility-v7.pdf), 608,906 bytes | Revised English, abstract and pagination. The three figures, four tables and scientific conclusions carry over. The abstract uses Figure 2(a) at 65,536 fresh steps. |
 | [v1.1.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.0) | [45 pages](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.0/Rounding-Visibility-v7.pdf), 595,791 bytes | The opening example follows the same paths through two final reads. The figures connect geometry, the finite-mesh shortfall and the second validation round. Section 12 returns to the cost of reuse. |
 | [v1.0.0](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.0.0) | [42 pages, earlier version 7](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/paper/v7/rounding-visibility-revision-7-minor.pdf) | The signed numerical record, including unsuccessful forecasts, is unchanged. Its [Figure 1](../evidence/validation-v1.0.0.pdf) uses the data now shown in Figure 3. |
 
-The v1.1.0 and v1.1.1 attachments retain their original shared filename. The **v1.1.1** reading copy `Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf` has SHA-256 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`. The Release attachment and the repository copy have identical bytes. [SHA256SUMS](v7/SHA256SUMS) covers that PDF and the 25 author files, including the three vector PDFs, the drawing script, instructions and empty directory markers. [ORIGINAL.sha256](v7/ORIGINAL.sha256) adds the hashes of the two APT files needed for a complete build.
+The v1.1.0 and v1.1.1 attachments retain their original shared filename. The **frozen v1.1.1** file `Rounding-Visibility-v7.pdf` has SHA-256 `b2f139f68603a36dff0dc145ae6c769a289ae85c7a2a54cd4b31a99919aaa6e7`. The **corrected reading copy** `Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf` on main has SHA-256 `0c9175cd1b3817243cb5a2c9844fe67247a0a4cbe0fdd39fa39ac99c5b58b305`. [SHA256SUMS](v7/SHA256SUMS) covers that PDF and the 25 author files, including the three vector PDFs, the drawing script, instructions and empty directory markers. [ORIGINAL.sha256](v7/ORIGINAL.sha256) adds the hashes of the two APT files needed for a complete build.
 
-For a standalone build download [paper-source-v7.tar.gz](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/paper-source-v7.tar.gz). Extract it, enter `paper-source-v7/` and run the commands below. For the experimental record and redraw use the full Git history.
+For the corrected copy, build from main. To rebuild the original frozen edition, download [paper-source-v7.tar.gz](https://github.com/wufei-png/stochastic-rounding-feedback/releases/download/v1.1.1/paper-source-v7.tar.gz). Extract it, enter `paper-source-v7/` and run the commands below. For the experimental record and redraw use the full Git history.
 
 ## Build and check the paper alone
 
@@ -41,7 +42,7 @@ The ZIP dated 29 July 2026 must hash to `3aec346dd67f099cbbbb92c6b37afb3c1e1c23f
 
 The [figure guide](v7/manuscript/figures/README.md) gives the input columns, scalings and uncertainty conventions. The signed [v1.0.0 guide](https://github.com/wufei-png/stochastic-rounding-feedback/blob/v1.0.0/reproduce/README.md) linked on p. 47 documents the original simulation and scoring. Use the [current instructions](../reproduce/README.md) to match the pagination and figures here.
 
-From a full v1.1.1 clone, use the following commands. The first recalculates the numerical entries of Tables 1–4 and checks them against the TeX. The last uses the v1.0.0 Git objects, writes to a fresh directory in `runs/` and compares each new PDF with its published counterpart.
+From a full clone, use the following commands. The first recalculates the numerical entries of Tables 1–4 and checks them against the TeX. The last uses the v1.0.0 Git objects, writes to a fresh directory in `runs/` and compares each new PDF with its published counterpart.
 
 ```bash
 bash reproduce/run tables | cmp - evidence/numbers.txt

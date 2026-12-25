@@ -4,6 +4,8 @@
 
 ## Start in an empty directory
 
+For the corrected author information, use the main branch and run `bash reproduce/run papers`. The checkout below reproduces the frozen submission with its original byline.
+
 Choose the shortest route that answers your question. Use a complete clone or the [release bundle](#replaying-offline) for the experiment history and figure redraw. Keep the original line endings on Linux.
 
 | Goal | Command from the clone root | Requirements |

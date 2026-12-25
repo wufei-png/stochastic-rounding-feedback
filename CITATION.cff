@@ -3,8 +3,11 @@ message: "Please cite the author manuscript and identify the release used for re
 title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
 type: software
 authors:
-  - name: "wufei"
+  - family-names: "Wu"
+    given-names: "Fei"
+    orcid: "https://orcid.org/0009-0008-1508-7635"
 version: "1.1.1"
+doi: "10.5281/zenodo.25576119"
 date-released: 2026-12-23
 repository-code: "https://github.com/wufei-png/stochastic-rounding-feedback"
 url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1"
@@ -12,8 +15,10 @@ preferred-citation:
   type: unpublished
   title: "Which Errors Reveal State Feedback in Stochastic Rounding?"
   authors:
-    - name: "wufei"
+    - family-names: "Wu"
+      given-names: "Fei"
+      orcid: "https://orcid.org/0009-0008-1508-7635"
   year: 2026
   version: "7 (48 pages)"
-  notes: "Author manuscript. Reproduction package v1.1.1."
-  url: "https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.1"
+  notes: "Author details corrected 25 December 2026. Reproduction package v1.1.1."
+  url: "https://github.com/wufei-png/stochastic-rounding-feedback/blob/main/paper/v7/Which-Errors-Reveal-State-Feedback-in-Stochastic-Rounding.pdf"
